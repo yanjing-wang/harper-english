@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <title>哈珀英语 · 家庭英语学习</title>
+    <title>哈珀英语 · 给 Harper 的家庭版</title>
     <meta name="description" content="家庭自用的英语口语陪练：跟读、复述、录音与周报，数据只留在本机。" />
     <meta name="theme-color" content="#FAF6EE" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -15,11 +15,47 @@
     <meta name="apple-mobile-web-app-title" content="哈珀英语" />
     <meta name="format-detection" content="telephone=no" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
-    <script type="module" crossorigin src="./assets/index-f8jG6OUC.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BfgXLHgz.css">
+    <style>
+      /* 首屏：JS 还没跑起来时先显示品牌，不闪白 */
+      #root:empty + .boot,
+      .boot {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 10px;
+        background: #faf6ee;
+        font-family: -apple-system, "PingFang SC", "Noto Sans SC", sans-serif;
+        color: #2f3a33;
+      }
+      .boot img { width: 84px; height: 84px; }
+      .boot-name { font-size: 20px; font-weight: 800; letter-spacing: 0.02em; }
+      .boot-sub { font-size: 13px; color: #7b8479; }
+    </style>
+    <script type="module" crossorigin src="./assets/index-Sq1j2mfw.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D8BS285d.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <div id="root"></div>
+    <div class="boot" id="boot">
+      <img src="./icons/icon-192.png" alt="哈珀英语" />
+      <div class="boot-name">哈珀英语</div>
+      <div class="boot-sub">给 Harper 的家庭版</div>
+    </div>
+    <script>
+      // 应用挂载后把首屏品牌撤掉
+      new MutationObserver(function (m, o) {
+        var root = document.getElementById('root');
+        if (root && root.childElementCount > 0) {
+          var boot = document.getElementById('boot');
+          if (boot) boot.remove();
+          o.disconnect();
+        }
+      }).observe(document.getElementById('root'), { childList: true });
+    </script>
   </body>
 </html>
