@@ -1,11 +1,11 @@
 // IndexedDB 封装：素材、录音、打卡记录、九宫格故事板
 // 不引入第三方库，避免额外依赖；所有数据只存在这台设备
-import type { Clip, ContentPack, GuidePage, Material, Recording, Session, SrtBank, Storyboard, TeacherAudio } from './types';
+import type { Clip, GuidePage, Material, Recording, Session, SrtBank, Storyboard, TeacherAudio } from './types';
 
 const DB_NAME = 'family-speak-coach';
 const DB_VERSION = 6;
 
-export type StoreName = 'materials' | 'clips' | 'recordings' | 'sessions' | 'storyboards' | 'guides' | 'packs' | 'banks' | 'audios';
+export type StoreName = 'materials' | 'clips' | 'recordings' | 'sessions' | 'storyboards' | 'guides' | 'banks' | 'audios';
 
 let dbPromise: Promise<IDBDatabase> | null = null;
 
@@ -40,10 +40,6 @@ export function openDB(): Promise<IDBDatabase> {
       // v6 新增：家长导入的导图页，一集可以有多张
       if (!db.objectStoreNames.contains('guides')) {
         db.createObjectStore('guides', { keyPath: 'id' }).createIndex('materialId', 'materialId');
-      }
-      // v8 新增：从 PDF 抽出来的八组内容包，按 materialId 存一份
-      if (!db.objectStoreNames.contains('packs')) {
-        db.createObjectStore('packs', { keyPath: 'materialId' });
       }
       // v9 新增：从 srt 字幕整理出来的题库，按 materialId 存一份
       if (!db.objectStoreNames.contains('banks')) {
@@ -135,10 +131,6 @@ export async function getAllGuides(): Promise<GuidePage[]> {
   return dbAll<GuidePage>('guides');
 }
 
-export async function getPack(materialId: string): Promise<ContentPack | null> {
-  return (await dbGet<ContentPack>('packs', materialId)) ?? null;
-}
-
 export async function getBank(materialId: string): Promise<SrtBank | null> {
   return (await dbGet<SrtBank>('banks', materialId)) ?? null;
 }
@@ -155,10 +147,6 @@ export async function getBanks(): Promise<SrtBank[]> {
   return dbAll<SrtBank>('banks');
 }
 
-export async function getPacks(): Promise<ContentPack[]> {
-  return dbAll<ContentPack>('packs');
-}
-
 export async function deleteMaterialDeep(materialId: string): Promise<void> {
   const clips = await getClips(materialId);
   for (const c of clips) await dbDelete('clips', c.id);
@@ -167,7 +155,6 @@ export async function deleteMaterialDeep(materialId: string): Promise<void> {
   await dbDelete('storyboards', materialId);
   const guides = await getGuides(materialId);
   for (const g of guides) await dbDelete('guides', g.id);
-  await dbDelete('packs', materialId);
   await dbDelete('banks', materialId);
   await dbDelete('audios', materialId);
   await dbDelete('materials', materialId);

@@ -7,9 +7,9 @@ import { go } from '../lib/router';
 const GROUPS = [
   {
     title: '素材库',
-    desc: '导入整集、添加导图页 / PDF、换集',
+    desc: '导入整集、导图照片 / srt 题库 / 老师原声、换集',
     to: 'library',
-    rows: ['导入一集动画', '给这一集加导图页或 PDF', '换一集'],
+    rows: ['导入一集动画', '给这一集加导图照片、srt 题库或原声', '换一集'],
   },
   {
     title: '成长档案',

@@ -3,9 +3,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Page, TopBar } from '../components/Shell';
 import { toast } from '../components/Toast';
 import { IconDownload, IconTrash, IconUpload } from '../components/Icons';
-import { dbClear, dbDelete, dbCount, dbGet, dbPut, getAllGuides, getBanks, getClips, getMaterials, getPacks, getRecordings, getSessions, getStoryboards } from '../lib/db';
+import { dbClear, dbDelete, dbCount, dbGet, dbPut, getAllGuides, getBanks, getClips, getMaterials, getRecordings, getSessions, getStoryboards } from '../lib/db';
 import { loadSettings, saveSettings } from '../lib/settings';
-import type { Clip, ContentPack, GuidePage, Material, Recording, Session, SrtBank, Storyboard, StoryFrame } from '../lib/types';
+import type { Clip, GuidePage, Material, Recording, Session, SrtBank, Storyboard, StoryFrame } from '../lib/types';
 import { bytes, todayStr } from '../lib/utils';
 import { clearBook, loadBook, saveBook, type Book } from '../lib/wordbook';
 import { usageBreakdown, type Usage } from '../lib/storage';
@@ -45,7 +45,6 @@ interface BackupFile {
   wordbook?: Book;
   storyboards?: BackupStoryboard[];
   guides?: BackupGuide[];
-  packs?: ContentPack[];
   banks?: SrtBank[];
 }
 
@@ -119,13 +118,12 @@ export default function Settings() {
   }, []);
 
   const buildBackup = async (withAudio: boolean): Promise<BackupFile> => {
-    const [materials, recordings, sessions, boards, guides, packs, banks] = await Promise.all([
+    const [materials, recordings, sessions, boards, guides, banks] = await Promise.all([
       getMaterials(),
       getRecordings(),
       getSessions(),
       getStoryboards(),
       getAllGuides(),
-      getPacks(),
       getBanks(),
     ]);
     const clips: Clip[] = [];
@@ -179,7 +177,6 @@ export default function Settings() {
       wordbook: loadBook(),
       storyboards: boardsOut,
       guides: guidesOut,
-      packs,
       banks,
     };
   };
@@ -311,9 +308,6 @@ export default function Settings() {
       for (const b of data.banks ?? []) {
         if (b && b.materialId && Array.isArray(b.warmup) && Array.isArray(b.challenge)) await dbPut('banks', b);
       }
-      for (const p of data.packs ?? []) {
-        if (p && Array.isArray(p.nodes) && p.nodes.length > 0) await dbPut('packs', p);
-      }
       if (data.settings && typeof data.settings === 'object') {
         const s = data.settings as { childName?: string; weekPlan?: { days: number[]; time: string } | null };
         if (s.childName) {
@@ -378,7 +372,6 @@ export default function Settings() {
     await dbClear('sessions');
     await dbClear('storyboards');
     await dbClear('guides');
-    await dbClear('packs');
     await dbClear('banks');
     clearBook();
     toast('已清空');

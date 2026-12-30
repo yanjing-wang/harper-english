@@ -133,13 +133,6 @@ export interface RetellNode {
   model: string; // 完整示范句
 }
 
-/** 这一集的内容包：从家长导入的 PDF 里抽出的八组问答，确认后启用 */
-export interface ContentPack {
-  materialId: ID;
-  sourceName: string;
-  nodes: RetellNode[];
-  createdAt: number;
-}
 
 /** srt 题库里的一道题：问题、标准答案、句首、关键词、原声时间（先存着，暂不播放） */
 export interface BankQuestion {

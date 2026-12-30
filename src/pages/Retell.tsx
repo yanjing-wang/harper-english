@@ -7,7 +7,7 @@ import { useAudioDeck } from '../components/Player';
 import { toast } from '../components/Toast';
 import { EmojiIcon, type EmojiName } from '../components/Emoji';
 import { IconChevron, IconFolder, IconSpeaker, IconStop } from '../components/Icons';
-import { dbPut, getBank, getGuides, getMaterials, getPack, getRecordings, getStoryboard, getTeacherAudio } from '../lib/db';
+import { dbPut, getBank, getGuides, getMaterials, getRecordings, getStoryboard, getTeacherAudio } from '../lib/db';
 import { ensureStoryboard, subscribeStoryboard } from '../lib/storyboard';
 import { useObjectUrl, useRecorder, useWakeLock } from '../lib/hooks';
 import { clearResume, saveResume } from '../lib/progress';
@@ -15,10 +15,10 @@ import { markPractice } from '../lib/session';
 import { loadSettings } from '../lib/settings';
 import { computeTalkStats } from '../lib/stats';
 import { speakEn, stopSpeak } from '../lib/tts';
-import { scriptFor } from '../lib/retell-script';
+import { GENERIC_NODES, scriptFor } from '../lib/retell-script';
 import type { Take } from '../lib/recorder';
 import { go, useRoute } from '../lib/router';
-import type { ContentPack, GuidePage, Material, Recording, RetellNode, SrtBank, Storyboard, TalkStats, TeacherAudio } from '../lib/types';
+import type { GuidePage, Material, Recording, RetellNode, SrtBank, Storyboard, TalkStats, TeacherAudio } from '../lib/types';
 import { fmtMsClock, fmtSpeak, todayStr, uid } from '../lib/utils';
 
 const MAX_MS = 5 * 60 * 1000;
@@ -54,7 +54,6 @@ export default function Retell() {
   const [board, setBoard] = useState<Storyboard | null>(null);
   const [guides, setGuides] = useState<GuidePage[]>([]);
   const [recs, setRecs] = useState<Recording[]>([]);
-  const [pack, setPack] = useState<ContentPack | null>(null);
   const [bank, setBank] = useState<SrtBank | null>(null);
   const [teacherAudio, setTeacherAudio] = useState<TeacherAudio | null>(null);
   const [audioPlaying, setAudioPlaying] = useState(false);
@@ -84,8 +83,8 @@ export default function Retell() {
   useWakeLock(true);
 
   const base = scriptFor(material);
-  const packNodes = pack && pack.nodes.length > 0 ? pack.nodes : null;
   // 题库（srt）优先：热身用 Part one，挑战用 Part two，示范层用 Part three
+  // 没有题库时：预置集用预置八问，其他集用通用问法（热身 2 题 + 挑战 8 题）
   const practiceNodes: RetellNode[] = bank?.warmup.length
     ? bank.warmup.map((q, i) => ({
         key: `warm-${i}`,
@@ -94,7 +93,9 @@ export default function Retell() {
         keyword: q.keyword,
         model: bank.reference.join(' '),
       }))
-    : (packNodes ?? base.nodes);
+    : base.preset
+      ? base.nodes
+      : GENERIC_NODES.slice(0, 2);
   const assessNodes: RetellNode[] = bank?.challenge.length
     ? bank.challenge.map((q, i) => ({
         key: `chal-${i}`,
@@ -103,9 +104,9 @@ export default function Retell() {
         keyword: q.keyword,
         model: q.answer,
       }))
-    : (packNodes ?? base.nodes);
+    : base.nodes;
   const preset = base.preset;
-  const sourceText = bank ? ' · 这一集的题库' : pack ? ' · 这一集的内容包' : preset ? '' : ' · 通用问法';
+  const sourceText = bank ? ' · 这一集的题库' : preset ? '' : ' · 通用问法';
   const node = practiceNodes[Math.min(step, practiceNodes.length - 1)];
   const qNode = assessNodes[Math.min(aIdx, assessNodes.length - 1)];
   const lastStep = step >= practiceNodes.length - 1;
@@ -145,9 +146,6 @@ export default function Retell() {
     });
     void getRecordings().then((list) => {
       if (alive) setRecs(list.filter((r) => r.materialId === material.id && r.kind === 'retell'));
-    });
-    void getPack(material.id).then((p) => {
-      if (alive) setPack(p);
     });
     void getBank(material.id).then((b) => {
       if (alive) setBank(b);

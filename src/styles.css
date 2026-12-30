@@ -2125,3 +2125,41 @@ button.story-cell:active {
   margin: 0 auto;
   accent-color: var(--green);
 }
+
+/* 一集素材的三个导入入口：窄屏竖排整宽，768 两列 */
+.io-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.io-grid .btn {
+  width: 100%;
+  min-height: 48px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 12px;
+}
+
+@media (min-width: 700px) {
+  .io-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* 三种素材的回退说明 */
+.io-note {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}

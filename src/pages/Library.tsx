@@ -2,16 +2,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { Page, TopBar } from '../components/Shell';
 import { ImageViewer } from '../components/Zoom';
-import { PackEditor } from '../components/PackEditor';
-import { IconChevron, IconFolder, IconGrid, IconPlus, IconTrash, IconUpload } from '../components/Icons';
+import { IconChevron, IconFolder, IconGrid, IconTrash, IconUpload } from '../components/Icons';
 import { toast } from '../components/Toast';
-import { dbDelete, dbGet, dbPut, deleteMaterialDeep, getAllGuides, getBanks, getGuides, getMaterials, getPacks, getRecordings, getStoryboards, getTeacherAudios } from '../lib/db';
+import { dbDelete, dbGet, dbPut, deleteMaterialDeep, getAllGuides, getBanks, getGuides, getMaterials, getRecordings, getStoryboards, getTeacherAudios } from '../lib/db';
 import { useObjectUrl } from '../lib/hooks';
 import { probeDuration, stripExt } from '../lib/media';
 import { ensureStoryboard } from '../lib/storyboard';
 import { go } from '../lib/router';
-import type { ContentPack, GuidePage, Material, RetellNode, SrtBank, Storyboard, TeacherAudio } from '../lib/types';
-import { parsePdfFile } from '../lib/pdfpack';
+import type { GuidePage, Material, SrtBank, Storyboard, TeacherAudio } from '../lib/types';
 import { buildBank, srtMatchesEpisode } from '../lib/srt';
 import { bytes, fmtClock, uid } from '../lib/utils';
 
@@ -35,15 +33,10 @@ export default function Library() {
   const [guideMap, setGuideMap] = useState<Record<string, GuidePage[]>>({});
   const [guideFor, setGuideFor] = useState<string | null>(null);
   const [zoom, setZoom] = useState<string | null>(null);
-  const [packs, setPacks] = useState<Record<string, ContentPack>>({});
   const [banks, setBanks] = useState<Record<string, SrtBank>>({});
   const [audios, setAudios] = useState<Record<string, TeacherAudio>>({});
-  const [parsing, setParsing] = useState('');
-  const [draft, setDraft] = useState<{ name: string; nodes: RetellNode[] } | null>(null);
-  const [packMsg, setPackMsg] = useState('');
   const inputRef = useRef<HTMLInputElement | null>(null);
   const guideInputRef = useRef<HTMLInputElement | null>(null);
-  const pdfInputRef = useRef<HTMLInputElement | null>(null);
   const srtInputRef = useRef<HTMLInputElement | null>(null);
   const audioInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -64,10 +57,6 @@ export default function Library() {
     const bankMap: Record<string, SrtBank> = {};
     for (const x of bk) bankMap[x.materialId] = x;
     setBanks(bankMap);
-    const pk = await getPacks();
-    const pmap: Record<string, ContentPack> = {};
-    for (const x of pk) pmap[x.materialId] = x;
-    setPacks(pmap);
     const gs = await getAllGuides();
     const gmap: Record<string, GuidePage[]> = {};
     for (const g of gs.sort((a, b) => a.createdAt - b.createdAt)) {
@@ -89,59 +78,6 @@ export default function Library() {
     }
     if (guideInputRef.current) guideInputRef.current.value = '';
     toast(n > 0 ? `加了 ${n} 张导图` : '这些文件不是图片');
-    void refresh();
-  };
-
-  // 导入导图 PDF：抽文字层 → 八组确认页；没有文字层就只当参考页
-  const onPdf = async (file: File | undefined) => {
-    if (!file || !guideFor) return;
-    const target = guideFor;
-    setParsing('正在读这份 PDF…');
-    setPackMsg('');
-    try {
-      const r = await parsePdfFile(file);
-      let pageCount = 0;
-      for (const blob of r.pages) {
-        const page: GuidePage = { id: uid(), materialId: target, blob, createdAt: Date.now() + pageCount };
-        await dbPut('guides', page);
-        pageCount += 1;
-      }
-      void refresh();
-      if (!r.hasText) {
-        setPackMsg('这份没有文字，只能用来看图（已经存成参考页了）。');
-        toast('这份没有文字，只能用来看图');
-        return;
-      }
-      setDraft({ name: file.name, nodes: r.nodes });
-      if (r.found < 8) setPackMsg(`只认出 ${r.found} 组，其余先按通用问法补上，确认页里可以改。`);
-    } catch {
-      setPackMsg('这份 PDF 读不出来，可以截图后按图片导入。');
-      toast('这份 PDF 读不出来');
-    } finally {
-      setParsing('');
-      if (pdfInputRef.current) pdfInputRef.current.value = '';
-    }
-  };
-
-  const confirmPack = async (nodes: RetellNode[]) => {
-    if (!guideFor || !draft) return;
-    await dbPut('packs', {
-      materialId: guideFor,
-      sourceName: draft.name,
-      nodes,
-      createdAt: Date.now(),
-    });
-    setDraft(null);
-    setPackMsg('内容包已启用，讲故事就用这套问法。');
-    toast('内容包已启用');
-    void refresh();
-  };
-
-  const removePack = async () => {
-    if (!guideFor) return;
-    if (!window.confirm('删掉这一集的内容包？删掉后讲故事回到通用问法。')) return;
-    await dbDelete('packs', guideFor);
-    setPackMsg('内容包已删掉，回到通用问法。');
     void refresh();
   };
 
@@ -281,6 +217,11 @@ export default function Library() {
       setBusy(false);
     }
   };
+
+  const guideMaterial = materials.find((m) => m.id === guideFor) ?? null;
+  const guideCount = guideFor ? (guideMap[guideFor]?.length ?? 0) : 0;
+  const hasAudio = !!(guideFor && (audios[guideFor] || guideMaterial?.audioName));
+  const guideBank = guideFor ? banks[guideFor] ?? null : null;
 
   const remove = async (m: Material) => {
     if (!window.confirm(`删除「${m.title}」？这一集的九宫格和录音也会一起删掉，不能恢复。`)) return;
@@ -528,121 +469,94 @@ export default function Library() {
         {guideFor && (
           <div className="card" style={{ marginTop: 14 }}>
             <div className="row-between">
-              <div className="h3">导图页 · {materials.find((m) => m.id === guideFor)?.title ?? ''}</div>
+              <div className="h3">这一集的素材 · {guideMaterial?.title ?? ''}</div>
               <button className="btn btn-sm btn-quiet" onClick={() => setGuideFor(null)}>
                 收起
               </button>
             </div>
             <p className="muted" style={{ marginTop: 6 }}>
-              拍下书上的故事导图或图片，讲故事时孩子可以照着看，也可以点开放大。可以放多张，只存本机。
+              这一集的三种素材都可以选，只存本机：导图照片当参考图、srt 当题库、老师原声按句播。
             </p>
+
             <div className="thumb-grid" style={{ marginTop: 12 }}>
               {(guideMap[guideFor] ?? []).map((g) => (
                 <GuideThumb key={g.id} guide={g} onZoom={setZoom} onDelete={() => void removeGuide(g)} />
               ))}
-              <button className="thumb-add" aria-label="添加导图页" onClick={() => guideInputRef.current?.click()}>
-                <IconPlus size={20} />
-                <span className="tiny">添加</span>
-              </button>
             </div>
-            <div className="row" style={{ marginTop: 12, gap: 8 }}>
-              <button className="btn btn-ghost grow" disabled={!!parsing} onClick={() => pdfInputRef.current?.click()}>
-                导入导图 PDF
+
+            <div className="io-grid">
+              <button className="btn btn-ghost" onClick={() => guideInputRef.current?.click()}>
+                添加导图照片
               </button>
               <button className="btn btn-ghost" onClick={() => srtInputRef.current?.click()}>
                 导入 srt 题库
               </button>
-              <div className="row" style={{ marginTop: 10, gap: 8 }}>
-              <button className="btn btn-ghost grow" onClick={() => audioInputRef.current?.click()}>
-                {audios[guideFor] || materials.find((m) => m.id === guideFor)?.audioName ? '换老师原声' : '导入老师原声'}
+              <button className="btn btn-ghost" onClick={() => audioInputRef.current?.click()}>
+                {hasAudio ? '换老师原声' : '导入老师原声'}
               </button>
-              {(audios[guideFor] || materials.find((m) => m.id === guideFor)?.audioName) && (
-                <button
-                  className="btn btn-quiet"
-                  onClick={async () => {
-                    const mat = materials.find((m) => m.id === guideFor);
-                    if (!mat) return;
-                    if (!window.confirm('删掉这一集的老师原声？题目会用合成音。')) return;
-                    await dbDelete('audios', mat.id);
-                    await dbPut('materials', { ...mat, audioName: undefined, audioSize: undefined });
-                    toast('原声已删掉');
-                    void refresh();
-                  }}
-                >
-                  删原声
-                </button>
-              )}
             </div>
-            <div className="tiny" style={{ marginTop: 6 }}>
-              {audios[guideFor]
-                ? `原声：${audios[guideFor].name} · ${bytes(audios[guideFor].size)}`
-                : materials.find((m) => m.id === guideFor)?.audioName
-                  ? '原声待重新导入（备份恢复后音频不会跟着回来）'
-                  : '没有原声时题目用合成音，照常能练'}
-            </div>
-            {banks[guideFor] && (
-                <button
-                  className="btn btn-quiet"
-                  onClick={async () => {
-                    if (!window.confirm('删掉这一集的题库？删掉后讲故事回到通用问法。')) return;
-                    await dbDelete('banks', guideFor);
-                    toast('题库已删掉');
-                    void refresh();
-                  }}
-                >
-                  删题库
-                </button>
-              )}
-              {packs[guideFor] && (
-                <button className="btn btn-quiet" onClick={() => void removePack()}>
-                  删掉内容包
-                </button>
-              )}
-            </div>
-            {packs[guideFor] && (
-              <div className="tiny" style={{ marginTop: 8 }}>
-                内容包已启用 · {packs[guideFor].nodes.length} 组 · {packs[guideFor].sourceName}
+
+            <div className="io-note">
+              <div className="row-between">
+                <span>导图照片：{guideCount > 0 ? `已放 ${guideCount} 张` : '没放'}</span>
+                <span className="tiny">可选，不导也能练</span>
               </div>
-            )}
-            <div className="row" style={{ marginTop: 10, gap: 8 }}>
-              <button className="btn btn-ghost grow" onClick={() => audioInputRef.current?.click()}>
-                {audios[guideFor] || materials.find((m) => m.id === guideFor)?.audioName ? '换老师原声' : '导入老师原声'}
-              </button>
-              {(audios[guideFor] || materials.find((m) => m.id === guideFor)?.audioName) && (
-                <button
-                  className="btn btn-quiet"
-                  onClick={async () => {
-                    const mat = materials.find((m) => m.id === guideFor);
-                    if (!mat) return;
-                    if (!window.confirm('删掉这一集的老师原声？题目会用合成音。')) return;
-                    await dbDelete('audios', mat.id);
-                    await dbPut('materials', { ...mat, audioName: undefined, audioSize: undefined });
-                    toast('原声已删掉');
-                    void refresh();
-                  }}
-                >
-                  删原声
-                </button>
+              <div className="row-between">
+                <span>
+                  srt 题库：
+                  {guideBank ? `热身 ${guideBank.warmup.length} 题 · 挑战 ${guideBank.challenge.length} 题` : '没导'}
+                </span>
+                {guideBank ? (
+                  <button
+                    className="btn btn-sm btn-quiet"
+                    onClick={async () => {
+                      if (!window.confirm('删掉这一集的题库？删掉后讲故事回到通用问法。')) return;
+                      await dbDelete('banks', guideFor);
+                      toast('题库已删掉');
+                      void refresh();
+                    }}
+                  >
+                    删题库
+                  </button>
+                ) : (
+                  <span className="tiny">用通用问法：热身 2 题 + 挑战 8 题</span>
+                )}
+              </div>
+              <div className="row-between">
+                <span>
+                  老师原声：
+                  {audios[guideFor]
+                    ? `${audios[guideFor].name} · ${bytes(audios[guideFor].size)}`
+                    : guideMaterial?.audioName
+                      ? '待重新导入'
+                      : '没导'}
+                </span>
+                {hasAudio ? (
+                  <button
+                    className="btn btn-sm btn-quiet"
+                    onClick={async () => {
+                      const mat = guideMaterial;
+                      if (!mat) return;
+                      if (!window.confirm('删掉这一集的老师原声？题目会用合成音。')) return;
+                      await dbDelete('audios', mat.id);
+                      await dbPut('materials', { ...mat, audioName: undefined, audioSize: undefined });
+                      toast('原声已删掉');
+                      void refresh();
+                    }}
+                  >
+                    删原声
+                  </button>
+                ) : (
+                  <span className="tiny">用合成音念题</span>
+                )}
+              </div>
+              {guideMaterial?.audioName && !audios[guideFor] && (
+                <div className="tiny" style={{ marginTop: 4 }}>
+                  备份恢复后音频不会跟着回来，需要重新导入一次。
+                </div>
               )}
             </div>
-            <div className="tiny" style={{ marginTop: 6 }}>
-              {audios[guideFor]
-                ? `原声：${audios[guideFor].name} · ${bytes(audios[guideFor].size)}`
-                : materials.find((m) => m.id === guideFor)?.audioName
-                  ? '原声待重新导入（备份恢复后音频不会跟着回来）'
-                  : '没有原声时题目用合成音，照常能练'}
-            </div>
-            {banks[guideFor] && (
-              <div className="tiny" style={{ marginTop: 6 }}>
-                题库已启用 · 热身 {banks[guideFor].warmup.length} 题 · 挑战 {banks[guideFor].challenge.length} 题 · 参考{' '}
-                {banks[guideFor].reference.length} 句 · {banks[guideFor].teacherName}
-              </div>
-            )}
-            {(parsing || packMsg) && (
-              <div className="banner banner-plain" style={{ marginTop: 10 }}>
-                {parsing || packMsg}
-              </div>
-            )}
+
             <input
               ref={guideInputRef}
               className="file-input"
@@ -650,13 +564,6 @@ export default function Library() {
               accept="image/*"
               multiple
               onChange={(e) => void addGuides(e.target.files)}
-            />
-            <input
-              ref={pdfInputRef}
-              className="file-input"
-              type="file"
-              accept="application/pdf,.pdf"
-              onChange={(e) => void onPdf(e.target.files?.[0])}
             />
             <input
               ref={audioInputRef}
@@ -700,17 +607,6 @@ export default function Library() {
         </p>
       </Page>
       {zoom && <ImageViewer src={zoom} onClose={() => setZoom(null)} />}
-      {draft && (
-        <PackEditor
-          filename={draft.name}
-          initial={draft.nodes}
-          onCancel={() => {
-            setDraft(null);
-            setPackMsg('没有确认，这一集先用通用问法。');
-          }}
-          onConfirm={(nodes) => void confirmPack(nodes)}
-        />
-      )}
     </div>
   );
 }
