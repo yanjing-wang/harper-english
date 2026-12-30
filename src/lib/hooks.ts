@@ -1,10 +1,21 @@
 // 通用 hooks：录音、屏幕常亮、倒计时、对象 URL
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { VoiceRecorder, micErrorMessage, type Take } from './recorder';
-import { computeTalkStats } from './stats';
+import { SAMPLE_MS, SPEECH_RMS, computeTalkStats } from './stats';
 import type { TalkStats } from './types';
 
 export type RecorderStatus = 'idle' | 'starting' | 'recording';
+
+// 正在录音的组件会把自己登记进来；路由切换时统一停掉
+const ACTIVE_RECORDERS = new Set<() => void>();
+
+/** 停掉所有正在进行的录音；返回是否真的停了一个 */
+export function stopAllRecordings(): boolean {
+  if (ACTIVE_RECORDERS.size === 0) return false;
+  [...ACTIVE_RECORDERS].forEach((fn) => fn());
+  ACTIVE_RECORDERS.clear();
+  return true;
+}
 
 export interface RecorderApi {
   status: RecorderStatus;
@@ -13,6 +24,8 @@ export interface RecorderApi {
   take: Take | null;
   /** 录音中实时算出的开口情况，停下来之后就定格 */
   liveStats: TalkStats;
+  /** 当前已经连续静音多久（毫秒）；手动暂停不算 */
+  silenceMs: number;
   /** 返回 true 表示麦克风已经录起来了 */
   start: () => Promise<boolean>;
   stop: () => Promise<Take | null>;
@@ -33,6 +46,17 @@ const EMPTY_STATS: TalkStats = {
   sampleMs: 200,
 };
 
+/** 末尾连续静音了多久：手动暂停(-1)或开口都会把这段打断 */
+function tailSilenceMs(samples: number[]): number {
+  let run = 0;
+  for (let i = samples.length - 1; i >= 0; i -= 1) {
+    const v = samples[i];
+    if (v < 0 || v >= SPEECH_RMS) break;
+    run += 1;
+  }
+  return run * SAMPLE_MS;
+}
+
 /** 录音 hook：到最长时长、切后台、麦克风被收走都会自动收尾并把已录到的部分交回 */
 export function useRecorder(
   opts: {
@@ -47,6 +71,7 @@ export function useRecorder(
   const [error, setError] = useState<string | null>(null);
   const [take, setTake] = useState<Take | null>(null);
   const [liveStats, setLiveStats] = useState<TalkStats>(EMPTY_STATS);
+  const [silenceMs, setSilenceMs] = useState(0);
   const engineRef = useRef<VoiceRecorder | null>(null);
   const startedAtRef = useRef(0);
   const takeRef = useRef<Take | null>(null);
@@ -66,6 +91,7 @@ export function useRecorder(
     engineRef.current = null;
     const t = await engine.stop();
     setStatus('idle');
+    setSilenceMs(0);
     setElapsedMs(t?.durationMs ?? 0);
     if (t) {
       setTakeSafe(t);
@@ -87,6 +113,7 @@ export function useRecorder(
     setError(null);
     setStatus('starting');
     setLiveStats({ ...EMPTY_STATS, stallMs: optsRef.current.stallMs ?? 3000 });
+    setSilenceMs(0);
     const engine = new VoiceRecorder();
     engine.onUnexpectedStop = () => finishRef.current('ended');
     try {
@@ -110,6 +137,7 @@ export function useRecorder(
     if (engine) await engine.stop();
     setStatus('idle');
     setElapsedMs(0);
+    setSilenceMs(0);
     setTakeSafe(null);
     setLiveStats({ ...EMPTY_STATS, stallMs: optsRef.current.stallMs ?? 3000 });
     setError(null);
@@ -118,9 +146,32 @@ export function useRecorder(
   const reset = useCallback(() => {
     setTakeSafe(null);
     setElapsedMs(0);
+    setSilenceMs(0);
     setLiveStats({ ...EMPTY_STATS, stallMs: optsRef.current.stallMs ?? 3000 });
     setError(null);
   }, [setTakeSafe]);
+
+  // 录音中登记到全局，路由切换/页面卸载时能把它停掉，不留后台录音
+  const cancelRef = useRef(cancel);
+  cancelRef.current = cancel;
+  const stopRef = useRef(stop);
+  stopRef.current = stop;
+  useEffect(() => {
+    if (status !== 'recording' && status !== 'starting') return;
+    const fn = () => {
+      void cancelRef.current();
+    };
+    ACTIVE_RECORDERS.add(fn);
+    return () => {
+      ACTIVE_RECORDERS.delete(fn);
+    };
+  }, [status]);
+  useEffect(
+    () => () => {
+      void stopRef.current();
+    },
+    [],
+  );
 
   const markPaused = useCallback((paused: boolean) => {
     engineRef.current?.markPaused(paused);
@@ -135,7 +186,10 @@ export function useRecorder(
       setElapsedMs(ms);
       const engine = engineRef.current;
       if (engine) {
-        setLiveStats(computeTalkStats(engine.getSamples(), { stallMs: optsRef.current.stallMs ?? 3000 }));
+        const samples = engine.getSamples();
+        setLiveStats(computeTalkStats(samples, { stallMs: optsRef.current.stallMs ?? 3000 }));
+        // 挑战关用它判断"停了 8 秒"，只提示不强停
+        setSilenceMs(tailSilenceMs(samples));
       }
       if (ms >= maxMs) finishRef.current('max');
     }, 250);
@@ -170,6 +224,7 @@ export function useRecorder(
     error,
     take,
     liveStats,
+    silenceMs,
     start,
     stop,
     cancel,

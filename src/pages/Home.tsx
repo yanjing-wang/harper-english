@@ -41,7 +41,7 @@ export default function Home() {
   const myRecs = current ? recordings.filter((r) => r.materialId === current.id) : [];
   const shadowCount = myRecs.filter((r) => r.kind === 'shadow').length;
   const retells = myRecs.filter((r) => r.kind === 'retell');
-  const didPractice = retells.some((r) => !r.mode || r.mode === 'practice');
+  const didPractice = retells.some((r) => r.mode === 'practice');
   const didAssess = retells.some((r) => r.mode === 'assess');
   const didFinal = retells.some((r) => r.mode === 'final');
 

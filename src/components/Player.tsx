@@ -1,6 +1,7 @@
 // 播放器：一次只响一个的音频播放器，A/B 对比时按顺序播
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { IconPause, IconPlay } from './Icons';
+import { claimAudio, trackAudio } from '../lib/audio-bus';
 
 export interface AudioDeck {
   currentId: string | null;
@@ -11,13 +12,21 @@ export interface AudioDeck {
 /** 一次只响一个的音频播放器，A/B 对比时按顺序播 */
 export function useAudioDeck(): AudioDeck {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const releaseRef = useRef<(() => void) | null>(null);
   const [currentId, setCurrentId] = useState<string | null>(null);
 
   const stop = useCallback(() => {
+    releaseRef.current?.();
+    releaseRef.current = null;
     const a = audioRef.current;
     if (a) {
       a.onended = null;
       a.pause();
+      try {
+        a.currentTime = 0;
+      } catch {
+        /* 元数据没到时忽略 */
+      }
     }
     audioRef.current = null;
     setCurrentId(null);
@@ -29,19 +38,41 @@ export function useAudioDeck(): AudioDeck {
       prev.onended = null;
       prev.pause();
     }
+    releaseRef.current?.();
     const a = new Audio(url);
+    trackAudio(a); // 登记到全局，路由切换时会被统一停掉
+    audioRef.current = a;
+    // 抢唯一播放位：合成音 / 老师原声还在响的话，这里会先把它停掉
+    releaseRef.current = claimAudio(() => {
+      a.onended = null;
+      a.pause();
+      try {
+        a.currentTime = 0;
+      } catch {
+        /* 忽略 */
+      }
+      if (audioRef.current === a) {
+        audioRef.current = null;
+        setCurrentId(null);
+      }
+    });
     a.onended = () => {
+      releaseRef.current?.();
+      releaseRef.current = null;
       setCurrentId(null);
       audioRef.current = null;
       onEnd?.();
     };
     a.onerror = () => {
+      releaseRef.current?.();
+      releaseRef.current = null;
       setCurrentId(null);
       audioRef.current = null;
     };
-    audioRef.current = a;
     setCurrentId(id);
     void a.play().catch(() => {
+      releaseRef.current?.();
+      releaseRef.current = null;
       setCurrentId(null);
       audioRef.current = null;
     });
@@ -49,10 +80,17 @@ export function useAudioDeck(): AudioDeck {
 
   useEffect(() => {
     return () => {
+      releaseRef.current?.();
+      releaseRef.current = null;
       const a = audioRef.current;
       if (a) {
         a.onended = null;
         a.pause();
+        try {
+          a.currentTime = 0;
+        } catch {
+          /* 忽略 */
+        }
       }
     };
   }, []);

@@ -1,5 +1,9 @@
 // 浏览器自带语音合成（en-US）：本地合成，不联网、不上传
+import { claimAudio } from './audio-bus';
+
 let cachedVoice: SpeechSynthesisVoice | null = null;
+// 合成音也占着唯一的播放位；停的时候要把它让出来
+let releaseSlot: (() => void) | null = null;
 
 function pickVoice(): SpeechSynthesisVoice | null {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
@@ -25,6 +29,22 @@ export function speakEn(text: string, rate = 0.92): boolean {
     u.pitch = 1;
     const v = pickVoice();
     if (v) u.voice = v;
+    // 抢唯一播放位：录音回放 / 老师原声正在响就先停掉
+    releaseSlot?.();
+    const release = claimAudio(() => {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        /* 忽略 */
+      }
+    });
+    releaseSlot = release;
+    const done = () => {
+      release();
+      if (releaseSlot === release) releaseSlot = null;
+    };
+    u.onend = done;
+    u.onerror = done;
     window.speechSynthesis.speak(u);
     return true;
   } catch {
@@ -38,4 +58,6 @@ export function stopSpeak(): void {
   } catch {
     // 忽略
   }
+  releaseSlot?.();
+  releaseSlot = null;
 }

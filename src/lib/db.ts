@@ -1,11 +1,74 @@
 // IndexedDB 封装：素材、录音、打卡记录、九宫格故事板
 // 不引入第三方库，避免额外依赖；所有数据只存在这台设备
-import type { Clip, GuidePage, Material, Recording, Session, SrtBank, Storyboard, TeacherAudio } from './types';
+import type { Clip, GuidePage, Material, Recording, RecordingKind, Session, SrtBank, Storyboard, TeacherAudio } from './types';
 
 const DB_NAME = 'family-speak-coach';
 const DB_VERSION = 6;
 
 export type StoreName = 'materials' | 'clips' | 'recordings' | 'sessions' | 'storyboards' | 'guides' | 'banks' | 'audios';
+
+/** 讲故事的关卡；unknown = 老数据认不出来，哪个关卡都不显示，避免串音 */
+export type RecordingLevel = 'practice' | 'assess' | 'final' | 'unknown';
+
+/** 一条录音属于哪个关卡：跟读不属于任何关卡，返回 null */
+export function levelOf(r: Recording): RecordingLevel | null {
+  if (r.kind !== 'retell') return null;
+  return r.mode ?? 'unknown';
+}
+
+/** 所有回放统一按这套 key 取：集 + 类型 + 关卡 + 题号（题号 null = 整段） */
+export function pickRecordings(
+  list: Recording[],
+  key: {
+    materialId?: string | null;
+    kind?: RecordingKind;
+    level?: RecordingLevel;
+    questionIndex?: number | null;
+    date?: string;
+  },
+): Recording[] {
+  return list.filter((r) => {
+    if (key.materialId !== undefined && r.materialId !== key.materialId) return false;
+    if (key.kind && r.kind !== key.kind) return false;
+    if (key.date && r.date !== key.date) return false;
+    if (key.level && levelOf(r) !== key.level) return false;
+    if (key.questionIndex !== undefined && (r.questionIndex ?? null) !== key.questionIndex) return false;
+    return true;
+  });
+}
+
+/** 老录音没写关卡时怎么补：先看旧字段和标签，再看同一天同一集的打卡记录，认不出就 unknown */
+function inferLevel(r: Recording, sessions: Session[]): Recording['mode'] {
+  if (typeof r.answered === 'number') return 'assess';
+  if (r.label.includes('大魔王')) return 'final';
+  if (r.label.includes('挑战')) return 'assess';
+  const s = sessions.find((x) => x.date === r.date && x.materialId === r.materialId && x.retell);
+  if (s) return 'practice';
+  return 'unknown';
+}
+
+let keyMigration: Promise<void> | null = null;
+
+/** 录音分组字段只补一次，补完记住；失败也不影响使用 */
+export function ensureRecordingKeys(): Promise<void> {
+  if (!keyMigration) {
+    keyMigration = migrateRecordingKeys().catch(() => {
+      // 读不出来就算了，下次打开再补
+      keyMigration = null;
+    });
+  }
+  return keyMigration;
+}
+
+async function migrateRecordingKeys(): Promise<void> {
+  const recs = await dbAll<Recording>('recordings');
+  const todo = recs.filter((r) => r.kind === 'retell' && !r.mode);
+  if (todo.length === 0) return;
+  const sessions = await dbAll<Session>('sessions');
+  for (const r of todo) {
+    await dbPut('recordings', { ...r, mode: inferLevel(r, sessions) });
+  }
+}
 
 let dbPromise: Promise<IDBDatabase> | null = null;
 
@@ -105,6 +168,8 @@ export async function getClips(materialId: string): Promise<Clip[]> {
 }
 
 export async function getRecordings(): Promise<Recording[]> {
+  // 先补齐关卡字段，页面读到的就是分好组的数据
+  await ensureRecordingKeys();
   const list = await dbAll<Recording>('recordings');
   return list.sort((a, b) => a.createdAt - b.createdAt);
 }

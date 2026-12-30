@@ -62,8 +62,12 @@ export interface Recording {
   createdAt: number;
   /** 讲故事这一遍点了几次提示（只记录，不评价） */
   hints?: number;
-  /** 讲故事模式：热身关 / 挑战关 */
-  mode?: 'practice' | 'assess' | 'final';
+  /** 讲故事模式：热身关 / 挑战关 / 大魔王；unknown = 老数据认不出来，不参与任何关卡的回放 */
+  mode?: 'practice' | 'assess' | 'final' | 'unknown';
+  /** 挑战关逐题录音：第几题（0 开始），没有这个字段就是整段录音 */
+  questionIndex?: number;
+  /** 挑战关逐题录音：这道题的问题原文，结束页列表用 */
+  question?: string;
   /** 挑战模式：答了几题、跳过哪几题、每题停留毫秒 */
   answered?: number;
   skipped?: number[];

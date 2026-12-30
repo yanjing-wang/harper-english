@@ -117,11 +117,12 @@ export default function Report() {
   const episode = materials.find((m) => m.id === episodeId) ?? null;
   const epRecs = episode ? recordings.filter((r) => r.materialId === episode.id) : [];
   const shadows = epRecs.filter((r) => r.kind === 'shadow');
-  const retells = epRecs.filter((r) => r.kind === 'retell');
+  // 只取整段讲故事的录音：挑战关逐题那八条不参与三版对比，免得拿一道题当一版
+  const retells = epRecs.filter((r) => r.kind === 'retell' && r.questionIndex == null);
   const lastOf = (arr: Recording[]) => (arr.length ? arr[arr.length - 1] : null);
   const epRetells = episode ? recordings.filter((r) => r.materialId === episode.id && r.kind === 'retell') : [];
   const lvDone = {
-    practice: epRetells.some((r) => !r.mode || r.mode === 'practice'),
+    practice: epRetells.some((r) => r.mode === 'practice'),
     assess: epRetells.some((r) => r.mode === 'assess'),
     final: epRetells.some((r) => r.mode === 'final'),
   };

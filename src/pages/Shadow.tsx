@@ -6,6 +6,7 @@ import { toast } from '../components/Toast';
 import { IconFolder, IconHeadphones, IconMic, IconPause, IconPlay } from '../components/Icons';
 import { dbPut, getMaterials, getRecordings } from '../lib/db';
 import { useObjectUrl, useRecorder, useWakeLock } from '../lib/hooks';
+import { claimAudio } from '../lib/audio-bus';
 import { clearResume, saveResume } from '../lib/progress';
 import { markPractice } from '../lib/session';
 import { computeTalkStats } from '../lib/stats';
@@ -30,6 +31,7 @@ export default function Shadow() {
   const [shadowTotal, setShadowTotal] = useState(0);
   const [saving, setSaving] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const releaseVideo = useRef<(() => void) | null>(null);
   const startedAtRef = useRef(0);
   const savedRef = useRef(false);
   const src = useObjectUrl(material?.blob ?? null);
@@ -131,6 +133,28 @@ export default function Shadow() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [src, rec.status, phase]);
+
+  // 视频原声也走同一套单一播放器：它一开口就顶掉别的回放，反过来点回放也会把它停下
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    const onPlay = () => {
+      releaseVideo.current?.();
+      releaseVideo.current = claimAudio(() => v.pause());
+    };
+    const onPause = () => {
+      releaseVideo.current?.();
+      releaseVideo.current = null;
+    };
+    v.addEventListener('play', onPlay);
+    v.addEventListener('pause', onPause);
+    return () => {
+      v.removeEventListener('play', onPlay);
+      v.removeEventListener('pause', onPause);
+      releaseVideo.current?.();
+      releaseVideo.current = null;
+    };
+  }, [src]);
 
   const begin = async () => {
     const v = videoRef.current;

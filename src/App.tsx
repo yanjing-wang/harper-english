@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
-import { ToastHost } from './components/Toast';
+import { ToastHost, toast } from './components/Toast';
 import { go, useRoute } from './lib/router';
+import { stopAllPlayback } from './lib/media-stop';
+import { stopAllRecordings } from './lib/hooks';
 import { ensurePersist } from './lib/persist';
 import { loadSettings } from './lib/settings';
 import { todayStr } from './lib/utils';
@@ -52,6 +54,28 @@ export default function App() {
       window.removeEventListener('popstate', toTop);
     };
   }, []);
+
+  // 路由一变（含返回、hashchange、popstate）就收口：停音视频、停合成音、停录音
+  useEffect(() => {
+    const kill = () => {
+      stopAllPlayback();
+      if (stopAllRecordings()) toast('已停止录音');
+    };
+    window.addEventListener('hashchange', kill);
+    window.addEventListener('popstate', kill);
+    return () => {
+      window.removeEventListener('hashchange', kill);
+      window.removeEventListener('popstate', kill);
+    };
+  }, []);
+
+  // 切页时页面组件卸载，也做一遍同样的清理，不只依赖路由钩子
+  useEffect(() => {
+    return () => {
+      stopAllPlayback();
+      if (stopAllRecordings()) toast('已停止录音');
+    };
+  }, [page]);
 
   let node = <Home />;
   switch (page) {

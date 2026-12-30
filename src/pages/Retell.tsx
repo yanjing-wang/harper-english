@@ -7,7 +7,7 @@ import { useAudioDeck } from '../components/Player';
 import { toast } from '../components/Toast';
 import { EmojiIcon, type EmojiName } from '../components/Emoji';
 import { IconChevron, IconFolder, IconSpeaker, IconStop } from '../components/Icons';
-import { dbPut, getBank, getGuides, getMaterials, getRecordings, getStoryboard, getTeacherAudio } from '../lib/db';
+import { dbDelete, dbPut, getBank, getGuides, getMaterials, getRecordings, getStoryboard, getTeacherAudio, pickRecordings } from '../lib/db';
 import { ensureStoryboard, subscribeStoryboard } from '../lib/storyboard';
 import { useObjectUrl, useRecorder, useWakeLock } from '../lib/hooks';
 import { clearResume, saveResume } from '../lib/progress';
@@ -15,6 +15,7 @@ import { markPractice } from '../lib/session';
 import { loadSettings } from '../lib/settings';
 import { computeTalkStats } from '../lib/stats';
 import { speakEn, stopSpeak } from '../lib/tts';
+import { claimAudio } from '../lib/audio-bus';
 import { GENERIC_NODES, scriptFor } from '../lib/retell-script';
 import type { Take } from '../lib/recorder';
 import { go, useRoute } from '../lib/router';
@@ -25,6 +26,12 @@ import { fmtMsClock, fmtSpeak, todayStr, uid } from '../lib/utils';
 const MAX_MS = 5 * 60 * 1000;
 const SUGGEST_MS = 3 * 60 * 1000;
 const KEYWORD_MS = 3000;
+/** 挑战关每题最多录多久；到了自动收尾，孩子不用一直盯着 */
+const QUESTION_MAX_MS = 60 * 1000;
+/** 挑战关逐题统计卡壳：每题内静音超过 3 秒算一次 */
+const QUESTION_STALL_MS = 3000;
+/** 静音超过 8 秒只提醒一次，不强制停 */
+const SILENCE_HINT_MS = 8000;
 
 type Level = 'practice' | 'assess' | 'final';
 
@@ -34,15 +41,21 @@ const LEVELS: { key: Level; title: string; desc: string; icon: EmojiName }[] = [
   { key: 'final', title: '大魔王', desc: '只看九宫格，自己完整讲一遍', icon: 'monster' },
 ];
 
+/** 挑战关某一题录下来的那一条 */
+interface QTake {
+  id: string;
+  url: string;
+  durationMs: number;
+  stalls: number;
+  createdAt: number;
+}
+
 interface DoneInfo {
   kind: Level;
   stats: TalkStats;
   ms: number;
   blob: Blob;
   hints?: number;
-  answered?: number;
-  skipped?: number[];
-  dwellMs?: number[];
 }
 
 export default function Retell() {
@@ -68,17 +81,20 @@ export default function Retell() {
   const [keywordOn, setKeywordOn] = useState(false);
   const [hintTaps, setHintTaps] = useState(0);
   const [aIdx, setAIdx] = useState(0);
-  const [answered, setAnswered] = useState<number[]>([]);
-  const [skipped, setSkipped] = useState<number[]>([]);
-  const [dwell, setDwell] = useState<number[]>([]);
+  /** 挑战关逐题录音：题号 → 这一题的那一条 */
+  const [qTakes, setQTakes] = useState<Record<number, QTake>>({});
   const [phase, setPhase] = useState<'idle' | 'recording' | 'done'>('idle');
   const [done, setDone] = useState<DoneInfo | null>(null);
   const startedAtRef = useRef(0);
   const savedRef = useRef(false);
   const keywordTimer = useRef(0);
-  const qStart = useRef(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const audioStopAt = useRef(0);
+  const releaseTeacher = useRef<(() => void) | null>(null);
+  const qTakesRef = useRef<Record<number, QTake>>({});
+  qTakesRef.current = qTakes;
+  const assessStartRef = useRef(0);
+  const silenceHinted = useRef(false);
   const audioUrl = useObjectUrl(teacherAudio?.blob ?? null);
   const curUrl = useObjectUrl(done?.blob ?? null);
   const deck = useAudioDeck();
@@ -88,17 +104,25 @@ export default function Retell() {
   // 切关（列表 ↔ 二级页）时把这一关的状态从头开始
   useEffect(() => {
     stopSpeak();
+    deck.stop();
+    stopAudio();
     setPhase('idle');
     setDone(null);
     setStep(0);
-    setAIdx(0);
-    setAnswered([]);
-    setSkipped([]);
-    setDwell([]);
     setHintTaps(0);
     setHintLevel(1);
     setKeywordOn(false);
     savedRef.current = false;
+    assessStartRef.current = 0;
+    // 挑战关直接落在第一道还没答的题上
+    if (lvParam === 'assess') {
+      const takes = qTakesRef.current;
+      const first = assessNodes.findIndex((_, i) => !takes[i]);
+      setAIdx(first < 0 ? 0 : first);
+    } else {
+      setAIdx(0);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lvParam]);
 
   const base = scriptFor(material);
@@ -133,9 +157,9 @@ export default function Retell() {
   const chalQ = bank?.challenge[Math.min(aIdx, bank.challenge.length - 1)];
   const maxLevel = settings.showModel ? 4 : 3;
 
-  // 自动停时也要知道当前阶段与已答的题，所以放一份最新值
-  const liveRef = useRef({ level, answered, skipped, dwell, aIdx, hintTaps });
-  liveRef.current = { level, answered, skipped, dwell, aIdx, hintTaps };
+  // 自动停时也要知道当前在哪一关、第几题，所以放一份最新值
+  const liveRef = useRef({ level, aIdx });
+  liveRef.current = { level, aIdx };
 
   useEffect(() => {
     let alive = true;
@@ -164,7 +188,31 @@ export default function Retell() {
       if (alive) setGuides(g);
     });
     void getRecordings().then((list) => {
-      if (alive) setRecs(list.filter((r) => r.materialId === material.id && r.kind === 'retell'));
+      if (!alive) return;
+      setRecs(pickRecordings(list, { materialId: material.id, kind: 'retell' }));
+      // 挑战关逐题录音：只认「这集 + 挑战关 + 题号」，刷新后接着做，绝不借用别的关卡的录音
+      const map: Record<number, QTake> = {};
+      const todayQs = pickRecordings(list, {
+        materialId: material.id,
+        kind: 'retell',
+        level: 'assess',
+        date: todayStr(),
+      }).filter((r) => r.questionIndex != null);
+      for (const r of todayQs.sort((a, b) => a.createdAt - b.createdAt)) {
+        const idx = r.questionIndex as number;
+        const old = map[idx];
+        if (old) URL.revokeObjectURL(old.url);
+        map[idx] = {
+          id: r.id,
+          url: URL.createObjectURL(r.blob),
+          durationMs: r.durationMs,
+          stalls: r.stats?.longPauses ?? 0,
+          createdAt: r.createdAt,
+        };
+      }
+      setQTakes(map);
+      const first = assessNodes.findIndex((_, i) => !map[i]);
+      if (first >= 0) setAIdx(first);
     });
     void getBank(material.id).then((b) => {
       if (alive) setBank(b);
@@ -193,13 +241,7 @@ export default function Retell() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step, phase, loaded, material?.id, level]);
 
-  // 挑战关：每换一题念一遍题，没有任何提示按钮
-  useEffect(() => {
-    if (isList || phase !== 'recording' || level !== 'assess') return;
-    if (teacherAudio) return;
-    speakEn(assessNodes[Math.min(aIdx, assessNodes.length - 1)].question);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [aIdx, level, phase]);
+  // 挑战关不自动念题：题在录音，念题会被一起录进去；想听点「听老师问」
 
   useEffect(() => () => stopSpeak(), []);
 
@@ -218,14 +260,35 @@ export default function Retell() {
     } catch {
       // 元数据还没到，忽略这次定位
     }
+    // 老师原声也抢唯一播放位：录音回放 / 合成音在响的话先停掉
+    releaseTeacher.current?.();
+    const release = claimAudio(() => {
+      el.pause();
+      setAudioPlaying(false);
+    });
+    releaseTeacher.current = release;
     void el
       .play()
       .then(() => setAudioPlaying(true))
-      .catch(() => setAudioPlaying(false));
+      .catch(() => {
+        release();
+        if (releaseTeacher.current === release) releaseTeacher.current = null;
+        setAudioPlaying(false);
+      });
   };
 
   const stopAudio = () => {
-    audioRef.current?.pause();
+    releaseTeacher.current?.();
+    releaseTeacher.current = null;
+    const el = audioRef.current;
+    if (el) {
+      el.pause();
+      try {
+        el.currentTime = 0;
+      } catch {
+        // 元数据没到时忽略
+      }
+    }
     setAudioPlaying(false);
   };
 
@@ -271,51 +334,66 @@ export default function Retell() {
     }
     savedRef.current = true;
     const stats = computeTalkStats(t.samples, { stallMs: stallSec * 1000 });
-    const hints = liveRef.current.hintTaps;
+    const hints = hintTaps;
     setDone({ kind, stats, ms: t.durationMs, blob: t.blob, hints: kind === 'practice' ? hints : undefined });
     setPhase('done');
     await persistRec(t, stats, kind === 'practice' ? { mode: 'practice', hints } : { mode: 'final' });
     void refreshRecs();
   };
 
-  /** 挑战关：连同答题数据一起存 */
-  const saveAssess = async (t: Take | null, data?: { answered: number[]; skipped: number[]; dwell: number[] }) => {
-    if (savedRef.current) return;
-    const cur = data ?? {
-      answered: liveRef.current.answered,
-      skipped: liveRef.current.skipped,
-      dwell: liveRef.current.dwell,
+  /**
+   * 挑战关：这一题单独落一条录音。
+   * 落库带 mode='assess' + questionIndex，回放只按这套 key 取，不会串到别的关卡。
+   */
+  const saveQuestionTake = async (idx: number, t: Take) => {
+    if (!material) return;
+    const stats = computeTalkStats(t.samples, { stallMs: QUESTION_STALL_MS });
+    const item: Recording = {
+      id: uid(),
+      date: todayStr(),
+      materialId: material.id,
+      kind: 'retell',
+      label: `挑战关 · 第 ${idx + 1} 题 · ${material.episode || material.title}`,
+      blob: t.blob,
+      mimeType: t.mimeType,
+      ext: t.ext,
+      durationMs: t.durationMs,
+      refDurationMs: null,
+      stats,
+      sessionId: `${todayStr()}-${material.id}`,
+      createdAt: Date.now(),
+      mode: 'assess',
+      questionIndex: idx,
+      question: assessNodes[idx]?.question,
     };
-    if (!t) {
-      setPhase('idle');
-      toast('这次没录到声音，再试一次');
+    const old = qTakesRef.current[idx];
+    try {
+      // 同一题只留最新一条：旧的先删掉，再写新的
+      if (old) await dbDelete('recordings', old.id);
+      await dbPut('recordings', item);
+    } catch {
+      toast('录音保存失败，检查一下存储空间');
       return;
     }
-    savedRef.current = true;
-    const stats = computeTalkStats(t.samples, { stallMs: stallSec * 1000 });
-    setDone({
-      kind: 'assess',
-      stats,
-      ms: t.durationMs,
-      blob: t.blob,
-      answered: cur.answered.length,
-      skipped: cur.skipped,
-      dwellMs: cur.dwell,
-    });
-    setPhase('done');
-    await persistRec(t, stats, {
-      mode: 'assess',
-      answered: cur.answered.length,
-      skipped: cur.skipped,
-      dwellMs: cur.dwell,
-    });
+    if (old) URL.revokeObjectURL(old.url);
+    setQTakes((prev) => ({
+      ...prev,
+      [idx]: {
+        id: item.id,
+        url: URL.createObjectURL(item.blob),
+        durationMs: item.durationMs,
+        stalls: stats.longPauses,
+        createdAt: item.createdAt,
+      },
+    }));
+    rec.reset();
     void refreshRecs();
   };
 
   const refreshRecs = async () => {
     if (!material) return;
     const list = await getRecordings();
-    setRecs(list.filter((r) => r.materialId === material.id && r.kind === 'retell'));
+    setRecs(pickRecordings(list, { materialId: material.id, kind: 'retell' }));
   };
 
   const persistRec = async (t: Take, stats: TalkStats, extra: Partial<Recording>) => {
@@ -353,18 +431,35 @@ export default function Retell() {
   };
 
   const rec = useRecorder({
-    maxMs: MAX_MS,
-    stallMs: stallSec * 1000,
+    // 挑战关是逐题录，每题最多一分钟；整段录音还是五分钟
+    maxMs: level === 'assess' ? QUESTION_MAX_MS : MAX_MS,
+    stallMs: level === 'assess' ? QUESTION_STALL_MS : stallSec * 1000,
     onAutoStop: (t) => {
       const lv = liveRef.current.level;
-      if (lv === 'assess') void saveAssess(t);
-      else void saveTake(lv === 'final' ? 'final' : 'practice', t);
+      if (lv === 'assess') {
+        // 到点 / 熄屏被自动收尾：已经录到的照常存成这一题
+        if (!t) {
+          setPhase('idle');
+          toast('这次没录到声音，再试一次');
+          return;
+        }
+        void saveQuestionTake(liveRef.current.aIdx, t).then(() => setPhase('idle'));
+        return;
+      }
+      void saveTake(lv === 'final' ? 'final' : 'practice', t);
     },
   });
 
+  /** 开录前先把所有在响的声音收掉：回放、老师原声、合成音 */
+  const quietBeforeRecord = () => {
+    deck.stop();
+    stopAudio();
+    stopSpeak();
+  };
+
   const beginPractice = async () => {
     if (!material) return;
-    stopSpeak();
+    quietBeforeRecord();
     clearKeyword();
     savedRef.current = false;
     setDone(null);
@@ -375,46 +470,120 @@ export default function Retell() {
     setPhase('recording');
   };
 
-  const beginAssess = async () => {
-    if (!material) return;
-    stopSpeak();
-    savedRef.current = false;
-    setDone(null);
-    setAnswered([]);
-    setSkipped([]);
-    setDwell([]);
-    setAIdx(0);
-    startedAtRef.current = Date.now();
+  /** 挑战关开始答这一题：不自动开录，点了才开始 */
+  const beginQuestion = async () => {
+    if (!material || phase === 'recording') return;
+    quietBeforeRecord();
+    silenceHinted.current = false;
+    rec.reset();
     const ok = await rec.start();
     if (!ok) return;
+    if (!assessStartRef.current) assessStartRef.current = Date.now();
     saveResume(material.id, 'retell');
-    qStart.current = Date.now();
     setPhase('recording');
   };
 
-  const answerOne = (skip: boolean) => {
-    const spent = Date.now() - qStart.current;
-    const nextAnswered = skip ? answered : [...answered, aIdx];
-    const nextSkipped = skip ? [...skipped, aIdx] : skipped;
-    const nextDwell = [...dwell, spent];
-    setAnswered(nextAnswered);
-    setSkipped(nextSkipped);
-    setDwell(nextDwell);
-    if (aIdx < assessNodes.length - 1) {
-      setAIdx(aIdx + 1);
-      qStart.current = Date.now();
+  /** 点「答完了」：停麦，这一题单独存一条 */
+  const stopQuestion = async () => {
+    const t = await rec.stop();
+    if (!t) {
+      setPhase('idle');
+      toast('这次没录到声音，再试一次');
       return;
     }
-    void (async () => {
-      const t = await rec.stop();
-      await saveAssess(t, { answered: nextAnswered, skipped: nextSkipped, dwell: nextDwell });
-    })();
+    await saveQuestionTake(aIdx, t);
+    setPhase('idle');
+  };
+
+  /** 重录：本题上一遍直接丢掉，删之前确认一次 */
+  const reRecord = async () => {
+    const old = qTakes[aIdx];
+    if (old && !window.confirm('重录会覆盖这道题刚才那一条，旧的就删掉了，确定吗？')) return;
+    deck.stop();
+    if (old) {
+      try {
+        await dbDelete('recordings', old.id);
+      } catch {
+        // 删失败也继续，新的写进去后旧的自然被替换
+      }
+      URL.revokeObjectURL(old.url);
+      setQTakes((prev) => {
+        const next = { ...prev };
+        delete next[aIdx];
+        return next;
+      });
+      void refreshRecs();
+    }
+    await beginQuestion();
+  };
+
+  /** 跳到任意一题：八题顺序随意 */
+  const jumpTo = (i: number) => {
+    if (phase === 'recording') return;
+    deck.stop();
+    stopAudio();
+    stopSpeak();
+    setAIdx(i);
+  };
+
+  /** 下一道还没答的题；全答完了就停在原地 */
+  const nextQuestion = () => {
+    for (let i = aIdx + 1; i < assessNodes.length; i += 1) {
+      if (!qTakes[i]) {
+        jumpTo(i);
+        return;
+      }
+    }
+    for (let i = 0; i < aIdx; i += 1) {
+      if (!qTakes[i]) {
+        jumpTo(i);
+        return;
+      }
+    }
+  };
+
+  /** 八题都答完，进结果页；卡壳总数在这里一次性写进当天打卡 */
+  const showAssessResult = async () => {
+    if (!material) return;
+    const takes = qTakesRef.current;
+    const stalls = Object.values(takes).reduce((n, x) => n + x.stalls, 0);
+    deck.stop();
+    stopAudio();
+    stopSpeak();
+    setPhase('done');
+    await markPractice({
+      materialId: material.id,
+      episode: material.episode,
+      feature: 'retell',
+      stalls,
+      startedAt: assessStartRef.current || Date.now(),
+    });
+    clearResume();
+  };
+
+  /** 再挑战一次：今天这八题一起清掉，从第一题重来 */
+  const restartAssess = async () => {
+    if (!window.confirm('重新挑战会删掉今天这八题的录音，确定吗？')) return;
+    deck.stop();
+    const takes = qTakesRef.current;
+    for (const t of Object.values(takes)) {
+      URL.revokeObjectURL(t.url);
+      try {
+        await dbDelete('recordings', t.id);
+      } catch {
+        // 删不掉就留着，不影响新一轮
+      }
+    }
+    setQTakes({});
+    setAIdx(0);
+    assessStartRef.current = 0;
+    setPhase('idle');
+    void refreshRecs();
   };
 
   const finishRecording = async () => {
     const t = await rec.stop();
-    if (level === 'assess') await saveAssess(t);
-    else await saveTake(level, t);
+    await saveTake(level, t);
   };
 
   const restart = async () => {
@@ -423,16 +592,23 @@ export default function Retell() {
     setDone(null);
     savedRef.current = false;
     setPhase('idle');
-    if (level === 'assess') {
-      setAnswered([]);
-      setSkipped([]);
-      setDwell([]);
-      setAIdx(0);
-    } else if (level === 'practice') {
+    if (level === 'practice') {
       setHintTaps(0);
       gotoStep(0);
     }
   };
+
+  // 挑战关录音中：静音超过 8 秒只提醒一次，不强制停（2 秒、3 秒都不管）
+  useEffect(() => {
+    if (phase !== 'recording' || level !== 'assess') {
+      silenceHinted.current = false;
+      return;
+    }
+    if (rec.silenceMs >= SILENCE_HINT_MS && !silenceHinted.current) {
+      silenceHinted.current = true;
+      toast('停了 8 秒了，想好了接着说，不会打断你');
+    }
+  }, [rec.silenceMs, phase, level]);
 
 
   if (!loaded) {
@@ -470,11 +646,16 @@ export default function Retell() {
   const hasBoard = !!board && board.picks.length > 0;
   const activeGuide = guides.find((g) => g.id === refTab) ?? null;
   const remainMs = Math.max(0, SUGGEST_MS - rec.elapsedMs);
-  const upgrade =
-    !!done && done.kind === 'assess' && (done.answered ?? 0) === assessNodes.length && (done.skipped ?? []).length === 0;
+  const answeredCount = Object.keys(qTakes).length;
+  const allAnswered = assessNodes.length > 0 && answeredCount >= assessNodes.length;
+  const curTake = qTakes[aIdx] ?? null;
+  const qPlaying = deck.currentId === `q${aIdx}`;
+  const totalQTakes =
+    Object.values(qTakes).reduce((n, t) => n + t.durationMs, 0);
+  const totalQStalls = Object.values(qTakes).reduce((n, t) => n + t.stalls, 0);
 
-  const levelRecs = (lv: Level) =>
-    recs.filter((r) => (lv === 'practice' ? !r.mode || r.mode === 'practice' : r.mode === lv));
+  // 所有回放都按关卡分组，热身关与大魔王各取各的
+  const levelRecs = (lv: Level) => recs.filter((r) => r.kind === 'retell' && r.mode === lv);
   const statusOf = (lv: Level): { text: string; cls: string } => {
     if (material.passedAt) return { text: '已通过', cls: 'pill-green' };
     if (levelRecs(lv).length > 0) return { text: '已做', cls: 'pill-green' };
@@ -715,31 +896,33 @@ export default function Retell() {
           </>
         )}
 
-        {/* 挑战关：只有题，没有提示 */}
-        {level === 'assess' && phase === 'idle' && (
-          <div className="card q-card" style={{ marginTop: 14 }}>
-            <div className="h2">八道题，自己讲</div>
-            <p className="lead" style={{ marginTop: 8 }}>
-              没有提示也没有图。答完点「答完了」，卡住就点「跳过」，全程录音。
-            </p>
-            <button className="btn btn-primary btn-block" style={{ marginTop: 14, minHeight: 66, fontSize: 20 }} onClick={() => void beginAssess()}>
-              开始挑战
-            </button>
-          </div>
-        )}
-
-        {level === 'assess' && phase === 'recording' && (
+        {/* 挑战关：逐题录音，八题顺序随意 */}
+        {level === 'assess' && phase !== 'done' && (
           <div className="card q-card" style={{ marginTop: 14 }}>
             <div className="row-between">
               <div className="tiny">
-                第 {aIdx + 1} / {assessNodes.length} 题 · 已录 {fmtMsClock(rec.elapsedMs)}
+                第 {aIdx + 1} / {assessNodes.length} 题 · 已答 {answeredCount} 题
               </div>
-              <div className="step-dots">
-                {assessNodes.map((_, i) => (
-                  <i key={i} className={i === aIdx ? 'now' : i < aIdx ? 'done' : ''} />
-                ))}
+              <div className="tiny">
+                {allAnswered ? '八题都答完了' : `还差 ${assessNodes.length - answeredCount} 题`}
               </div>
             </div>
+
+            <div className="chips" style={{ marginTop: 10 }}>
+              {assessNodes.map((_, i) => (
+                <button
+                  key={i}
+                  className={`chip${i === aIdx ? ' on' : ''}`}
+                  style={{ minHeight: 38, padding: '0 12px', minWidth: 44 }}
+                  disabled={phase === 'recording'}
+                  onClick={() => jumpTo(i)}
+                >
+                  {i + 1}
+                  {qTakes[i] ? ' · 已答' : ''}
+                </button>
+              ))}
+            </div>
+
             {board && board.picks.length === 9 && (
               <div style={{ marginTop: 12 }}>
                 <StoryboardGrid
@@ -752,7 +935,13 @@ export default function Retell() {
             )}
             <div className="q-en">{qNode.question}</div>
             {audioUrl && chalQ?.startMs != null && (
-              <button className="btn btn-sm btn-white" style={{ marginTop: 10 }} aria-label="听老师问" onClick={() => playTeacher(chalQ)}>
+              <button
+                className="btn btn-sm btn-white"
+                style={{ marginTop: 10 }}
+                aria-label="听老师问"
+                disabled={phase === 'recording'}
+                onClick={() => playTeacher(chalQ)}
+              >
                 <IconSpeaker size={16} />
                 {audioPlaying ? '再听一遍' : '听老师问'}
               </button>
@@ -769,17 +958,97 @@ export default function Retell() {
                 <span className="hint-keyword">{qNode.keyword}</span>
               </div>
             )}
-            <button
-              className="btn btn-primary btn-block"
-              style={{ marginTop: 16, minHeight: 66, fontSize: 20 }}
-              onClick={() => answerOne(false)}
-            >
-              {aIdx >= assessNodes.length - 1 ? '答完了，结束' : '答完了'}
-            </button>
-            <button className="btn btn-quiet btn-block" style={{ marginTop: 8 }} onClick={() => answerOne(true)}>
-              跳过
-            </button>
+
+            {/* 录音中：只看时间和卡壳数，点「答完了」结束这一题 */}
+            {phase === 'recording' && (
+              <>
+                <div className="rec-bar" style={{ marginTop: 14 }}>
+                  <div style={{ minWidth: 96 }}>
+                    <div className="tiny">这一题</div>
+                    <div className="time">{fmtMsClock(rec.elapsedMs)}</div>
+                  </div>
+                  <div style={{ flex: 1 }} />
+                  <div className="pill">卡壳 {rec.liveStats.longPauses} 次</div>
+                </div>
+                <button
+                  className="btn btn-primary btn-block"
+                  style={{ marginTop: 12, minHeight: 66, fontSize: 20 }}
+                  onClick={() => void stopQuestion()}
+                >
+                  <IconStop size={16} />
+                  答完了
+                </button>
+                <div className="tiny" style={{ textAlign: 'center', marginTop: 8 }}>
+                  停 8 秒只会提醒一次，不会打断你
+                </div>
+              </>
+            )}
+
+            {/* 没在录：没答就「开始答」，答过就本题回放 + 重录 */}
+            {phase === 'idle' && !curTake && (
+              <button
+                className="btn btn-primary btn-block"
+                style={{ marginTop: 16, minHeight: 66, fontSize: 20 }}
+                onClick={() => void beginQuestion()}
+              >
+                开始答
+              </button>
+            )}
+
+            {phase === 'idle' && curTake && (
+              <>
+                <div className="card" style={{ marginTop: 14, padding: 12, background: '#faf6ee', boxShadow: 'none' }}>
+                  <div className="row-between">
+                    <div className="tiny">
+                      本题录音 · {fmtMsClock(curTake.durationMs)} · 卡壳 {curTake.stalls} 次
+                    </div>
+                    <button
+                      className="btn btn-sm btn-white"
+                      onClick={() => {
+                        if (qPlaying) deck.stop();
+                        else deck.play(`q${aIdx}`, curTake.url);
+                      }}
+                    >
+                      {qPlaying ? '暂停' : '回放'}
+                    </button>
+                  </div>
+                </div>
+                <button className="btn btn-white btn-block" style={{ marginTop: 10 }} onClick={() => void reRecord()}>
+                  重录这道题
+                </button>
+                {!allAnswered && (
+                  <button
+                    className="btn btn-primary btn-block"
+                    style={{ marginTop: 10, minHeight: 60, fontSize: 19 }}
+                    onClick={nextQuestion}
+                  >
+                    下一题
+                  </button>
+                )}
+              </>
+            )}
+
+            {allAnswered && phase === 'idle' && (
+              <>
+                <div className="banner" style={{ marginTop: 12 }}>
+                  八题都答完了 · 一共讲了 {fmtSpeak(totalQTakes / 1000)} · 卡壳 {totalQStalls} 次
+                </div>
+                <button
+                  className="btn btn-primary btn-block"
+                  style={{ marginTop: 12, minHeight: 66, fontSize: 20 }}
+                  onClick={() => void showAssessResult()}
+                >
+                  看结果
+                </button>
+              </>
+            )}
           </div>
+        )}
+
+        {level === 'assess' && phase === 'recording' && (
+          <p className="tiny" style={{ marginTop: 10, textAlign: 'center' }}>
+            这道题录完点「答完了」，回头还能重录
+          </p>
         )}
 
         {/* 大魔王：只有九宫格，一个问题都不出 */}
@@ -897,52 +1166,46 @@ export default function Retell() {
           </div>
         )}
 
-        {/* 挑战关结束：一张反馈卡 */}
-        {phase === 'done' && done && done.kind === 'assess' && (
+        {/* 挑战关结束：按题列出时长、卡壳、回放 */}
+        {level === 'assess' && phase === 'done' && (
           <div className="card" style={{ marginTop: 18, padding: 24 }}>
             <div style={{ fontSize: 30, fontWeight: 800, letterSpacing: '-0.01em' }}>挑战关完成</div>
             <div className="muted" style={{ marginTop: 6 }}>
-              答了 {done.answered} 题 · 跳过 {(done.skipped ?? []).length} 题
-              {(done.skipped ?? []).length > 0 ? `（第 ${(done.skipped ?? []).map((i) => i + 1).join('、')} 题）` : ''}
+              八题都答完了 · 一共讲了 {fmtSpeak(totalQTakes / 1000)} · 卡壳 {totalQStalls} 次（每题静音超过 3 秒记一次）
             </div>
 
-            <div className="hint-row" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 8 }}>
-              <span className="hint-label">每题停留</span>
-              <div className="row wrap" style={{ gap: 6 }}>
-                {(done.dwellMs ?? []).map((ms, i) => (
-                  <span key={i} className="dwell-chip">
-                    {i + 1} · {Math.max(1, Math.round(ms / 1000))}″
-                  </span>
-                ))}
-              </div>
+            <div className="list" style={{ marginTop: 12 }}>
+              {assessNodes.map((n, i) => {
+                const t = qTakes[i];
+                const rowPlaying = deck.currentId === `r${i}`;
+                return (
+                  <div className="item" key={i}>
+                    <div className="grow">
+                      <div className="item-title">
+                        第 {i + 1} 题 · {t ? fmtMsClock(t.durationMs) : '没录'}
+                      </div>
+                      <div className="item-sub" style={{ maxHeight: 40, overflow: 'hidden' }}>
+                        {n.question}
+                      </div>
+                      <div className="item-sub">卡壳 {t?.stalls ?? 0} 次</div>
+                    </div>
+                    <button
+                      className="btn btn-sm btn-white"
+                      disabled={!t}
+                      onClick={() => {
+                        if (!t) return;
+                        if (rowPlaying) deck.stop();
+                        else deck.play(`r${i}`, t.url);
+                      }}
+                    >
+                      {rowPlaying ? '暂停' : '回放'}
+                    </button>
+                  </div>
+                );
+              })}
             </div>
 
-            <div className="muted" style={{ marginTop: 10 }}>
-              卡壳 {done.stats.longPauses} 次（静音超过 {stallSec} 秒记一次）· 讲了 {fmtSpeak(done.ms / 1000)}
-            </div>
-
-            {upgrade ? (
-              <div className="banner" style={{ marginTop: 12 }}>
-                全都答了，没有跳过——可以升级了。
-              </div>
-            ) : (
-              <div className="banner banner-plain" style={{ marginTop: 12 }}>
-                跳过的题下次热身关时多问一遍就好，不扣什么。
-              </div>
-            )}
-
-            <button
-              className="btn btn-primary btn-block"
-              style={{ marginTop: 14, minHeight: 64, fontSize: 19 }}
-              disabled={!curUrl}
-              onClick={() => {
-                if (playing) deck.stop();
-                else if (curUrl) deck.play('cur', curUrl);
-              }}
-            >
-              {playing ? '暂停播放' : '▶ 回放听听'}
-            </button>
-            <button className="btn btn-ghost btn-block" style={{ marginTop: 10 }} onClick={() => void restart()}>
+            <button className="btn btn-ghost btn-block" style={{ marginTop: 12 }} onClick={() => void restartAssess()}>
               再挑战一次
             </button>
           </div>
@@ -994,9 +1257,15 @@ export default function Retell() {
             if (audioStopAt.current > 0 && el.currentTime * 1000 >= audioStopAt.current) {
               el.pause();
               setAudioPlaying(false);
+              releaseTeacher.current?.();
+              releaseTeacher.current = null;
             }
           }}
-          onEnded={() => setAudioPlaying(false)}
+          onEnded={() => {
+            setAudioPlaying(false);
+            releaseTeacher.current?.();
+            releaseTeacher.current = null;
+          }}
         />
       )}
       {zoom && <ImageViewer src={zoom} onClose={() => setZoom(null)} />}
