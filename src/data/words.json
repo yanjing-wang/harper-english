@@ -1,0 +1,4122 @@
+[
+ {
+  "word": "beach",
+  "type": "rule",
+  "group": "ee / ea（长音 iː）",
+  "meaning": "沙滩"
+ },
+ {
+  "word": "cheap",
+  "type": "rule",
+  "group": "ee / ea（长音 iː）",
+  "meaning": "便宜的"
+ },
+ {
+  "word": "cheese",
+  "type": "rule",
+  "group": "ee / ea（长音 iː）",
+  "meaning": "奶酪"
+ },
+ {
+  "word": "cleaner",
+  "type": "rule",
+  "group": "ee / ea（长音 iː）",
+  "meaning": "清洁工"
+ },
+ {
+  "word": "coffee",
+  "type": "rule",
+  "group": "ee / ea（长音 iː）",
+  "meaning": "咖啡"
+ },
+ {
+  "word": "cream",
+  "type": "rule",
+  "group": "ee / ea（长音 iː）",
+  "meaning": "奶油"
+ },
+ {
+  "word": "degree",
+  "type": "rule",
+  "group": "ee / ea（长音 iː）",
+  "meaning": "度数"
+ },
+ {
+  "word": "east",
+  "type": "rule",
+  "group": "ee / ea（长音 iː）",
+  "meaning": "东"
+ },
+ {
+  "word": "engineer",
+  "type": "rule",
+  "group": "ee / ea（长音 iː）",
+  "meaning": "工程师"
+ },
+ {
+  "word": "feel",
+  "type": "rule",
+  "group": "ee / ea（长音 iː）",
+  "meaning": "感觉"
+ },
+ {
+  "word": "jeans",
+  "type": "rule",
+  "group": "ee / ea（长音 iː）",
+  "meaning": "牛仔裤"
+ },
+ {
+  "word": "meal",
+  "type": "rule",
+  "group": "ee / ea（长音 iː）",
+  "meaning": "一顿饭"
+ },
+ {
+  "word": "meat",
+  "type": "rule",
+  "group": "ee / ea（长音 iː）",
+  "meaning": "肉"
+ },
+ {
+  "word": "sea",
+  "type": "rule",
+  "group": "ee / ea（长音 iː）",
+  "meaning": "海洋",
+  "prompt": "swim in the sea",
+  "homophone": "sea/see"
+ },
+ {
+  "word": "team",
+  "type": "rule",
+  "group": "ee / ea（长音 iː）",
+  "meaning": "团队"
+ },
+ {
+  "word": "teenager",
+  "type": "rule",
+  "group": "ee / ea（长音 iː）",
+  "meaning": "青少年"
+ },
+ {
+  "word": "tree",
+  "type": "rule",
+  "group": "ee / ea（长音 iː）",
+  "meaning": "树"
+ },
+ {
+  "word": "brain",
+  "type": "rule",
+  "group": "ai / ay / a_e（长音 eɪ）",
+  "meaning": "大脑"
+ },
+ {
+  "word": "chair",
+  "type": "rule",
+  "group": "ai / ay / a_e（长音 eɪ）",
+  "meaning": "椅子"
+ },
+ {
+  "word": "email",
+  "type": "rule",
+  "group": "ai / ay / a_e（长音 eɪ）",
+  "meaning": "邮件"
+ },
+ {
+  "word": "fail",
+  "type": "rule",
+  "group": "ai / ay / a_e（长音 eɪ）",
+  "meaning": "失败"
+ },
+ {
+  "word": "holiday",
+  "type": "rule",
+  "group": "ai / ay / a_e（长音 eɪ）",
+  "meaning": "假期"
+ },
+ {
+  "word": "motorway",
+  "type": "rule",
+  "group": "ai / ay / a_e（长音 eɪ）",
+  "meaning": "高速公路"
+ },
+ {
+  "word": "pain",
+  "type": "rule",
+  "group": "ai / ay / a_e（长音 eɪ）",
+  "meaning": "疼痛"
+ },
+ {
+  "word": "painter",
+  "type": "rule",
+  "group": "ai / ay / a_e（长音 eɪ）",
+  "meaning": "画家"
+ },
+ {
+  "word": "rain",
+  "type": "rule",
+  "group": "ai / ay / a_e（长音 eɪ）",
+  "meaning": "雨"
+ },
+ {
+  "word": "raincoat",
+  "type": "rule",
+  "group": "ai / ay / a_e（长音 eɪ）",
+  "meaning": "雨衣"
+ },
+ {
+  "word": "sailing",
+  "type": "rule",
+  "group": "ai / ay / a_e（长音 eɪ）",
+  "meaning": "帆船运动，航行"
+ },
+ {
+  "word": "trainer",
+  "type": "rule",
+  "group": "ai / ay / a_e（长音 eɪ）",
+  "meaning": "运动鞋"
+ },
+ {
+  "word": "trainers",
+  "type": "rule",
+  "group": "ai / ay / a_e（长音 eɪ）",
+  "meaning": "运动鞋"
+ },
+ {
+  "word": "waiter",
+  "type": "rule",
+  "group": "ai / ay / a_e（长音 eɪ）",
+  "meaning": "服务员"
+ },
+ {
+  "word": "waitress",
+  "type": "rule",
+  "group": "ai / ay / a_e（长音 eɪ）",
+  "meaning": "女服务员"
+ },
+ {
+  "word": "brake",
+  "type": "rule",
+  "group": "ai / ay / a_e（长音 eɪ）",
+  "meaning": "刹车"
+ },
+ {
+  "word": "cafe",
+  "type": "rule",
+  "group": "ai / ay / a_e（长音 eɪ）",
+  "meaning": "咖啡馆"
+ },
+ {
+  "word": "cake",
+  "type": "rule",
+  "group": "ai / ay / a_e（长音 eɪ）",
+  "meaning": "蛋糕"
+ },
+ {
+  "word": "change",
+  "type": "rule",
+  "group": "ai / ay / a_e（长音 eɪ）",
+  "meaning": "零钱"
+ },
+ {
+  "word": "game",
+  "type": "rule",
+  "group": "ai / ay / a_e（长音 eɪ）",
+  "meaning": "游戏"
+ },
+ {
+  "word": "gate",
+  "type": "rule",
+  "group": "ai / ay / a_e（长音 eɪ）",
+  "meaning": "大门"
+ },
+ {
+  "word": "grape",
+  "type": "rule",
+  "group": "ai / ay / a_e（长音 eɪ）",
+  "meaning": "葡萄"
+ },
+ {
+  "word": "lake",
+  "type": "rule",
+  "group": "ai / ay / a_e（长音 eɪ）",
+  "meaning": "湖"
+ },
+ {
+  "word": "plane",
+  "type": "rule",
+  "group": "ai / ay / a_e（长音 eɪ）",
+  "meaning": "飞机"
+ },
+ {
+  "word": "plate",
+  "type": "rule",
+  "group": "ai / ay / a_e（长音 eɪ）",
+  "meaning": "盘子"
+ },
+ {
+  "word": "race",
+  "type": "rule",
+  "group": "ai / ay / a_e（长音 eɪ）",
+  "meaning": "比赛"
+ },
+ {
+  "word": "space",
+  "type": "rule",
+  "group": "ai / ay / a_e（长音 eɪ）",
+  "meaning": "空间"
+ },
+ {
+  "word": "suitcase",
+  "type": "rule",
+  "group": "ai / ay / a_e（长音 eɪ）",
+  "meaning": "行李箱"
+ },
+ {
+  "word": "boat",
+  "type": "rule",
+  "group": "oa / ow / o（长音 oʊ）",
+  "meaning": "船"
+ },
+ {
+  "word": "bowl",
+  "type": "rule",
+  "group": "oa / ow / o（长音 oʊ）",
+  "meaning": "碗"
+ },
+ {
+  "word": "closed",
+  "type": "rule",
+  "group": "oa / ow / o（长音 oʊ）",
+  "meaning": "关的"
+ },
+ {
+  "word": "clothes",
+  "type": "rule",
+  "group": "oa / ow / o（长音 oʊ）",
+  "meaning": "衣服"
+ },
+ {
+  "word": "coach",
+  "type": "rule",
+  "group": "oa / ow / o（长音 oʊ）",
+  "meaning": "教练"
+ },
+ {
+  "word": "coat",
+  "type": "rule",
+  "group": "oa / ow / o（长音 oʊ）",
+  "meaning": "外套"
+ },
+ {
+  "word": "crossroads",
+  "type": "rule",
+  "group": "oa / ow / o（长音 oʊ）",
+  "meaning": "十字路口"
+ },
+ {
+  "word": "nose",
+  "type": "rule",
+  "group": "oa / ow / o（长音 oʊ）",
+  "meaning": "鼻子"
+ },
+ {
+  "word": "note",
+  "type": "rule",
+  "group": "oa / ow / o（长音 oʊ）",
+  "meaning": "便条"
+ },
+ {
+  "word": "pillow",
+  "type": "rule",
+  "group": "oa / ow / o（长音 oʊ）",
+  "meaning": "枕头"
+ },
+ {
+  "word": "potato",
+  "type": "rule",
+  "group": "oa / ow / o（长音 oʊ）",
+  "meaning": "土豆"
+ },
+ {
+  "word": "snow",
+  "type": "rule",
+  "group": "oa / ow / o（长音 oʊ）",
+  "meaning": "雪"
+ },
+ {
+  "word": "soap",
+  "type": "rule",
+  "group": "oa / ow / o（长音 oʊ）",
+  "meaning": "肥皂"
+ },
+ {
+  "word": "throw",
+  "type": "rule",
+  "group": "oa / ow / o（长音 oʊ）",
+  "meaning": "扔"
+ },
+ {
+  "word": "tomato",
+  "type": "rule",
+  "group": "oa / ow / o（长音 oʊ）",
+  "meaning": "西红柿"
+ },
+ {
+  "word": "arrive",
+  "type": "rule",
+  "group": "igh / i_e / -y（长音 aɪ）",
+  "meaning": "到达"
+ },
+ {
+  "word": "campsite",
+  "type": "rule",
+  "group": "igh / i_e / -y（长音 aɪ）",
+  "meaning": "营地"
+ },
+ {
+  "word": "driver",
+  "type": "rule",
+  "group": "igh / i_e / -y（长音 aɪ）",
+  "meaning": "司机"
+ },
+ {
+  "word": "flight",
+  "type": "rule",
+  "group": "igh / i_e / -y（长音 aɪ）",
+  "meaning": "航班"
+ },
+ {
+  "word": "ice",
+  "type": "rule",
+  "group": "igh / i_e / -y（长音 aɪ）",
+  "meaning": "冰"
+ },
+ {
+  "word": "ice cream",
+  "type": "rule",
+  "group": "igh / i_e / -y（长音 aɪ）",
+  "meaning": "冰激凌"
+ },
+ {
+  "word": "knife",
+  "type": "rule",
+  "group": "igh / i_e / -y（长音 aɪ）",
+  "meaning": "刀"
+ },
+ {
+  "word": "mile",
+  "type": "rule",
+  "group": "igh / i_e / -y（长音 aɪ）",
+  "meaning": "英里"
+ },
+ {
+  "word": "mobile phone",
+  "type": "rule",
+  "group": "igh / i_e / -y（长音 aɪ）",
+  "meaning": "手机"
+ },
+ {
+  "word": "price",
+  "type": "rule",
+  "group": "igh / i_e / -y（长音 aɪ）",
+  "meaning": "价钱"
+ },
+ {
+  "word": "prize",
+  "type": "rule",
+  "group": "igh / i_e / -y（长音 aɪ）",
+  "meaning": "奖"
+ },
+ {
+  "word": "sky",
+  "type": "rule",
+  "group": "igh / i_e / -y（长音 aɪ）",
+  "meaning": "天空"
+ },
+ {
+  "word": "slice",
+  "type": "rule",
+  "group": "igh / i_e / -y（长音 aɪ）",
+  "meaning": "薄片"
+ },
+ {
+  "word": "tights",
+  "type": "rule",
+  "group": "igh / i_e / -y（长音 aɪ）",
+  "meaning": "紧身裤"
+ },
+ {
+  "word": "traffic lights",
+  "type": "rule",
+  "group": "igh / i_e / -y（长音 aɪ）",
+  "meaning": "交通灯"
+ },
+ {
+  "word": "wife",
+  "type": "rule",
+  "group": "igh / i_e / -y（长音 aɪ）",
+  "meaning": "妻子"
+ },
+ {
+  "word": "book",
+  "type": "rule",
+  "group": "oo（长音 uː / 短音 ʊ）",
+  "meaning": "书"
+ },
+ {
+  "word": "boot",
+  "type": "rule",
+  "group": "oo（长音 uː / 短音 ʊ）",
+  "meaning": "靴子"
+ },
+ {
+  "word": "cook",
+  "type": "rule",
+  "group": "oo（长音 uː / 短音 ʊ）",
+  "meaning": "做饭"
+ },
+ {
+  "word": "cooker",
+  "type": "rule",
+  "group": "oo（长音 uː / 短音 ʊ）",
+  "meaning": "炉子"
+ },
+ {
+  "word": "floor",
+  "type": "rule",
+  "group": "oo（长音 uː / 短音 ʊ）",
+  "meaning": "底板"
+ },
+ {
+  "word": "foot",
+  "type": "rule",
+  "group": "oo（长音 uː / 短音 ʊ）",
+  "meaning": "脚"
+ },
+ {
+  "word": "football",
+  "type": "rule",
+  "group": "oo（长音 uː / 短音 ʊ）",
+  "meaning": "足球"
+ },
+ {
+  "word": "moon",
+  "type": "rule",
+  "group": "oo（长音 uː / 短音 ʊ）",
+  "meaning": "月亮"
+ },
+ {
+  "word": "outdoor",
+  "type": "rule",
+  "group": "oo（长音 uː / 短音 ʊ）",
+  "meaning": "户外的"
+ },
+ {
+  "word": "pool",
+  "type": "rule",
+  "group": "oo（长音 uː / 短音 ʊ）",
+  "meaning": "池子"
+ },
+ {
+  "word": "roof",
+  "type": "rule",
+  "group": "oo（长音 uː / 短音 ʊ）",
+  "meaning": "屋顶"
+ },
+ {
+  "word": "school",
+  "type": "rule",
+  "group": "oo（长音 uː / 短音 ʊ）",
+  "meaning": "学校"
+ },
+ {
+  "word": "tooth",
+  "type": "rule",
+  "group": "oo（长音 uː / 短音 ʊ）",
+  "meaning": "牙齿"
+ },
+ {
+  "word": "wood",
+  "type": "rule",
+  "group": "oo（长音 uː / 短音 ʊ）",
+  "meaning": "木头",
+  "prompt": "made of wood",
+  "homophone": "wood/would"
+ },
+ {
+  "word": "wool",
+  "type": "rule",
+  "group": "oo（长音 uː / 短音 ʊ）",
+  "meaning": "羊毛"
+ },
+ {
+  "word": "zoo",
+  "type": "rule",
+  "group": "oo（长音 uː / 短音 ʊ）",
+  "meaning": "动物园"
+ },
+ {
+  "word": "apartment",
+  "type": "rule",
+  "group": "ar（含弱读 ar）",
+  "meaning": "公寓"
+ },
+ {
+  "word": "arm",
+  "type": "rule",
+  "group": "ar（含弱读 ar）",
+  "meaning": "胳膊"
+ },
+ {
+  "word": "art",
+  "type": "rule",
+  "group": "ar（含弱读 ar）",
+  "meaning": "艺术"
+ },
+ {
+  "word": "artist",
+  "type": "rule",
+  "group": "ar（含弱读 ar）",
+  "meaning": "艺术家"
+ },
+ {
+  "word": "barbecue",
+  "type": "rule",
+  "group": "ar（含弱读 ar）",
+  "meaning": "烧烤"
+ },
+ {
+  "word": "card",
+  "type": "rule",
+  "group": "ar（含弱读 ar）",
+  "meaning": "卡片"
+ },
+ {
+  "word": "carrot",
+  "type": "rule",
+  "group": "ar（含弱读 ar）",
+  "meaning": "胡萝卜"
+ },
+ {
+  "word": "dark",
+  "type": "rule",
+  "group": "ar（含弱读 ar）",
+  "meaning": "黑暗"
+ },
+ {
+  "word": "dollar",
+  "type": "rule",
+  "group": "ar（含弱读 ar）",
+  "meaning": "美元"
+ },
+ {
+  "word": "farm",
+  "type": "rule",
+  "group": "ar（含弱读 ar）",
+  "meaning": "农场"
+ },
+ {
+  "word": "garage",
+  "type": "rule",
+  "group": "ar（含弱读 ar）",
+  "meaning": "车库"
+ },
+ {
+  "word": "garden",
+  "type": "rule",
+  "group": "ar（含弱读 ar）",
+  "meaning": "花园"
+ },
+ {
+  "word": "guitar",
+  "type": "rule",
+  "group": "ar（含弱读 ar）",
+  "meaning": "吉他"
+ },
+ {
+  "word": "library",
+  "type": "rule",
+  "group": "ar（含弱读 ar）",
+  "meaning": "图书馆"
+ },
+ {
+  "word": "market",
+  "type": "rule",
+  "group": "ar（含弱读 ar）",
+  "meaning": "市场"
+ },
+ {
+  "word": "married",
+  "type": "rule",
+  "group": "ar（含弱读 ar）",
+  "meaning": "结婚的"
+ },
+ {
+  "word": "party",
+  "type": "rule",
+  "group": "ar（含弱读 ar）",
+  "meaning": "派对"
+ },
+ {
+  "word": "secretary",
+  "type": "rule",
+  "group": "ar（含弱读 ar）",
+  "meaning": "秘书"
+ },
+ {
+  "word": "star",
+  "type": "rule",
+  "group": "ar（含弱读 ar）",
+  "meaning": "星星"
+ },
+ {
+  "word": "actor",
+  "type": "rule",
+  "group": "or / ore / oor / oar / our（含弱读 or）",
+  "meaning": "演员"
+ },
+ {
+  "word": "airport",
+  "type": "rule",
+  "group": "or / ore / oor / oar / our（含弱读 or）",
+  "meaning": "机场"
+ },
+ {
+  "word": "board",
+  "type": "rule",
+  "group": "or / ore / oor / oar / our（含弱读 or）",
+  "meaning": "木板，黑板"
+ },
+ {
+  "word": "boring",
+  "type": "rule",
+  "group": "or / ore / oor / oar / our（含弱读 or）",
+  "meaning": "无聊的"
+ },
+ {
+  "word": "corner",
+  "type": "rule",
+  "group": "or / ore / oor / oar / our（含弱读 or）",
+  "meaning": "角落"
+ },
+ {
+  "word": "course",
+  "type": "rule",
+  "group": "or / ore / oor / oar / our（含弱读 or）",
+  "meaning": "课程"
+ },
+ {
+  "word": "doctor",
+  "type": "rule",
+  "group": "or / ore / oor / oar / our（含弱读 or）",
+  "meaning": "医生"
+ },
+ {
+  "word": "factory",
+  "type": "rule",
+  "group": "or / ore / oor / oar / our（含弱读 or）",
+  "meaning": "工厂"
+ },
+ {
+  "word": "forest",
+  "type": "rule",
+  "group": "or / ore / oor / oar / our（含弱读 or）",
+  "meaning": "森林"
+ },
+ {
+  "word": "fork",
+  "type": "rule",
+  "group": "or / ore / oor / oar / our（含弱读 or）",
+  "meaning": "刀叉"
+ },
+ {
+  "word": "form",
+  "type": "rule",
+  "group": "or / ore / oor / oar / our（含弱读 or）",
+  "meaning": "表格"
+ },
+ {
+  "word": "history",
+  "type": "rule",
+  "group": "or / ore / oor / oar / our（含弱读 or）",
+  "meaning": "历史"
+ },
+ {
+  "word": "lorry",
+  "type": "rule",
+  "group": "or / ore / oor / oar / our（含弱读 or）",
+  "meaning": "卡车"
+ },
+ {
+  "word": "north",
+  "type": "rule",
+  "group": "or / ore / oor / oar / our（含弱读 or）",
+  "meaning": "北"
+ },
+ {
+  "word": "orange",
+  "type": "rule",
+  "group": "or / ore / oor / oar / our（含弱读 or）",
+  "meaning": "橘色"
+ },
+ {
+  "word": "platform",
+  "type": "rule",
+  "group": "or / ore / oor / oar / our（含弱读 or）",
+  "meaning": "平台"
+ },
+ {
+  "word": "shorts",
+  "type": "rule",
+  "group": "or / ore / oor / oar / our（含弱读 or）",
+  "meaning": "短裤"
+ },
+ {
+  "word": "storm",
+  "type": "rule",
+  "group": "or / ore / oor / oar / our（含弱读 or）",
+  "meaning": "暴风雨"
+ },
+ {
+  "word": "uniform",
+  "type": "rule",
+  "group": "or / ore / oor / oar / our（含弱读 or）",
+  "meaning": "制服"
+ },
+ {
+  "word": "visitor",
+  "type": "rule",
+  "group": "or / ore / oor / oar / our（含弱读 or）",
+  "meaning": "游客"
+ },
+ {
+  "word": "world",
+  "type": "rule",
+  "group": "or / ore / oor / oar / our（含弱读 or）",
+  "meaning": "世界"
+ },
+ {
+  "word": "advertisement",
+  "type": "rule",
+  "group": "er / ir / ur",
+  "meaning": "广告"
+ },
+ {
+  "word": "brother",
+  "type": "rule",
+  "group": "er / ir / ur",
+  "meaning": "哥哥，弟弟"
+ },
+ {
+  "word": "burn",
+  "type": "rule",
+  "group": "er / ir / ur",
+  "meaning": "燃烧"
+ },
+ {
+  "word": "burger",
+  "type": "rule",
+  "group": "er / ir / ur",
+  "meaning": "汉堡"
+ },
+ {
+  "word": "church",
+  "type": "rule",
+  "group": "er / ir / ur",
+  "meaning": "教堂"
+ },
+ {
+  "word": "customer",
+  "type": "rule",
+  "group": "er / ir / ur",
+  "meaning": "顾客"
+ },
+ {
+  "word": "dinner",
+  "type": "rule",
+  "group": "er / ir / ur",
+  "meaning": "晚餐"
+ },
+ {
+  "word": "father",
+  "type": "rule",
+  "group": "er / ir / ur",
+  "meaning": "爸爸"
+ },
+ {
+  "word": "finger",
+  "type": "rule",
+  "group": "er / ir / ur",
+  "meaning": "手指"
+ },
+ {
+  "word": "insurance",
+  "type": "rule",
+  "group": "er / ir / ur",
+  "meaning": "保险"
+ },
+ {
+  "word": "member",
+  "type": "rule",
+  "group": "er / ir / ur",
+  "meaning": "成员，会员"
+ },
+ {
+  "word": "mother",
+  "type": "rule",
+  "group": "er / ir / ur",
+  "meaning": "妈妈"
+ },
+ {
+  "word": "nurse",
+  "type": "rule",
+  "group": "er / ir / ur",
+  "meaning": "护士"
+ },
+ {
+  "word": "passenger",
+  "type": "rule",
+  "group": "er / ir / ur",
+  "meaning": "乘客"
+ },
+ {
+  "word": "purple",
+  "type": "rule",
+  "group": "er / ir / ur",
+  "meaning": "紫色"
+ },
+ {
+  "word": "purse",
+  "type": "rule",
+  "group": "er / ir / ur",
+  "meaning": "钱包"
+ },
+ {
+  "word": "river",
+  "type": "rule",
+  "group": "er / ir / ur",
+  "meaning": "河流"
+ },
+ {
+  "word": "shirt",
+  "type": "rule",
+  "group": "er / ir / ur",
+  "meaning": "衬衣"
+ },
+ {
+  "word": "skirt",
+  "type": "rule",
+  "group": "er / ir / ur",
+  "meaning": "短裙"
+ },
+ {
+  "word": "summer",
+  "type": "rule",
+  "group": "er / ir / ur",
+  "meaning": "夏季"
+ },
+ {
+  "word": "university",
+  "type": "rule",
+  "group": "er / ir / ur",
+  "meaning": "大学"
+ },
+ {
+  "word": "water",
+  "type": "rule",
+  "group": "er / ir / ur",
+  "meaning": "水"
+ },
+ {
+  "word": "winter",
+  "type": "rule",
+  "group": "er / ir / ur",
+  "meaning": "冬季"
+ },
+ {
+  "word": "winner",
+  "type": "rule",
+  "group": "er / ir / ur",
+  "meaning": "胜利者"
+ },
+ {
+  "word": "cash",
+  "type": "rule",
+  "group": "ch / sh / th / wh / ph（辅音组合）",
+  "meaning": "现金"
+ },
+ {
+  "word": "catch",
+  "type": "rule",
+  "group": "ch / sh / th / wh / ph（辅音组合）",
+  "meaning": "抓"
+ },
+ {
+  "word": "cathedral",
+  "type": "rule",
+  "group": "ch / sh / th / wh / ph（辅音组合）",
+  "meaning": "大教堂"
+ },
+ {
+  "word": "check",
+  "type": "rule",
+  "group": "ch / sh / th / wh / ph（辅音组合）",
+  "meaning": "检查"
+ },
+ {
+  "word": "cheque",
+  "type": "rule",
+  "group": "ch / sh / th / wh / ph（辅音组合）",
+  "meaning": "支票"
+ },
+ {
+  "word": "chicken",
+  "type": "rule",
+  "group": "ch / sh / th / wh / ph（辅音组合）",
+  "meaning": "鸡肉"
+ },
+ {
+  "word": "child",
+  "type": "rule",
+  "group": "ch / sh / th / wh / ph（辅音组合）",
+  "meaning": "孩子"
+ },
+ {
+  "word": "chips",
+  "type": "rule",
+  "group": "ch / sh / th / wh / ph（辅音组合）",
+  "meaning": "薯条"
+ },
+ {
+  "word": "dish",
+  "type": "rule",
+  "group": "ch / sh / th / wh / ph（辅音组合）",
+  "meaning": "碟，盘"
+ },
+ {
+  "word": "geography",
+  "type": "rule",
+  "group": "ch / sh / th / wh / ph（辅音组合）",
+  "meaning": "地理"
+ },
+ {
+  "word": "kitchen",
+  "type": "rule",
+  "group": "ch / sh / th / wh / ph（辅音组合）",
+  "meaning": "厨房"
+ },
+ {
+  "word": "mathematics",
+  "type": "rule",
+  "group": "ch / sh / th / wh / ph（辅音组合）",
+  "meaning": "数学"
+ },
+ {
+  "word": "mechanic",
+  "type": "rule",
+  "group": "ch / sh / th / wh / ph（辅音组合）",
+  "meaning": "机械工"
+ },
+ {
+  "word": "mouth",
+  "type": "rule",
+  "group": "ch / sh / th / wh / ph（辅音组合）",
+  "meaning": "嘴巴"
+ },
+ {
+  "word": "sandwich",
+  "type": "rule",
+  "group": "ch / sh / th / wh / ph（辅音组合）",
+  "meaning": "三明治"
+ },
+ {
+  "word": "shop assistant",
+  "type": "rule",
+  "group": "ch / sh / th / wh / ph（辅音组合）",
+  "meaning": "店员"
+ },
+ {
+  "word": "south",
+  "type": "rule",
+  "group": "ch / sh / th / wh / ph（辅音组合）",
+  "meaning": "南"
+ },
+ {
+  "word": "stomach",
+  "type": "rule",
+  "group": "ch / sh / th / wh / ph（辅音组合）",
+  "meaning": "肚子"
+ },
+ {
+  "word": "stomachache",
+  "type": "rule",
+  "group": "ch / sh / th / wh / ph（辅音组合）",
+  "meaning": "肚子痛"
+ },
+ {
+  "word": "theatre",
+  "type": "rule",
+  "group": "ch / sh / th / wh / ph（辅音组合）",
+  "meaning": "剧场"
+ },
+ {
+  "word": "watch",
+  "type": "rule",
+  "group": "ch / sh / th / wh / ph（辅音组合）",
+  "meaning": "手表"
+ },
+ {
+  "word": "weather",
+  "type": "rule",
+  "group": "ch / sh / th / wh / ph（辅音组合）",
+  "meaning": "天气"
+ },
+ {
+  "word": "exam",
+  "type": "rule",
+  "group": "ck / qu / x",
+  "meaning": "考试"
+ },
+ {
+  "word": "example",
+  "type": "rule",
+  "group": "ck / qu / x",
+  "meaning": "例子"
+ },
+ {
+  "word": "excellent",
+  "type": "rule",
+  "group": "ck / qu / x",
+  "meaning": "优秀的"
+ },
+ {
+  "word": "exit",
+  "type": "rule",
+  "group": "ck / qu / x",
+  "meaning": "出口"
+ },
+ {
+  "word": "hockey",
+  "type": "rule",
+  "group": "ck / qu / x",
+  "meaning": "曲棍球"
+ },
+ {
+  "word": "jacket",
+  "type": "rule",
+  "group": "ck / qu / x",
+  "meaning": "短上衣"
+ },
+ {
+  "word": "luck",
+  "type": "rule",
+  "group": "ck / qu / x",
+  "meaning": "幸运"
+ },
+ {
+  "word": "neck",
+  "type": "rule",
+  "group": "ck / qu / x",
+  "meaning": "脖子"
+ },
+ {
+  "word": "pack",
+  "type": "rule",
+  "group": "ck / qu / x",
+  "meaning": "打包"
+ },
+ {
+  "word": "pocket",
+  "type": "rule",
+  "group": "ck / qu / x",
+  "meaning": "口袋"
+ },
+ {
+  "word": "quarter",
+  "type": "rule",
+  "group": "ck / qu / x",
+  "meaning": "一刻钟，四分之一"
+ },
+ {
+  "word": "sick",
+  "type": "rule",
+  "group": "ck / qu / x",
+  "meaning": "患病"
+ },
+ {
+  "word": "snack",
+  "type": "rule",
+  "group": "ck / qu / x",
+  "meaning": "零食"
+ },
+ {
+  "word": "square",
+  "type": "rule",
+  "group": "ck / qu / x",
+  "meaning": "广场"
+ },
+ {
+  "word": "ticket",
+  "type": "rule",
+  "group": "ck / qu / x",
+  "meaning": "票"
+ },
+ {
+  "word": "accident",
+  "type": "rule",
+  "group": "双写辅音（ll / ss / pp / tt …）",
+  "meaning": "事故"
+ },
+ {
+  "word": "address",
+  "type": "rule",
+  "group": "双写辅音（ll / ss / pp / tt …）",
+  "meaning": "地址"
+ },
+ {
+  "word": "assistant",
+  "type": "rule",
+  "group": "双写辅音（ll / ss / pp / tt …）",
+  "meaning": "助手"
+ },
+ {
+  "word": "baseball",
+  "type": "rule",
+  "group": "双写辅音（ll / ss / pp / tt …）",
+  "meaning": "棒球"
+ },
+ {
+  "word": "basketball",
+  "type": "rule",
+  "group": "双写辅音（ll / ss / pp / tt …）",
+  "meaning": "篮球"
+ },
+ {
+  "word": "bill",
+  "type": "rule",
+  "group": "双写辅音（ll / ss / pp / tt …）",
+  "meaning": "账单"
+ },
+ {
+  "word": "bottom",
+  "type": "rule",
+  "group": "双写辅音（ll / ss / pp / tt …）",
+  "meaning": "底部"
+ },
+ {
+  "word": "college",
+  "type": "rule",
+  "group": "双写辅音（ll / ss / pp / tt …）",
+  "meaning": "学院"
+ },
+ {
+  "word": "cross",
+  "type": "rule",
+  "group": "双写辅音（ll / ss / pp / tt …）",
+  "meaning": "穿过"
+ },
+ {
+  "word": "difficult",
+  "type": "rule",
+  "group": "双写辅音（ll / ss / pp / tt …）",
+  "meaning": "困难的"
+ },
+ {
+  "word": "dress",
+  "type": "rule",
+  "group": "双写辅音（ll / ss / pp / tt …）",
+  "meaning": "裙子"
+ },
+ {
+  "word": "glasses",
+  "type": "rule",
+  "group": "双写辅音（ll / ss / pp / tt …）",
+  "meaning": "眼镜"
+ },
+ {
+  "word": "grass",
+  "type": "rule",
+  "group": "双写辅音（ll / ss / pp / tt …）",
+  "meaning": "草"
+ },
+ {
+  "word": "hall",
+  "type": "rule",
+  "group": "双写辅音（ll / ss / pp / tt …）",
+  "meaning": "大厅"
+ },
+ {
+  "word": "hill",
+  "type": "rule",
+  "group": "双写辅音（ll / ss / pp / tt …）",
+  "meaning": "小山"
+ },
+ {
+  "word": "omelette",
+  "type": "rule",
+  "group": "双写辅音（ll / ss / pp / tt …）",
+  "meaning": "煎蛋"
+ },
+ {
+  "word": "pizza",
+  "type": "rule",
+  "group": "双写辅音（ll / ss / pp / tt …）",
+  "meaning": "披萨"
+ },
+ {
+  "word": "programme",
+  "type": "rule",
+  "group": "双写辅音（ll / ss / pp / tt …）",
+  "meaning": "计划，方案"
+ },
+ {
+  "word": "spell",
+  "type": "rule",
+  "group": "双写辅音（ll / ss / pp / tt …）",
+  "meaning": "拼写"
+ },
+ {
+  "word": "swimming",
+  "type": "rule",
+  "group": "双写辅音（ll / ss / pp / tt …）",
+  "meaning": "游泳"
+ },
+ {
+  "word": "traffic",
+  "type": "rule",
+  "group": "双写辅音（ll / ss / pp / tt …）",
+  "meaning": "交通"
+ },
+ {
+  "word": "umbrella",
+  "type": "rule",
+  "group": "双写辅音（ll / ss / pp / tt …）",
+  "meaning": "雨伞"
+ },
+ {
+  "word": "volleyball",
+  "type": "rule",
+  "group": "双写辅音（ll / ss / pp / tt …）",
+  "meaning": "排球"
+ },
+ {
+  "word": "wallet",
+  "type": "rule",
+  "group": "双写辅音（ll / ss / pp / tt …）",
+  "meaning": "钱包"
+ },
+ {
+  "word": "bathroom",
+  "type": "rule",
+  "group": "复合词（两词拼成一个词）",
+  "meaning": "洗澡间"
+ },
+ {
+  "word": "bedroom",
+  "type": "rule",
+  "group": "复合词（两词拼成一个词）",
+  "meaning": "卧室"
+ },
+ {
+  "word": "bookshelf",
+  "type": "rule",
+  "group": "复合词（两词拼成一个词）",
+  "meaning": "书架"
+ },
+ {
+  "word": "bookshop",
+  "type": "rule",
+  "group": "复合词（两词拼成一个词）",
+  "meaning": "书店"
+ },
+ {
+  "word": "breakfast",
+  "type": "rule",
+  "group": "复合词（两词拼成一个词）",
+  "meaning": "早餐"
+ },
+ {
+  "word": "businessman",
+  "type": "rule",
+  "group": "复合词（两词拼成一个词）",
+  "meaning": "商人"
+ },
+ {
+  "word": "countryside",
+  "type": "rule",
+  "group": "复合词（两词拼成一个词）",
+  "meaning": "乡村"
+ },
+ {
+  "word": "downstairs",
+  "type": "rule",
+  "group": "复合词（两词拼成一个词）",
+  "meaning": "楼下"
+ },
+ {
+  "word": "grandchild",
+  "type": "rule",
+  "group": "复合词（两词拼成一个词）",
+  "meaning": "孙子"
+ },
+ {
+  "word": "granddaughter",
+  "type": "rule",
+  "group": "复合词（两词拼成一个词）",
+  "meaning": "孙女"
+ },
+ {
+  "word": "grandfather",
+  "type": "rule",
+  "group": "复合词（两词拼成一个词）",
+  "meaning": "爷爷"
+ },
+ {
+  "word": "grandmother",
+  "type": "rule",
+  "group": "复合词（两词拼成一个词）",
+  "meaning": "奶奶"
+ },
+ {
+  "word": "grandparent",
+  "type": "rule",
+  "group": "复合词（两词拼成一个词）",
+  "meaning": "祖父母"
+ },
+ {
+  "word": "grandson",
+  "type": "rule",
+  "group": "复合词（两词拼成一个词）",
+  "meaning": "孙子"
+ },
+ {
+  "word": "guesthouse",
+  "type": "rule",
+  "group": "复合词（两词拼成一个词）",
+  "meaning": "宾馆"
+ },
+ {
+  "word": "guidebook",
+  "type": "rule",
+  "group": "复合词（两词拼成一个词）",
+  "meaning": "旅行指南"
+ },
+ {
+  "word": "headache",
+  "type": "rule",
+  "group": "复合词（两词拼成一个词）",
+  "meaning": "头痛"
+ },
+ {
+  "word": "homework",
+  "type": "rule",
+  "group": "复合词（两词拼成一个词）",
+  "meaning": "作业"
+ },
+ {
+  "word": "newsagent",
+  "type": "rule",
+  "group": "复合词（两词拼成一个词）",
+  "meaning": "报刊经销商"
+ },
+ {
+  "word": "newspaper",
+  "type": "rule",
+  "group": "复合词（两词拼成一个词）",
+  "meaning": "报纸"
+ },
+ {
+  "word": "passport",
+  "type": "rule",
+  "group": "复合词（两词拼成一个词）",
+  "meaning": "护照"
+ },
+ {
+  "word": "postcard",
+  "type": "rule",
+  "group": "复合词（两词拼成一个词）",
+  "meaning": "明信片"
+ },
+ {
+  "word": "railway",
+  "type": "rule",
+  "group": "复合词（两词拼成一个词）",
+  "meaning": "铁路"
+ },
+ {
+  "word": "supermarket",
+  "type": "rule",
+  "group": "复合词（两词拼成一个词）",
+  "meaning": "超市"
+ },
+ {
+  "word": "thunderstorm",
+  "type": "rule",
+  "group": "复合词（两词拼成一个词）",
+  "meaning": "雷雨，暴雷"
+ },
+ {
+  "word": "bus station",
+  "type": "rule",
+  "group": "短语（两词分开写）",
+  "meaning": "公交车站"
+ },
+ {
+  "word": "catch a cold",
+  "type": "rule",
+  "group": "短语（两词分开写）",
+  "meaning": "感冒"
+ },
+ {
+  "word": "credit card",
+  "type": "rule",
+  "group": "短语（两词分开写）",
+  "meaning": "信用卡"
+ },
+ {
+  "word": "department store",
+  "type": "rule",
+  "group": "短语（两词分开写）",
+  "meaning": "百货商店"
+ },
+ {
+  "word": "dining room",
+  "type": "rule",
+  "group": "短语（两词分开写）",
+  "meaning": "餐厅"
+ },
+ {
+  "word": "driving licence",
+  "type": "rule",
+  "group": "短语（两词分开写）",
+  "meaning": "驾照"
+ },
+ {
+  "word": "for sale",
+  "type": "rule",
+  "group": "短语（两词分开写）",
+  "meaning": "出售"
+ },
+ {
+  "word": "have a cough",
+  "type": "rule",
+  "group": "短语（两词分开写）",
+  "meaning": "咳嗽"
+ },
+ {
+  "word": "heart attack",
+  "type": "rule",
+  "group": "短语（两词分开写）",
+  "meaning": "心脏病"
+ },
+ {
+  "word": "lie down",
+  "type": "rule",
+  "group": "短语（两词分开写）",
+  "meaning": "躺下"
+ },
+ {
+  "word": "living room",
+  "type": "rule",
+  "group": "短语（两词分开写）",
+  "meaning": "起居室"
+ },
+ {
+  "word": "main course",
+  "type": "rule",
+  "group": "短语（两词分开写）",
+  "meaning": "主菜"
+ },
+ {
+  "word": "mineral water",
+  "type": "rule",
+  "group": "短语（两词分开写）",
+  "meaning": "矿泉水"
+ },
+ {
+  "word": "pay for",
+  "type": "rule",
+  "group": "短语（两词分开写）",
+  "meaning": "支付"
+ },
+ {
+  "word": "petrol station",
+  "type": "rule",
+  "group": "短语（两词分开写）",
+  "meaning": "加油站"
+ },
+ {
+  "word": "police car",
+  "type": "rule",
+  "group": "短语（两词分开写）",
+  "meaning": "警车"
+ },
+ {
+  "word": "post office",
+  "type": "rule",
+  "group": "短语（两词分开写）",
+  "meaning": "邮局"
+ },
+ {
+  "word": "run a temperature",
+  "type": "rule",
+  "group": "短语（两词分开写）",
+  "meaning": "发烧"
+ },
+ {
+  "word": "sitting room",
+  "type": "rule",
+  "group": "短语（两词分开写）",
+  "meaning": "起居室"
+ },
+ {
+  "word": "sports center",
+  "type": "rule",
+  "group": "短语（两词分开写）",
+  "meaning": "运动中心"
+ },
+ {
+  "word": "table tennis",
+  "type": "rule",
+  "group": "短语（两词分开写）",
+  "meaning": "乒乓球"
+ },
+ {
+  "word": "tour guide",
+  "type": "rule",
+  "group": "短语（两词分开写）",
+  "meaning": "导游"
+ },
+ {
+  "word": "tourist information centre",
+  "type": "rule",
+  "group": "短语（两词分开写）",
+  "meaning": "游客中心"
+ },
+ {
+  "word": "travel agency",
+  "type": "rule",
+  "group": "短语（两词分开写）",
+  "meaning": "旅行社"
+ },
+ {
+  "word": "try on",
+  "type": "rule",
+  "group": "短语（两词分开写）",
+  "meaning": "试穿"
+ },
+ {
+  "word": "break",
+  "type": "rule",
+  "group": "特殊读音（例外与不发音字母）",
+  "meaning": "打破"
+ },
+ {
+  "word": "dead",
+  "type": "rule",
+  "group": "特殊读音（例外与不发音字母）",
+  "meaning": "死亡的"
+ },
+ {
+  "word": "heart",
+  "type": "rule",
+  "group": "特殊读音（例外与不发音字母）",
+  "meaning": "心"
+ },
+ {
+  "word": "steak",
+  "type": "rule",
+  "group": "特殊读音（例外与不发音字母）",
+  "meaning": "牛排"
+ },
+ {
+  "word": "leather",
+  "type": "rule",
+  "group": "特殊读音（例外与不发音字母）",
+  "meaning": "皮革"
+ },
+ {
+  "word": "sweater",
+  "type": "rule",
+  "group": "特殊读音（例外与不发音字母）",
+  "meaning": "毛衣"
+ },
+ {
+  "word": "chemist",
+  "type": "rule",
+  "group": "特殊读音（例外与不发音字母）",
+  "meaning": "药剂师"
+ },
+ {
+  "word": "climb",
+  "type": "rule",
+  "group": "特殊读音（例外与不发音字母）",
+  "meaning": "爬"
+ },
+ {
+  "word": "comb",
+  "type": "rule",
+  "group": "特殊读音（例外与不发音字母）",
+  "meaning": "梳子"
+ },
+ {
+  "word": "knee",
+  "type": "rule",
+  "group": "特殊读音（例外与不发音字母）",
+  "meaning": "膝盖"
+ },
+ {
+  "word": "guest",
+  "type": "rule",
+  "group": "特殊读音（例外与不发音字母）",
+  "meaning": "顾客"
+ },
+ {
+  "word": "island",
+  "type": "rule",
+  "group": "特殊读音（例外与不发音字母）",
+  "meaning": "岛"
+ },
+ {
+  "word": "castle",
+  "type": "rule",
+  "group": "特殊读音（例外与不发音字母）",
+  "meaning": "城堡"
+ },
+ {
+  "word": "sugar",
+  "type": "rule",
+  "group": "特殊读音（例外与不发音字母）",
+  "meaning": "糖"
+ },
+ {
+  "word": "juice",
+  "type": "rule",
+  "group": "特殊读音（例外与不发音字母）",
+  "meaning": "果汁"
+ },
+ {
+  "word": "fruit",
+  "type": "rule",
+  "group": "特殊读音（例外与不发音字母）",
+  "meaning": "水果"
+ },
+ {
+  "word": "suit",
+  "type": "rule",
+  "group": "特殊读音（例外与不发音字母）",
+  "meaning": "套装，西装"
+ },
+ {
+  "word": "soup",
+  "type": "rule",
+  "group": "特殊读音（例外与不发音字母）",
+  "meaning": "汤"
+ },
+ {
+  "word": "shoe",
+  "type": "rule",
+  "group": "特殊读音（例外与不发音字母）",
+  "meaning": "鞋"
+ },
+ {
+  "word": "eye",
+  "type": "rule",
+  "group": "特殊读音（例外与不发音字母）",
+  "meaning": "眼睛",
+  "prompt": "close one eye",
+  "homophone": "eye/i"
+ },
+ {
+  "word": "love",
+  "type": "rule",
+  "group": "特殊读音（例外与不发音字母）",
+  "meaning": "爱"
+ },
+ {
+  "word": "tour",
+  "type": "rule",
+  "group": "特殊读音（例外与不发音字母）",
+  "meaning": "参观，旅行"
+ },
+ {
+  "word": "tourist",
+  "type": "rule",
+  "group": "特殊读音（例外与不发音字母）",
+  "meaning": "游客"
+ },
+ {
+  "word": "air",
+  "type": "rule",
+  "group": "不规则/混合 1",
+  "meaning": "空气"
+ },
+ {
+  "word": "bag",
+  "type": "rule",
+  "group": "不规则/混合 1",
+  "meaning": "包"
+ },
+ {
+  "word": "die",
+  "type": "rule",
+  "group": "不规则/混合 1",
+  "meaning": "死亡"
+ },
+ {
+  "word": "ear",
+  "type": "rule",
+  "group": "不规则/混合 1",
+  "meaning": "耳朵"
+ },
+ {
+  "word": "fog",
+  "type": "rule",
+  "group": "不规则/混合 1",
+  "meaning": "雾"
+ },
+ {
+  "word": "hat",
+  "type": "rule",
+  "group": "不规则/混合 1",
+  "meaning": "帽子"
+ },
+ {
+  "word": "jam",
+  "type": "rule",
+  "group": "不规则/混合 1",
+  "meaning": "果酱"
+ },
+ {
+  "word": "leg",
+  "type": "rule",
+  "group": "不规则/混合 1",
+  "meaning": "腿"
+ },
+ {
+  "word": "mr.",
+  "type": "rule",
+  "group": "不规则/混合 1",
+  "meaning": "先生"
+ },
+ {
+  "word": "ms.",
+  "type": "rule",
+  "group": "不规则/混合 1",
+  "meaning": "不知是否结婚的女士"
+ },
+ {
+  "word": "sun",
+  "type": "rule",
+  "group": "不规则/混合 1",
+  "meaning": "太阳"
+ },
+ {
+  "word": "wet",
+  "type": "rule",
+  "group": "不规则/混合 1",
+  "meaning": "潮湿的"
+ },
+ {
+  "word": "aunt",
+  "type": "rule",
+  "group": "不规则/混合 1",
+  "meaning": "婶婶，舅妈，姑妈，姨妈"
+ },
+ {
+  "word": "band",
+  "type": "rule",
+  "group": "不规则/混合 1",
+  "meaning": "乐队"
+ },
+ {
+  "word": "bank",
+  "type": "rule",
+  "group": "不规则/混合 1",
+  "meaning": "银行"
+ },
+ {
+  "word": "belt",
+  "type": "rule",
+  "group": "不规则/混合 1",
+  "meaning": "腰带"
+ },
+ {
+  "word": "camp",
+  "type": "rule",
+  "group": "不规则/混合 1",
+  "meaning": "营地"
+ },
+ {
+  "word": "city",
+  "type": "rule",
+  "group": "不规则/混合 1",
+  "meaning": "城市"
+ },
+ {
+  "word": "club",
+  "type": "rule",
+  "group": "不规则/混合 1",
+  "meaning": "俱乐部"
+ },
+ {
+  "word": "cost",
+  "type": "rule",
+  "group": "不规则/混合 1",
+  "meaning": "花费"
+ },
+ {
+  "word": "drum",
+  "type": "rule",
+  "group": "不规则/混合 1",
+  "meaning": "鼓"
+ },
+ {
+  "word": "euro",
+  "type": "rule",
+  "group": "不规则/混合 1",
+  "meaning": "欧元"
+ },
+ {
+  "word": "fire",
+  "type": "rule",
+  "group": "不规则/混合 1",
+  "meaning": "火"
+ },
+ {
+  "word": "flat",
+  "type": "rule",
+  "group": "不规则/混合 1",
+  "meaning": "公寓"
+ },
+ {
+  "word": "golf",
+  "type": "rule",
+  "group": "不规则/混合 1",
+  "meaning": "高尔夫"
+ },
+ {
+  "word": "gram",
+  "type": "rule",
+  "group": "不规则/混合 1",
+  "meaning": "克"
+ },
+ {
+  "word": "grey",
+  "type": "rule",
+  "group": "不规则/混合 1",
+  "meaning": "灰色"
+ },
+ {
+  "word": "hair",
+  "type": "rule",
+  "group": "不规则/混合 1",
+  "meaning": "头发"
+ },
+ {
+  "word": "hand",
+  "type": "rule",
+  "group": "不规则/混合 2",
+  "meaning": "手"
+ },
+ {
+  "word": "kilo",
+  "type": "rule",
+  "group": "不规则/混合 2",
+  "meaning": "公斤"
+ },
+ {
+  "word": "left",
+  "type": "rule",
+  "group": "不规则/混合 2",
+  "meaning": "左边"
+ },
+ {
+  "word": "lift",
+  "type": "rule",
+  "group": "不规则/混合 2",
+  "meaning": "电梯"
+ },
+ {
+  "word": "menu",
+  "type": "rule",
+  "group": "不规则/混合 2",
+  "meaning": "菜单"
+ },
+ {
+  "word": "mrs.",
+  "type": "rule",
+  "group": "不规则/混合 2",
+  "meaning": "太太"
+ },
+ {
+  "word": "pink",
+  "type": "rule",
+  "group": "不规则/混合 2",
+  "meaning": "粉色"
+ },
+ {
+  "word": "salt",
+  "type": "rule",
+  "group": "不规则/混合 2",
+  "meaning": "盐"
+ },
+ {
+  "word": "sofa",
+  "type": "rule",
+  "group": "不规则/混合 2",
+  "meaning": "沙发"
+ },
+ {
+  "word": "tent",
+  "type": "rule",
+  "group": "不规则/混合 2",
+  "meaning": "帐篷"
+ },
+ {
+  "word": "wear",
+  "type": "rule",
+  "group": "不规则/混合 2",
+  "meaning": "穿",
+  "prompt": "wear a warm coat",
+  "homophone": "wear/where"
+ },
+ {
+  "word": "west",
+  "type": "rule",
+  "group": "不规则/混合 2",
+  "meaning": "西"
+ },
+ {
+  "word": "wind",
+  "type": "rule",
+  "group": "不规则/混合 2",
+  "meaning": "风"
+ },
+ {
+  "word": "canal",
+  "type": "rule",
+  "group": "不规则/混合 2",
+  "meaning": "运河"
+ },
+ {
+  "word": "cloud",
+  "type": "rule",
+  "group": "不规则/混合 2",
+  "meaning": "云"
+ },
+ {
+  "word": "disco",
+  "type": "rule",
+  "group": "不规则/混合 2",
+  "meaning": "迪斯科"
+ },
+ {
+  "word": "field",
+  "type": "rule",
+  "group": "不规则/混合 2",
+  "meaning": "田野"
+ },
+ {
+  "word": "foggy",
+  "type": "rule",
+  "group": "不规则/混合 2",
+  "meaning": "起雾的"
+ },
+ {
+  "word": "guide",
+  "type": "rule",
+  "group": "不规则/混合 2",
+  "meaning": "向导"
+ },
+ {
+  "word": "hobby",
+  "type": "rule",
+  "group": "不规则/混合 2",
+  "meaning": "兴趣"
+ },
+ {
+  "word": "hotel",
+  "type": "rule",
+  "group": "不规则/混合 2",
+  "meaning": "酒店"
+ },
+ {
+  "word": "lemon",
+  "type": "rule",
+  "group": "不规则/混合 2",
+  "meaning": "柠檬"
+ },
+ {
+  "word": "level",
+  "type": "rule",
+  "group": "不规则/混合 2",
+  "meaning": "程度"
+ },
+ {
+  "word": "litre",
+  "type": "rule",
+  "group": "不规则/混合 2",
+  "meaning": "公升"
+ },
+ {
+  "word": "metre",
+  "type": "rule",
+  "group": "不规则/混合 2",
+  "meaning": "米"
+ },
+ {
+  "word": "mouse",
+  "type": "rule",
+  "group": "不规则/混合 2",
+  "meaning": "鼠标"
+ },
+ {
+  "word": "onion",
+  "type": "rule",
+  "group": "不规则/混合 2",
+  "meaning": "洋葱"
+ },
+ {
+  "word": "opera",
+  "type": "rule",
+  "group": "不规则/混合 2",
+  "meaning": "歌剧"
+ },
+ {
+  "word": "pasta",
+  "type": "rule",
+  "group": "不规则/混合 3",
+  "meaning": "意大利面"
+ },
+ {
+  "word": "pence",
+  "type": "rule",
+  "group": "不规则/混合 3",
+  "meaning": "便士（penny 的复数）"
+ },
+ {
+  "word": "penny",
+  "type": "rule",
+  "group": "不规则/混合 3",
+  "meaning": "便士"
+ },
+ {
+  "word": "pilot",
+  "type": "rule",
+  "group": "不规则/混合 3",
+  "meaning": "飞行员"
+ },
+ {
+  "word": "plant",
+  "type": "rule",
+  "group": "不规则/混合 3",
+  "meaning": "植物"
+ },
+ {
+  "word": "pound",
+  "type": "rule",
+  "group": "不规则/混合 3",
+  "meaning": "英镑"
+ },
+ {
+  "word": "pupil",
+  "type": "rule",
+  "group": "不规则/混合 3",
+  "meaning": "学生"
+ },
+ {
+  "word": "salad",
+  "type": "rule",
+  "group": "不规则/混合 3",
+  "meaning": "沙拉"
+ },
+ {
+  "word": "sunny",
+  "type": "rule",
+  "group": "不规则/混合 3",
+  "meaning": "阳光的"
+ },
+ {
+  "word": "tired",
+  "type": "rule",
+  "group": "不规则/混合 3",
+  "meaning": "疲惫的"
+ },
+ {
+  "word": "towel",
+  "type": "rule",
+  "group": "不规则/混合 3",
+  "meaning": "毛巾"
+ },
+ {
+  "word": "wheel",
+  "type": "rule",
+  "group": "不规则/混合 3",
+  "meaning": "轮子"
+ },
+ {
+  "word": "windy",
+  "type": "rule",
+  "group": "不规则/混合 3",
+  "meaning": "刮风的"
+ },
+ {
+  "word": "blonde",
+  "type": "rule",
+  "group": "不规则/混合 3",
+  "meaning": "金黄色，浅棕色"
+ },
+ {
+  "word": "blouse",
+  "type": "rule",
+  "group": "不规则/混合 3",
+  "meaning": "女士短上衣"
+ },
+ {
+  "word": "bottle",
+  "type": "rule",
+  "group": "不规则/混合 3",
+  "meaning": "瓶子"
+ },
+ {
+  "word": "bridge",
+  "type": "rule",
+  "group": "不规则/混合 3",
+  "meaning": "桥"
+ },
+ {
+  "word": "butter",
+  "type": "rule",
+  "group": "不规则/混合 3",
+  "meaning": "黄油"
+ },
+ {
+  "word": "camera",
+  "type": "rule",
+  "group": "不规则/混合 3",
+  "meaning": "相机"
+ },
+ {
+  "word": "cancer",
+  "type": "rule",
+  "group": "不规则/混合 3",
+  "meaning": "癌症"
+ },
+ {
+  "word": "centre",
+  "type": "rule",
+  "group": "不规则/混合 3",
+  "meaning": "中心"
+ },
+ {
+  "word": "cinema",
+  "type": "rule",
+  "group": "不规则/混合 3",
+  "meaning": "电影院"
+ },
+ {
+  "word": "clever",
+  "type": "rule",
+  "group": "不规则/混合 3",
+  "meaning": "聪明的"
+ },
+ {
+  "word": "cousin",
+  "type": "rule",
+  "group": "不规则/混合 3",
+  "meaning": "堂/表兄弟姐妹"
+ },
+ {
+  "word": "engine",
+  "type": "rule",
+  "group": "不规则/混合 3",
+  "meaning": "引擎"
+ },
+ {
+  "word": "family",
+  "type": "rule",
+  "group": "不规则/混合 3",
+  "meaning": "家庭"
+ },
+ {
+  "word": "flower",
+  "type": "rule",
+  "group": "不规则/混合 3",
+  "meaning": "鲜花"
+ },
+ {
+  "word": "fridge",
+  "type": "rule",
+  "group": "不规则/混合 3",
+  "meaning": "冰箱"
+ },
+ {
+  "word": "friend",
+  "type": "rule",
+  "group": "不规则/混合 4",
+  "meaning": "朋友"
+ },
+ {
+  "word": "minute",
+  "type": "rule",
+  "group": "不规则/混合 4",
+  "meaning": "分钟"
+ },
+ {
+  "word": "moment",
+  "type": "rule",
+  "group": "不规则/混合 4",
+  "meaning": "片刻，瞬间"
+ },
+ {
+  "word": "museum",
+  "type": "rule",
+  "group": "不规则/混合 4",
+  "meaning": "博物馆"
+ },
+ {
+  "word": "pepper",
+  "type": "rule",
+  "group": "不规则/混合 4",
+  "meaning": "胡椒"
+ },
+ {
+  "word": "petrol",
+  "type": "rule",
+  "group": "不规则/混合 4",
+  "meaning": "汽油"
+ },
+ {
+  "word": "picnic",
+  "type": "rule",
+  "group": "不规则/混合 4",
+  "meaning": "野餐"
+ },
+ {
+  "word": "poster",
+  "type": "rule",
+  "group": "不规则/混合 4",
+  "meaning": "海报"
+ },
+ {
+  "word": "riding",
+  "type": "rule",
+  "group": "不规则/混合 4",
+  "meaning": "骑"
+ },
+ {
+  "word": "second",
+  "type": "rule",
+  "group": "不规则/混合 4",
+  "meaning": "秒，瞬间"
+ },
+ {
+  "word": "shower",
+  "type": "rule",
+  "group": "不规则/混合 4",
+  "meaning": "淋浴室"
+ },
+ {
+  "word": "skiing",
+  "type": "rule",
+  "group": "不规则/混合 4",
+  "meaning": "滑雪"
+ },
+ {
+  "word": "spring",
+  "type": "rule",
+  "group": "不规则/混合 4",
+  "meaning": "春季"
+ },
+ {
+  "word": "toilet",
+  "type": "rule",
+  "group": "不规则/混合 4",
+  "meaning": "厕所"
+ },
+ {
+  "word": "bicycle",
+  "type": "rule",
+  "group": "不规则/混合 4",
+  "meaning": "自行车"
+ },
+ {
+  "word": "biscuit",
+  "type": "rule",
+  "group": "不规则/混合 4",
+  "meaning": "饼干"
+ },
+ {
+  "word": "blanket",
+  "type": "rule",
+  "group": "不规则/混合 4",
+  "meaning": "毯子"
+ },
+ {
+  "word": "concert",
+  "type": "rule",
+  "group": "不规则/混合 4",
+  "meaning": "音乐会"
+ },
+ {
+  "word": "country",
+  "type": "rule",
+  "group": "不规则/混合 4",
+  "meaning": "国家"
+ },
+ {
+  "word": "dentist",
+  "type": "rule",
+  "group": "不规则/混合 4",
+  "meaning": "牙医"
+ },
+ {
+  "word": "diploma",
+  "type": "rule",
+  "group": "不规则/混合 4",
+  "meaning": "学位证书"
+ },
+ {
+  "word": "earache",
+  "type": "rule",
+  "group": "不规则/混合 4",
+  "meaning": "耳朵疼"
+ },
+ {
+  "word": "husband",
+  "type": "rule",
+  "group": "不规则/混合 4",
+  "meaning": "丈夫"
+ },
+ {
+  "word": "improve",
+  "type": "rule",
+  "group": "不规则/混合 4",
+  "meaning": "提高"
+ },
+ {
+  "word": "journey",
+  "type": "rule",
+  "group": "不规则/混合 4",
+  "meaning": "旅程"
+ },
+ {
+  "word": "licence",
+  "type": "rule",
+  "group": "不规则/混合 4",
+  "meaning": "许可证"
+ },
+ {
+  "word": "luggage",
+  "type": "rule",
+  "group": "不规则/混合 4",
+  "meaning": "行李"
+ },
+ {
+  "word": "machine",
+  "type": "rule",
+  "group": "不规则/混合 4",
+  "meaning": "机器"
+ },
+ {
+  "word": "message",
+  "type": "rule",
+  "group": "不规则/混合 5",
+  "meaning": "信息"
+ },
+ {
+  "word": "present",
+  "type": "rule",
+  "group": "不规则/混合 5",
+  "meaning": "礼物"
+ },
+ {
+  "word": "problem",
+  "type": "rule",
+  "group": "不规则/混合 5",
+  "meaning": "问题"
+ },
+ {
+  "word": "project",
+  "type": "rule",
+  "group": "不规则/混合 5",
+  "meaning": "项目，计划，课题"
+ },
+ {
+  "word": "science",
+  "type": "rule",
+  "group": "不规则/混合 5",
+  "meaning": "科学"
+ },
+ {
+  "word": "stadium",
+  "type": "rule",
+  "group": "不规则/混合 5",
+  "meaning": "体育馆"
+ },
+ {
+  "word": "subject",
+  "type": "rule",
+  "group": "不规则/混合 5",
+  "meaning": "主题，科目"
+ },
+ {
+  "word": "surname",
+  "type": "rule",
+  "group": "不规则/混合 5",
+  "meaning": "姓"
+ },
+ {
+  "word": "t-shirt",
+  "type": "rule",
+  "group": "不规则/混合 5",
+  "meaning": "T 恤衫"
+ },
+ {
+  "word": "village",
+  "type": "rule",
+  "group": "不规则/混合 5",
+  "meaning": "村庄"
+ },
+ {
+  "word": "website",
+  "type": "rule",
+  "group": "不规则/混合 5",
+  "meaning": "网站"
+ },
+ {
+  "word": "beginner",
+  "type": "rule",
+  "group": "不规则/混合 5",
+  "meaning": "初始者"
+ },
+ {
+  "word": "building",
+  "type": "rule",
+  "group": "不规则/混合 5",
+  "meaning": "建筑"
+ },
+ {
+  "word": "cupboard",
+  "type": "rule",
+  "group": "不规则/混合 5",
+  "meaning": "橱柜"
+ },
+ {
+  "word": "daughter",
+  "type": "rule",
+  "group": "不规则/混合 5",
+  "meaning": "女儿"
+ },
+ {
+  "word": "entrance",
+  "type": "rule",
+  "group": "不规则/混合 5",
+  "meaning": "入口"
+ },
+ {
+  "word": "hospital",
+  "type": "rule",
+  "group": "不规则/混合 5",
+  "meaning": "医院"
+ },
+ {
+  "word": "internet",
+  "type": "rule",
+  "group": "不规则/混合 5",
+  "meaning": "网址"
+ },
+ {
+  "word": "language",
+  "type": "rule",
+  "group": "不规则/混合 5",
+  "meaning": "语言"
+ },
+ {
+  "word": "lemonade",
+  "type": "rule",
+  "group": "不规则/混合 5",
+  "meaning": "柠檬"
+ },
+ {
+  "word": "magazine",
+  "type": "rule",
+  "group": "不规则/混合 5",
+  "meaning": "杂志"
+ },
+ {
+  "word": "medicine",
+  "type": "rule",
+  "group": "不规则/混合 5",
+  "meaning": "药"
+ },
+ {
+  "word": "mountain",
+  "type": "rule",
+  "group": "不规则/混合 5",
+  "meaning": "山"
+ },
+ {
+  "word": "practice",
+  "type": "rule",
+  "group": "不规则/混合 5",
+  "meaning": "练习"
+ },
+ {
+  "word": "shoulder",
+  "type": "rule",
+  "group": "不规则/混合 5",
+  "meaning": "肩膀"
+ },
+ {
+  "word": "trousers",
+  "type": "rule",
+  "group": "不规则/混合 5",
+  "meaning": "裤子"
+ },
+ {
+  "word": "ambulance",
+  "type": "rule",
+  "group": "不规则/混合 5",
+  "meaning": "救护车"
+ },
+ {
+  "word": "beautiful",
+  "type": "rule",
+  "group": "不规则/混合 5",
+  "meaning": "漂亮的"
+ },
+ {
+  "word": "chocolate",
+  "type": "rule",
+  "group": "不规则/混合 6",
+  "meaning": "巧克力"
+ },
+ {
+  "word": "colleague",
+  "type": "rule",
+  "group": "不规则/混合 6",
+  "meaning": "同事"
+ },
+ {
+  "word": "dangerous",
+  "type": "rule",
+  "group": "不规则/混合 6",
+  "meaning": "危险的"
+ },
+ {
+  "word": "expensive",
+  "type": "rule",
+  "group": "不规则/混合 6",
+  "meaning": "昂贵的"
+ },
+ {
+  "word": "furniture",
+  "type": "rule",
+  "group": "不规则/混合 6",
+  "meaning": "家具"
+ },
+ {
+  "word": "kilometre",
+  "type": "rule",
+  "group": "不规则/混合 6",
+  "meaning": "千米，公里"
+ },
+ {
+  "word": "neighbour",
+  "type": "rule",
+  "group": "不规则/混合 6",
+  "meaning": "邻居"
+ },
+ {
+  "word": "toothache",
+  "type": "rule",
+  "group": "不规则/混合 6",
+  "meaning": "牙齿痛"
+ },
+ {
+  "word": "vegetable",
+  "type": "rule",
+  "group": "不规则/混合 6",
+  "meaning": "蔬菜"
+ },
+ {
+  "word": "centimetre",
+  "type": "rule",
+  "group": "不规则/混合 6",
+  "meaning": "厘米"
+ },
+ {
+  "word": "dictionary",
+  "type": "rule",
+  "group": "不规则/混合 6",
+  "meaning": "字典"
+ },
+ {
+  "word": "exhibition",
+  "type": "rule",
+  "group": "不规则/混合 6",
+  "meaning": "展览"
+ },
+ {
+  "word": "helicopter",
+  "type": "rule",
+  "group": "不规则/混合 6",
+  "meaning": "直升机"
+ },
+ {
+  "word": "journalist",
+  "type": "rule",
+  "group": "不规则/混合 6",
+  "meaning": "记者"
+ },
+ {
+  "word": "pen-friend",
+  "type": "rule",
+  "group": "不规则/混合 6",
+  "meaning": "笔友"
+ },
+ {
+  "word": "restaurant",
+  "type": "rule",
+  "group": "不规则/混合 6",
+  "meaning": "饭店"
+ },
+ {
+  "word": "toothbrush",
+  "type": "rule",
+  "group": "不规则/混合 6",
+  "meaning": "牙刷"
+ },
+ {
+  "word": "comfortable",
+  "type": "rule",
+  "group": "不规则/混合 6",
+  "meaning": "舒适的"
+ },
+ {
+  "word": "competition",
+  "type": "rule",
+  "group": "不规则/混合 6",
+  "meaning": "竞争"
+ },
+ {
+  "word": "information",
+  "type": "rule",
+  "group": "不规则/混合 6",
+  "meaning": "信息"
+ },
+ {
+  "word": "photography",
+  "type": "rule",
+  "group": "不规则/混合 6",
+  "meaning": "摄影"
+ },
+ {
+  "word": "conversation",
+  "type": "rule",
+  "group": "不规则/混合 6",
+  "meaning": "对话"
+ },
+ {
+  "word": "instructions",
+  "type": "rule",
+  "group": "不规则/混合 6",
+  "meaning": "指导"
+ },
+ {
+  "word": "photographer",
+  "type": "rule",
+  "group": "不规则/混合 6",
+  "meaning": "摄影师"
+ },
+ {
+  "word": "receptionist",
+  "type": "rule",
+  "group": "不规则/混合 6",
+  "meaning": "接待员"
+ },
+ {
+  "word": "leave",
+  "type": "irregular",
+  "group": "不规则动词：过去式加 -t（-ept / -eft / -et）",
+  "meaning": "离开"
+ },
+ {
+  "word": "meet",
+  "type": "irregular",
+  "group": "不规则动词：过去式加 -t（-ept / -eft / -et）",
+  "meaning": "遇见"
+ },
+ {
+  "word": "stand",
+  "type": "irregular",
+  "group": "不规则动词：过去式 -oo-",
+  "meaning": "站"
+ },
+ {
+  "word": "swim",
+  "type": "irregular",
+  "group": "不规则动词：元音 i→a",
+  "meaning": "游泳"
+ },
+ {
+  "word": "the",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "这个"
+ },
+ {
+  "word": "to",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "到，向",
+  "prompt": "go to the park",
+  "homophone": "to/too/two"
+ },
+ {
+  "word": "and",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "和"
+ },
+ {
+  "word": "she",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "她"
+ },
+ {
+  "word": "he",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "他"
+ },
+ {
+  "word": "a",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "一个"
+ },
+ {
+  "word": "i",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "我",
+  "prompt": "I am six",
+  "homophone": "eye/i"
+ },
+ {
+  "word": "you",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "你，你们"
+ },
+ {
+  "word": "it",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "它"
+ },
+ {
+  "word": "of",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "……的"
+ },
+ {
+  "word": "in",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "在……里"
+ },
+ {
+  "word": "was",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "是（过去式）"
+ },
+ {
+  "word": "said",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "说（过去式）"
+ },
+ {
+  "word": "his",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "他的"
+ },
+ {
+  "word": "that",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "那个"
+ },
+ {
+  "word": "for",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "给，为了",
+  "prompt": "a gift for you",
+  "homophone": "for/four"
+ },
+ {
+  "word": "on",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "在……上"
+ },
+ {
+  "word": "they",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "他们"
+ },
+ {
+  "word": "but",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "但是"
+ },
+ {
+  "word": "had",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "有（过去式）"
+ },
+ {
+  "word": "at",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "在"
+ },
+ {
+  "word": "him",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "他（宾格）"
+ },
+ {
+  "word": "with",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "和……一起"
+ },
+ {
+  "word": "up",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "向上"
+ },
+ {
+  "word": "all",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "全部"
+ },
+ {
+  "word": "look",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "看"
+ },
+ {
+  "word": "is",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "是"
+ },
+ {
+  "word": "her",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "她的"
+ },
+ {
+  "word": "there",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "那里",
+  "prompt": "put it there",
+  "homophone": "their/there"
+ },
+ {
+  "word": "some",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "一些"
+ },
+ {
+  "word": "out",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "外面"
+ },
+ {
+  "word": "as",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "像……一样"
+ },
+ {
+  "word": "be",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "是"
+ },
+ {
+  "word": "have",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "有"
+ },
+ {
+  "word": "go",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "去"
+ },
+ {
+  "word": "we",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "我们"
+ },
+ {
+  "word": "am",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "是"
+ },
+ {
+  "word": "then",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "然后"
+ },
+ {
+  "word": "little",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "小的"
+ },
+ {
+  "word": "down",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "向下"
+ },
+ {
+  "word": "do",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "做"
+ },
+ {
+  "word": "can",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "能"
+ },
+ {
+  "word": "could",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "能（过去式）"
+ },
+ {
+  "word": "when",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "什么时候"
+ },
+ {
+  "word": "did",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "做（过去式）"
+ },
+ {
+  "word": "what",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "什么"
+ },
+ {
+  "word": "so",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "所以"
+ },
+ {
+  "word": "see",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "看见",
+  "prompt": "see the big bus",
+  "homophone": "sea/see"
+ },
+ {
+  "word": "not",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "不"
+ },
+ {
+  "word": "were",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "是（过去式）"
+ },
+ {
+  "word": "get",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "得到"
+ },
+ {
+  "word": "them",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "他们（宾格）"
+ },
+ {
+  "word": "like",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "喜欢"
+ },
+ {
+  "word": "one",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "一"
+ },
+ {
+  "word": "this",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "这个"
+ },
+ {
+  "word": "my",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "我的"
+ },
+ {
+  "word": "would",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "会，愿意",
+  "prompt": "I would like tea",
+  "homophone": "wood/would"
+ },
+ {
+  "word": "me",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "我（宾格）"
+ },
+ {
+  "word": "will",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "将要"
+ },
+ {
+  "word": "yes",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "是，好的"
+ },
+ {
+  "word": "big",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "大的"
+ },
+ {
+  "word": "went",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "去（过去式）"
+ },
+ {
+  "word": "are",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "是"
+ },
+ {
+  "word": "come",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "来"
+ },
+ {
+  "word": "if",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "如果"
+ },
+ {
+  "word": "now",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "现在"
+ },
+ {
+  "word": "long",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "长的"
+ },
+ {
+  "word": "no",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "不",
+  "prompt": "I said no",
+  "homophone": "no/know"
+ },
+ {
+  "word": "came",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "来（过去式）"
+ },
+ {
+  "word": "ask",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "问"
+ },
+ {
+  "word": "very",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "很"
+ },
+ {
+  "word": "an",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "一个"
+ },
+ {
+  "word": "over",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "在……上方"
+ },
+ {
+  "word": "your",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "你的"
+ },
+ {
+  "word": "its",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "它的"
+ },
+ {
+  "word": "ride",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "骑"
+ },
+ {
+  "word": "into",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "进入"
+ },
+ {
+  "word": "just",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "只是，刚刚"
+ },
+ {
+  "word": "blue",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "蓝色"
+ },
+ {
+  "word": "red",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "红色"
+ },
+ {
+  "word": "from",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "从"
+ },
+ {
+  "word": "good",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "好的"
+ },
+ {
+  "word": "any",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "任何"
+ },
+ {
+  "word": "about",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "关于"
+ },
+ {
+  "word": "around",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "周围"
+ },
+ {
+  "word": "want",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "想要"
+ },
+ {
+  "word": "don't",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "不"
+ },
+ {
+  "word": "how",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "怎样"
+ },
+ {
+  "word": "know",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "知道",
+  "prompt": "I know the way",
+  "homophone": "no/know"
+ },
+ {
+  "word": "right",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "右边，对的",
+  "prompt": "your right hand",
+  "homophone": "right/write"
+ },
+ {
+  "word": "put",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "放"
+ },
+ {
+  "word": "too",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "也，太",
+  "prompt": "I want it too",
+  "homophone": "to/too/two"
+ },
+ {
+  "word": "got",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "得到（过去式）"
+ },
+ {
+  "word": "take",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "拿"
+ },
+ {
+  "word": "where",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "哪里",
+  "prompt": "where is my bag",
+  "homophone": "wear/where"
+ },
+ {
+  "word": "every",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "每一个"
+ },
+ {
+  "word": "pretty",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "漂亮的"
+ },
+ {
+  "word": "jump",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "跳"
+ },
+ {
+  "word": "green",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "绿色"
+ },
+ {
+  "word": "four",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "四",
+  "prompt": "four big blue balls",
+  "homophone": "for/four"
+ },
+ {
+  "word": "away",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "离开，远处"
+ },
+ {
+  "word": "old",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "老的"
+ },
+ {
+  "word": "by",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "在……旁边，通过",
+  "prompt": "sit by me",
+  "homophone": "by/buy"
+ },
+ {
+  "word": "their",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "他们的",
+  "prompt": "their new red house",
+  "homophone": "their/there"
+ },
+ {
+  "word": "here",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "这里"
+ },
+ {
+  "word": "saw",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "看见（过去式）"
+ },
+ {
+  "word": "call",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "叫，打电话"
+ },
+ {
+  "word": "after",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "在……之后"
+ },
+ {
+  "word": "well",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "好"
+ },
+ {
+  "word": "think",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "想"
+ },
+ {
+  "word": "ran",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "跑（过去式）"
+ },
+ {
+  "word": "let",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "让"
+ },
+ {
+  "word": "help",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "帮助"
+ },
+ {
+  "word": "make",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "做，制作"
+ },
+ {
+  "word": "going",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "去（进行时）"
+ },
+ {
+  "word": "sleep",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "睡觉"
+ },
+ {
+  "word": "brown",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "棕色"
+ },
+ {
+  "word": "yellow",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "黄色"
+ },
+ {
+  "word": "five",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "五"
+ },
+ {
+  "word": "six",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "六"
+ },
+ {
+  "word": "walk",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "走"
+ },
+ {
+  "word": "two",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "二",
+  "prompt": "two small white cats",
+  "homophone": "to/too/two"
+ },
+ {
+  "word": "or",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "或者"
+ },
+ {
+  "word": "before",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "在……之前"
+ },
+ {
+  "word": "eat",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "吃"
+ },
+ {
+  "word": "again",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "再一次"
+ },
+ {
+  "word": "play",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "玩"
+ },
+ {
+  "word": "who",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "谁"
+ },
+ {
+  "word": "been",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "是（过去分词）"
+ },
+ {
+  "word": "may",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "可以，可能"
+ },
+ {
+  "word": "stop",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "停"
+ },
+ {
+  "word": "off",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "离开，关掉"
+ },
+ {
+  "word": "never",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "从不"
+ },
+ {
+  "word": "seven",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "七"
+ },
+ {
+  "word": "eight",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "八",
+  "prompt": "eight little birds",
+  "homophone": "eight/ate"
+ },
+ {
+  "word": "cold",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "冷的"
+ },
+ {
+  "word": "today",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "今天"
+ },
+ {
+  "word": "fly",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "飞"
+ },
+ {
+  "word": "myself",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "我自己"
+ },
+ {
+  "word": "round",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "圆的，围绕"
+ },
+ {
+  "word": "tell",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "告诉"
+ },
+ {
+  "word": "much",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "很多"
+ },
+ {
+  "word": "keep",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "保持"
+ },
+ {
+  "word": "give",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "给"
+ },
+ {
+  "word": "work",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "工作"
+ },
+ {
+  "word": "first",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "第一"
+ },
+ {
+  "word": "try",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "尝试"
+ },
+ {
+  "word": "new",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "新的"
+ },
+ {
+  "word": "must",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "必须"
+ },
+ {
+  "word": "start",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "开始"
+ },
+ {
+  "word": "black",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "黑色"
+ },
+ {
+  "word": "white",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "白色"
+ },
+ {
+  "word": "ten",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "十"
+ },
+ {
+  "word": "does",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "做（第三人称单数）"
+ },
+ {
+  "word": "bring",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "带来"
+ },
+ {
+  "word": "goes",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "去（第三人称单数）"
+ },
+ {
+  "word": "write",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "写",
+  "prompt": "write your name",
+  "homophone": "right/write"
+ },
+ {
+  "word": "always",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "总是"
+ },
+ {
+  "word": "drink",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "喝"
+ },
+ {
+  "word": "once",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "一次"
+ },
+ {
+  "word": "soon",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "很快"
+ },
+ {
+  "word": "made",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "做（过去式）"
+ },
+ {
+  "word": "run",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "跑"
+ },
+ {
+  "word": "gave",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "给（过去式）"
+ },
+ {
+  "word": "open",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "打开"
+ },
+ {
+  "word": "has",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "有（第三人称单数）"
+ },
+ {
+  "word": "find",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "找到"
+ },
+ {
+  "word": "only",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "只有"
+ },
+ {
+  "word": "us",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "我们（宾格）"
+ },
+ {
+  "word": "three",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "三"
+ },
+ {
+  "word": "our",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "我们的"
+ },
+ {
+  "word": "better",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "更好的"
+ },
+ {
+  "word": "hold",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "握住"
+ },
+ {
+  "word": "buy",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "买",
+  "prompt": "buy three red apples",
+  "homophone": "by/buy"
+ },
+ {
+  "word": "funny",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "有趣的"
+ },
+ {
+  "word": "warm",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "温暖的"
+ },
+ {
+  "word": "ate",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "吃（过去式）",
+  "prompt": "she ate my cake",
+  "homophone": "eight/ate"
+ },
+ {
+  "word": "full",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "满的"
+ },
+ {
+  "word": "those",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "那些"
+ },
+ {
+  "word": "done",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "做完了的"
+ },
+ {
+  "word": "use",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "使用"
+ },
+ {
+  "word": "fast",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "快的"
+ },
+ {
+  "word": "say",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "说"
+ },
+ {
+  "word": "light",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "光，轻的"
+ },
+ {
+  "word": "pick",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "挑选，捡"
+ },
+ {
+  "word": "hurt",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "疼，受伤"
+ },
+ {
+  "word": "pull",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "拉"
+ },
+ {
+  "word": "cut",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "切"
+ },
+ {
+  "word": "kind",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "种类，友善的"
+ },
+ {
+  "word": "both",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "两个都"
+ },
+ {
+  "word": "sit",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "坐"
+ },
+ {
+  "word": "which",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "哪一个"
+ },
+ {
+  "word": "fall",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "落下"
+ },
+ {
+  "word": "carry",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "携带"
+ },
+ {
+  "word": "small",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "小的"
+ },
+ {
+  "word": "under",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "在……下面"
+ },
+ {
+  "word": "read",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "读"
+ },
+ {
+  "word": "why",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "为什么"
+ },
+ {
+  "word": "own",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "自己的"
+ },
+ {
+  "word": "found",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "找到（过去式）"
+ },
+ {
+  "word": "wash",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "洗"
+ },
+ {
+  "word": "show",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "展示"
+ },
+ {
+  "word": "hot",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "热的"
+ },
+ {
+  "word": "because",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "因为"
+ },
+ {
+  "word": "far",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "远的"
+ },
+ {
+  "word": "live",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "居住"
+ },
+ {
+  "word": "draw",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "画"
+ },
+ {
+  "word": "clean",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "干净的，打扫"
+ },
+ {
+  "word": "grow",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "生长"
+ },
+ {
+  "word": "best",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "最好的"
+ },
+ {
+  "word": "upon",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "在……之上"
+ },
+ {
+  "word": "these",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "这些"
+ },
+ {
+  "word": "sing",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "唱歌"
+ },
+ {
+  "word": "together",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "一起"
+ },
+ {
+  "word": "please",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "请"
+ },
+ {
+  "word": "thank",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "感谢"
+ },
+ {
+  "word": "wish",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "希望"
+ },
+ {
+  "word": "many",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "许多"
+ },
+ {
+  "word": "shall",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "将"
+ },
+ {
+  "word": "laugh",
+  "type": "sight",
+  "group": "sight",
+  "meaning": "笑"
+ }
+]

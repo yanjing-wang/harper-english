@@ -1,0 +1,170 @@
+[
+ {
+  "base": "be",
+  "past": "was / were",
+  "meaning": "是",
+  "pattern_group": "特殊高频（was/were, went, did, had, got, saw）"
+ },
+ {
+  "base": "have",
+  "past": "had",
+  "meaning": "有",
+  "pattern_group": "特殊高频（was/were, went, did, had, got, saw）"
+ },
+ {
+  "base": "go",
+  "past": "went",
+  "meaning": "去",
+  "pattern_group": "特殊高频（was/were, went, did, had, got, saw）"
+ },
+ {
+  "base": "do",
+  "past": "did",
+  "meaning": "做",
+  "pattern_group": "特殊高频（was/were, went, did, had, got, saw）"
+ },
+ {
+  "base": "make",
+  "past": "made",
+  "meaning": "制作",
+  "pattern_group": "元音变化＋-e 结尾"
+ },
+ {
+  "base": "see",
+  "past": "saw",
+  "meaning": "看见",
+  "pattern_group": "特殊高频（was/were, went, did, had, got, saw）"
+ },
+ {
+  "base": "take",
+  "past": "took",
+  "meaning": "拿、带",
+  "pattern_group": "过去式 -oo-"
+ },
+ {
+  "base": "give",
+  "past": "gave",
+  "meaning": "给",
+  "pattern_group": "元音变化＋-e 结尾"
+ },
+ {
+  "base": "get",
+  "past": "got",
+  "meaning": "得到",
+  "pattern_group": "特殊高频（was/were, went, did, had, got, saw）"
+ },
+ {
+  "base": "find",
+  "past": "found",
+  "meaning": "找到",
+  "pattern_group": "过去式 -ld / -nd / -id"
+ },
+ {
+  "base": "meet",
+  "past": "met",
+  "meaning": "遇见",
+  "pattern_group": "过去式加 -t（-ept / -eft / -et）"
+ },
+ {
+  "base": "come",
+  "past": "came",
+  "meaning": "来",
+  "pattern_group": "元音变化＋-e 结尾"
+ },
+ {
+  "base": "leave",
+  "past": "left",
+  "meaning": "离开",
+  "pattern_group": "过去式加 -t（-ept / -eft / -et）"
+ },
+ {
+  "base": "buy",
+  "past": "bought",
+  "meaning": "买",
+  "pattern_group": "-ought / -aught"
+ },
+ {
+  "base": "bring",
+  "past": "brought",
+  "meaning": "带来",
+  "pattern_group": "-ought / -aught"
+ },
+ {
+  "base": "think",
+  "past": "thought",
+  "meaning": "想",
+  "pattern_group": "-ought / -aught"
+ },
+ {
+  "base": "say",
+  "past": "said",
+  "meaning": "说",
+  "pattern_group": "过去式 -ld / -nd / -id"
+ },
+ {
+  "base": "tell",
+  "past": "told",
+  "meaning": "告诉",
+  "pattern_group": "过去式 -ld / -nd / -id"
+ },
+ {
+  "base": "read",
+  "past": "read",
+  "meaning": "读",
+  "pattern_group": "同形（原形＝过去式）"
+ },
+ {
+  "base": "write",
+  "past": "wrote",
+  "meaning": "写",
+  "pattern_group": "元音变化＋-e 结尾"
+ },
+ {
+  "base": "sleep",
+  "past": "slept",
+  "meaning": "睡觉",
+  "pattern_group": "过去式加 -t（-ept / -eft / -et）"
+ },
+ {
+  "base": "eat",
+  "past": "ate",
+  "meaning": "吃",
+  "pattern_group": "元音变化＋-e 结尾"
+ },
+ {
+  "base": "drink",
+  "past": "drank",
+  "meaning": "喝",
+  "pattern_group": "元音 i→a"
+ },
+ {
+  "base": "run",
+  "past": "ran",
+  "meaning": "跑",
+  "pattern_group": "元音 u→a"
+ },
+ {
+  "base": "swim",
+  "past": "swam",
+  "meaning": "游泳",
+  "pattern_group": "元音 i→a"
+ },
+ {
+  "base": "sing",
+  "past": "sang",
+  "meaning": "唱歌",
+  "pattern_group": "元音 i→a"
+ },
+ {
+  "base": "sit",
+  "past": "sat",
+  "meaning": "坐",
+  "pattern_group": "元音 i→a"
+ },
+ {
+  "base": "stand",
+  "past": "stood",
+  "meaning": "站",
+  "pattern_group": "过去式 -oo-"
+ }
+]
