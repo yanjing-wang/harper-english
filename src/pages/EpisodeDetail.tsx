@@ -269,6 +269,32 @@ export function EpisodeDetail({ materialId }: { materialId: string }) {
           </div>
         </div>
 
+        <div className="io-note" style={{ marginTop: 12 }}>
+          <div className="row-between">
+            <span>集名：{material.title}</span>
+            <span className="tiny">{material.episode || '未编号'}</span>
+          </div>
+          <div className="row-between">
+            <span>时长：{material.duration > 0 ? fmtClock(material.duration) : '未知'}</span>
+            <span className="tiny">{material.fileName}</span>
+          </div>
+          <div className="row-between">
+            <span>srt：{bank ? `热身 ${bank.warmup.length} 题 / 挑战 ${bank.challenge.length} 题` : '没导'}</span>
+            <span className="tiny">{bank ? '已挂到这一集' : '用通用问法'}</span>
+          </div>
+          <div className="row-between">
+            <span>
+              原声：
+              {audio
+                ? `${audio.name} · ${bytes(audio.size)}`
+                : material.audioName
+                  ? `${material.audioName} · 待重新导入`
+                  : '没导'}
+            </span>
+            <span className="tiny">{audio ? '按 srt 时间播放' : '用合成音念题'}</span>
+          </div>
+        </div>
+
         <div className="card" style={{ marginTop: 14, padding: 16 }}>
           <div className="row-between">
             <div className="h3">九宫格故事板</div>

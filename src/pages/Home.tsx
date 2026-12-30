@@ -9,6 +9,7 @@ import { loadSettings } from '../lib/settings';
 import type { Material, Recording, Session } from '../lib/types';
 import { calcStreak, fmtDateCN, todayStr, uniqueDates, weekdayCN } from '../lib/utils';
 import { batchInfo, focusSize, isWeekend, loadBook } from '../lib/wordbook';
+import { resolveCurrent } from '../lib/current';
 
 export default function Home() {
   const [materials, setMaterials] = useState<Material[]>([]);
@@ -34,9 +35,8 @@ export default function Home() {
     };
   }, []);
 
-  // current = 还没通过的最早一集；通过之后下一集才会在首页出现
-  const current =
-    [...materials].sort((a, b) => a.createdAt - b.createdAt).find((m) => !m.passedAt) ?? materials[0] ?? null;
+  // 家长选过「练这集」就用它；没选过才自动兜底（最早未通过，没有就最早一集）
+  const current = resolveCurrent(materials).material;
   const streak = calcStreak(uniqueDates(sessions), today);
   const myRecs = current ? recordings.filter((r) => r.materialId === current.id) : [];
   const shadowCount = myRecs.filter((r) => r.kind === 'shadow').length;
@@ -91,7 +91,9 @@ export default function Home() {
         <>
           {current ? (
             <div style={{ padding: '14px 2px 4px' }}>
-              <div className="muted">{current.episode || '本集'}</div>
+              <div className="muted">
+                今天练：{current.episode || '未编号'} · {episodeName}
+              </div>
               <div className="home-ep">{episodeName}</div>
             </div>
           ) : (

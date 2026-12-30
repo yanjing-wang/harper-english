@@ -2163,3 +2163,13 @@ button.story-cell:active {
   color: var(--ink);
   overflow-wrap: anywhere;
 }
+
+/* 素材库：正在练的那一集描边高亮 */
+.item.current {
+  background: var(--green-soft);
+  box-shadow: inset 0 0 0 2px var(--green);
+  border-radius: 14px;
+  padding: 10px 8px;
+  margin: 0 -8px;
+  border-bottom: none;
+}

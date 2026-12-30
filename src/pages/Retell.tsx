@@ -18,6 +18,7 @@ import { speakEn, stopSpeak } from '../lib/tts';
 import { GENERIC_NODES, scriptFor } from '../lib/retell-script';
 import type { Take } from '../lib/recorder';
 import { go, useRoute } from '../lib/router';
+import { resolveCurrent } from '../lib/current';
 import type { GuidePage, Material, Recording, RetellNode, SrtBank, Storyboard, TalkStats, TeacherAudio } from '../lib/types';
 import { fmtMsClock, fmtSpeak, todayStr, uid } from '../lib/utils';
 
@@ -141,7 +142,7 @@ export default function Retell() {
     void (async () => {
       const list = await getMaterials();
       if (!alive) return;
-      const m = list.find((x) => x.id === idParam) ?? list[0] ?? null;
+      const m = list.find((x) => x.id === idParam) ?? resolveCurrent(list).material;
       setMaterial(m);
       setLoaded(true);
     })();

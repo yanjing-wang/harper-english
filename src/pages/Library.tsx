@@ -1,12 +1,13 @@
 // 素材库：只做两件事——导入整集视频、自动生成这一集的九宫格
 import { useEffect, useRef, useState } from 'react';
 import { Page, TopBar } from '../components/Shell';
-import { IconChevron, IconFolder, IconTrash, IconUpload } from '../components/Icons';
+import { IconFolder, IconTrash, IconUpload } from '../components/Icons';
 import { toast } from '../components/Toast';
 import { dbGet, dbPut, deleteMaterialDeep, getAllGuides, getMaterials, getRecordings, getStoryboards, getTeacherAudios } from '../lib/db';
 import { probeDuration, stripExt } from '../lib/media';
 import { ensureStoryboard } from '../lib/storyboard';
 import { go, useRoute } from '../lib/router';
+import { clearCurrentId, fallbackMaterial, getCurrentId, setCurrentId } from '../lib/current';
 import { EpisodeDetail } from './EpisodeDetail';
 import type { GuidePage, Material, Storyboard, TeacherAudio } from '../lib/types';
 import { buildBank } from '../lib/srt';
@@ -25,6 +26,8 @@ export default function Library() {
   const { query } = useRoute();
   const idParam = query.get('id') ?? '';
   const [materials, setMaterials] = useState<Material[]>([]);
+  const [curId, setCurId] = useState(getCurrentId);
+  const missingToast = useRef(false);
   const [boards, setBoards] = useState<Record<string, Storyboard>>({});
   const [counts, setCounts] = useState<Record<string, number>>({});
   const [pending, setPending] = useState<Pending | null>(null);
@@ -54,11 +57,22 @@ export default function Library() {
       (gmap[g.materialId] ??= []).push(g);
     }
     setGuideMap(gmap);
+    // 正在练的那集被删了：清掉选择、回落到兜底，并提示一次
+    if (curId && list.length > 0 && !list.some((m) => m.id === curId)) {
+      clearCurrentId();
+      setCurId('');
+      if (!missingToast.current) {
+        missingToast.current = true;
+        toast('原来那集不在了，已自动换到最早一集');
+      }
+    }
   };
 
+  // 从集详情退回列表（或刚导入完）时重新读一遍，避免列表停在挂载时的旧数据
   useEffect(() => {
-    void refresh();
-  }, []);
+    if (!idParam) void refresh();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [idParam]);
 
   const onPick = async (file: File | undefined) => {
     if (!file) return;
@@ -173,8 +187,20 @@ export default function Library() {
   const remove = async (m: Material) => {
     if (!window.confirm(`删除「${m.title}」？这一集的九宫格和录音也会一起删掉，不能恢复。`)) return;
     await deleteMaterialDeep(m.id);
-    toast('已删除');
+    if (getCurrentId() === m.id) {
+      clearCurrentId();
+      setCurId('');
+      toast('删掉了正在练的那集，已自动换到最早一集');
+    } else {
+      toast('已删除');
+    }
     void refresh();
+  };
+
+  const pickCurrent = (m: Material) => {
+    setCurrentId(m.id);
+    setCurId(m.id);
+    toast(`「${m.title}」正在练`);
   };
 
   const boardText = (m: Material) => {
@@ -185,8 +211,8 @@ export default function Library() {
     return `九宫格 ${b.picks.length} 张 · 录音 ${counts[m.id] ?? 0} 条`;
   };
 
-  // 还没通过的最早一集是"当前集"，它后面导入的集先锁着
-  const current = [...materials].sort((a, b) => a.createdAt - b.createdAt).find((m) => !m.passedAt);
+  // 正在练的那集：家长选过就用它，没选过/被删了按兜底
+  const current = materials.find((m) => m.id === curId) ?? fallbackMaterial(materials);
 
   if (idParam) {
     return <EpisodeDetail materialId={idParam} />;
@@ -352,12 +378,11 @@ export default function Library() {
           ) : (
             <div className="list" style={{ marginTop: 6 }}>
               {materials.map((m) => {
-                const b = boards[m.id];
                 return (
-                  <div className="item" key={m.id}>
+                  <div className={`item${current?.id === m.id ? ' current' : ''}`} key={m.id} style={{ gap: 10 }}>
                     <button
                       className="grow row"
-                      style={{ textAlign: 'left', padding: 0, gap: 12 }}
+                      style={{ textAlign: 'left', padding: 0, gap: 10 }}
                       onClick={() => go('library', { id: m.id })}
                     >
                       <div className="avatar" style={{ background: 'var(--green-soft)', color: 'var(--green-deep)' }}>
@@ -373,11 +398,7 @@ export default function Library() {
                           {m.audioName ? (audios[m.id] ? ` · 原声 ${bytes(m.audioSize ?? 0)}` : ' · 音频需重新导入') : ''}
                         </div>
                       </div>
-                      {m.passedAt ? (
-                        <span className="pill pill-green">已通过</span>
-                      ) : current && m.id !== current.id ? (
-                        <span className="pill">等上一集</span>
-                      ) : null}
+                      {m.passedAt ? <span className="pill pill-green">已通过</span> : null}
                       {m.blob.size === 0 ? (
                         <span
                           className="pill pill-yellow"
@@ -389,13 +410,15 @@ export default function Library() {
                         >
                           补齐
                         </span>
-                      ) : b?.status === 'pending' ? (
-                        <span className="pill pill-yellow">{Math.round(b.progress * 100)}%</span>
-                      ) : b?.status === 'error' ? (
-                        <span className="pill pill-yellow">重试</span>
-                      ) : (
-                        <IconChevron />
-                      )}
+                      ) : null}
+                    </button>
+                    <button
+                      className={`btn btn-sm ${current?.id === m.id ? 'btn-quiet' : 'btn-ghost'}`}
+                      style={{ whiteSpace: 'nowrap', flexShrink: 0, fontSize: 13, minHeight: 38, padding: '0 10px' }}
+                      disabled={current?.id === m.id}
+                      onClick={() => pickCurrent(m)}
+                    >
+                      {current?.id === m.id ? '正在练' : '练这集'}
                     </button>
                     <button className="iconbtn" aria-label="删除" onClick={() => void remove(m)}>
                       <IconTrash size={18} />
