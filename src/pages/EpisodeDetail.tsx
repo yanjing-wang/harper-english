@@ -5,13 +5,13 @@ import { StoryboardGrid } from '../components/Storyboard';
 import { useAudioDeck } from '../components/Player';
 import { useObjectUrl } from '../lib/hooks';
 import { toast } from '../components/Toast';
-import { IconPlay, IconStop } from '../components/Icons';
+import { IconEdit, IconPlay, IconStop } from '../components/Icons';
 import { dbDelete, dbPut, getBank, getGuides, getMaterials, getRecordings, getSessions, getStoryboard, getTeacherAudios } from '../lib/db';
 import { ensureStoryboard, subscribeStoryboard, swapFrame } from '../lib/storyboard';
 import { CropImage } from '../components/CropImage';
 import { ImageViewer } from '../components/Zoom';
 import { GENERIC_NODES } from '../lib/retell-script';
-import { buildBank, isSubtitleFile, srtMatchesEpisode } from '../lib/srt';
+import { bankProblem, buildBank, groupSrtFiles, isSubtitleFile, isUnnamed, nameFromSrt, srtMatchesEpisode } from '../lib/srt';
 import type { GuidePage, Material, Recording, Session, SrtBank, Storyboard, TeacherAudio } from '../lib/types';
 import { bytes, fmtClock, fmtDateCN, fmtMsClock, fmtSpeak, uid } from '../lib/utils';
 
@@ -38,6 +38,8 @@ export function EpisodeDetail({ materialId }: { materialId: string }) {
   const [bank, setBank] = useState<SrtBank | null>(null);
   const [audio, setAudio] = useState<TeacherAudio | null>(null);
   const [zoomImg, setZoomImg] = useState<string | null>(null);
+  const [renaming, setRenaming] = useState(false);
+  const [nameDraft, setNameDraft] = useState('');
   const guideInputRef = useRef<HTMLInputElement | null>(null);
   const srtInputRef = useRef<HTMLInputElement | null>(null);
   const audioInputRef = useRef<HTMLInputElement | null>(null);
@@ -91,29 +93,61 @@ export function EpisodeDetail({ materialId }: { materialId: string }) {
     void loadAssets();
   };
 
-  /** 读 srt、整理题库；Teacher 必需，Student 可选 */
+  /** 读 srt、整理题库：一次可能多选，按文件名里的集分组，Teacher 出问答、Student 出句首关键词 */
   const attachSrt = async (files: File[], fromTxt = false) => {
     if (!material) return;
-    const teacherFile = files.find((f) => /teacher/i.test(f.name)) ?? files[0];
-    const studentFile = files.find((f) => /student/i.test(f.name));
-    if (!teacherFile) return;
-    const next = buildBank({
+    const texts = await Promise.all(files.map(async (f) => ({ name: f.name, text: await f.text() })));
+    const { groups, notes } = groupSrtFiles(texts);
+    const g = groups.find((x) => srtMatchesEpisode((x.teacher ?? x.student)!.name, material)) ?? groups[0];
+    if (!g) return;
+    if (groups.length > 1) notes.push(`另外 ${groups.length - 1} 份属于别的集，回对应那集再导`);
+    const { bank, diag, note } = buildBank({
       materialId: material.id,
-      teacherText: await teacherFile.text(),
-      teacherName: teacherFile.name,
-      studentText: studentFile ? await studentFile.text() : undefined,
-      studentName: studentFile?.name,
+      teacherText: g.teacher?.text,
+      teacherName: g.teacher?.name,
+      studentText: g.student?.text,
+      studentName: g.student?.name,
     });
-    if (next.warmup.length + next.challenge.length === 0) {
-      toast('字幕里没认出题目，先用通用问法');
+    const problem = bankProblem(bank, diag);
+    if (problem) {
+      toast(problem);
       return;
     }
-    await dbPut('banks', next);
-    if (!srtMatchesEpisode(teacherFile.name, material)) toast('注意：字幕文件名跟这一集对不上');
+    await dbPut('banks', bank);
+    if (g.teacher && !srtMatchesEpisode(g.teacher.name, material)) toast('注意：字幕文件名跟这一集对不上');
     toast(
-      `${fromTxt ? '按 .txt 解析：' : '题库已整理：'}热身 ${next.warmup.length} 题、挑战 ${next.challenge.length} 题`,
+      `${fromTxt ? '按 .txt 解析：' : '题库已整理：'}热身 ${bank.warmup.length} 题、挑战 ${bank.challenge.length} 题${
+        note || notes.length > 0 ? ` · ${[note, ...notes].filter(Boolean).join(' · ')}` : ''
+      }`,
     );
+    // 集名还是占位（IMG_xxx / 第 N 集（未命名））就按字幕头自动命名，之后还能改
+    if (isUnnamed(material.title)) {
+      const n = nameFromSrt(g.teacher?.text ?? g.student?.text ?? '');
+      if (n) {
+        const title = `${n.episode} · ${n.title}`;
+        await dbPut('materials', { ...material, episode: n.episode, title });
+        setMaterial({ ...material, episode: n.episode, title });
+        toast(`已按字幕命名为 ${title}`);
+      }
+    }
     void loadAssets();
+  };
+
+  /** 改集名：列表和首页都读同一份数据，存完自然同步 */
+  const saveName = async () => {
+    if (!material) return;
+    const title = nameDraft.trim();
+    if (!title) {
+      toast('集名不能空');
+      return;
+    }
+    // 家长自己写成「S01E01 · Muddy Puddles」时，集号也跟着改，首页就不会重复叠一层
+    const m = title.match(/^(S\d{1,2}E\d{1,3})\s*[·:：-]\s*.+$/i);
+    const episode = m ? m[1].toUpperCase() : material.episode;
+    await dbPut('materials', { ...material, title, episode });
+    setMaterial({ ...material, title, episode });
+    setRenaming(false);
+    toast('集名改好了');
   };
 
   const attachAudio = async (file: File) => {
@@ -257,9 +291,40 @@ export function EpisodeDetail({ materialId }: { materialId: string }) {
           <div className="row-between">
             <div className="grow">
               <div className="pill pill-green">{material.episode || '未编号'}</div>
-              <div className="h2" style={{ marginTop: 6 }}>
-                {material.title}
-              </div>
+              {renaming ? (
+                <div className="row" style={{ marginTop: 6, gap: 8 }}>
+                  <input
+                    className="input grow"
+                    autoFocus
+                    value={nameDraft}
+                    onChange={(e) => setNameDraft(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') void saveName();
+                      if (e.key === 'Escape') setRenaming(false);
+                    }}
+                  />
+                  <button className="btn btn-sm btn-primary" onClick={() => void saveName()}>
+                    保存
+                  </button>
+                  <button className="btn btn-sm btn-quiet" onClick={() => setRenaming(false)}>
+                    取消
+                  </button>
+                </div>
+              ) : (
+                <div className="row" style={{ marginTop: 6, gap: 8, alignItems: 'center' }}>
+                  <div className="h2 grow">{material.title}</div>
+                  <button
+                    className="iconbtn"
+                    aria-label="改集名"
+                    onClick={() => {
+                      setNameDraft(material.title);
+                      setRenaming(true);
+                    }}
+                  >
+                    <IconEdit size={18} />
+                  </button>
+                </div>
+              )}
               <div className="tiny" style={{ marginTop: 4 }}>
                 {material.duration > 0 ? `${fmtClock(material.duration)} · ` : ''}
                 跟我读 {shadowCount} 次 · 讲故事 {retellCount} 次

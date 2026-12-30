@@ -4,13 +4,13 @@ import { Page, TopBar } from '../components/Shell';
 import { IconFolder, IconTrash, IconUpload } from '../components/Icons';
 import { toast } from '../components/Toast';
 import { dbGet, dbPut, deleteMaterialDeep, getAllGuides, getMaterials, getRecordings, getStoryboards, getTeacherAudios } from '../lib/db';
-import { describeProbe, probeDuration, probeMedia, stripExt } from '../lib/media';
+import { describeProbe, looksUnnamedFile, probeDuration, probeMedia, stripExt } from '../lib/media';
 import { ensureStoryboard } from '../lib/storyboard';
 import { go, useRoute } from '../lib/router';
 import { clearCurrentId, fallbackMaterial, getCurrentId, setCurrentId } from '../lib/current';
 import { EpisodeDetail } from './EpisodeDetail';
 import type { GuidePage, Material, Storyboard, TeacherAudio } from '../lib/types';
-import { buildBank, isSubtitleFile } from '../lib/srt';
+import { bankProblem, buildBank, groupSrtFiles, isSubtitleFile, isUnnamed, nameFromSrt, srtMatchesEpisode } from '../lib/srt';
 import { bytes, fmtClock, uid } from '../lib/utils';
 
 interface Pending {
@@ -137,7 +137,8 @@ export default function Library() {
         file,
         duration: r.duration,
         episode: '',
-        title: base.length > 28 ? `${base.slice(0, 28)}…` : base,
+        // 文件名看不出是哪一集（IMG_1234 之类）就别拿它当集名
+        title: looksUnnamedFile(file.name) ? `第 ${materials.length + 1} 集（未命名）` : base.length > 28 ? `${base.slice(0, 28)}…` : base,
         srts: [],
         canPlay: r.canPlay,
       });
@@ -159,33 +160,57 @@ export default function Library() {
       file,
       duration: 0,
       episode: '',
-      title: base.length > 28 ? `${base.slice(0, 28)}…` : base,
+      title: looksUnnamedFile(file.name) ? `第 ${materials.length + 1} 集（未命名）` : base.length > 28 ? `${base.slice(0, 28)}…` : base,
       srts: [],
     });
   };
 
-  /** 读 srt、整理题库并落库；Teacher 必需，Student 可选 */
-  const attachSrt = async (mat: Material, files: File[]) => {
-    const teacherFile = files.find((f) => /teacher/i.test(f.name)) ?? files[0];
-    const studentFile = files.find((f) => /student/i.test(f.name));
-    if (!teacherFile) return null;
-    const teacherText = await teacherFile.text();
-    const studentText = studentFile ? await studentFile.text() : undefined;
-    const bank = buildBank({
-      materialId: mat.id,
-      teacherText,
-      teacherName: teacherFile.name,
-      studentText,
-      studentName: studentFile?.name,
-    });
-    if (bank.warmup.length + bank.challenge.length === 0) return null;
-    await dbPut('banks', bank);
-    return { bank };
+  /**
+   * 一次可能选了多份 srt：按文件名里的集号分组，同一集里 Teacher 出问答、Student 出句首关键词。
+   * 不同集的分组各自挂到对应的那一集；只选一份时挂到当前这集。
+   */
+  const attachSrtFiles = async (pool: Material[], current: Material, files: File[]) => {
+    const texts = await Promise.all(files.map(async (f) => ({ name: f.name, text: await f.text() })));
+    const { groups, notes } = groupSrtFiles(texts);
+    let imported = 0;
+    let mainName: { episode: string; title: string } | null = null;
+    const counts: string[] = [];
+    for (const g of groups) {
+      const anchor = g.teacher ?? g.student;
+      if (!anchor) continue;
+      // 只选了一份：就是这一集的字幕，直接挂当前这集；多份才按集号找对应的集
+      const target = groups.length === 1 ? current : (pool.find((m) => srtMatchesEpisode(anchor.name, m)) ?? null);
+      if (!target) {
+        notes.push(`${g.label} 没对上哪一集，先没导`);
+        continue;
+      }
+      const { bank, diag, note } = buildBank({
+        materialId: target.id,
+        teacherText: g.teacher?.text,
+        teacherName: g.teacher?.name,
+        studentText: g.student?.text,
+        studentName: g.student?.name,
+      });
+      const problem = bankProblem(bank, diag);
+      if (problem) {
+        notes.push(problem);
+        continue;
+      }
+      await dbPut('banks', bank);
+      imported += 1;
+      if (note) notes.push(note);
+      counts.push(`热身 ${bank.warmup.length} 题、挑战 ${bank.challenge.length} 题`);
+      if (target.id === current.id) mainName = nameFromSrt(g.teacher?.text ?? g.student?.text ?? '');
+    }
+    const head = groups.length > 1 ? `识别到 ${groups.length} 集字幕，已分别导入` : '';
+    return { imported, notes, counts, mainName, head };
   };
 
   const save = async () => {
     if (!pending) return;
     setBusy(true);
+    let renamed = '';
+    const srtNotes: string[] = [];
     try {
       const material: Material = {
         id: uid(),
@@ -212,19 +237,25 @@ export default function Library() {
       }
       await dbPut('materials', material);
       if (pending.srts.length > 0) {
-        const r = await attachSrt(material, pending.srts);
-        if (r) {
-          toast(`题库已整理：热身 ${r.bank.warmup.length} 题、挑战 ${r.bank.challenge.length} 题`);
-        } else {
-          toast('字幕里没认出题目，先用通用问法');
+        const r = await attachSrtFiles([...materials, material], material, pending.srts);
+        if (r.counts.length > 0) srtNotes.push(`题库已整理：${r.counts.join('；')}`);
+        if (r.head) srtNotes.push(r.head);
+        srtNotes.push(...r.notes);
+        // 集名还是 IMG_xxx / 第 N 集（未命名）就用字幕头自动命名，之后还能改
+        if (r.imported > 0 && isUnnamed(material.title) && r.mainName) {
+          renamed = `${r.mainName.episode} · ${r.mainName.title}`;
+          material.title = renamed;
+          material.episode = r.mainName.episode;
+          await dbPut('materials', { ...material });
         }
       }
       setPending(null);
-      toast(
-        material.duration > 0
+      const saveMsg = renamed
+        ? `已按字幕命名为 ${renamed}`
+        : material.duration > 0
           ? '已存到本机，九宫格在后台做，现在就能开始跟我读'
-          : '已存到本机，时长未知，播放不受影响',
-      );
+          : '已存到本机，时长未知，播放不受影响';
+      toast([saveMsg, ...srtNotes].join(' · '));
       // 不 await：先补时长（拿到再落库），再让九宫格按真实时长抽帧
       void (async () => {
         let next = material;
@@ -471,9 +502,12 @@ export default function Library() {
             <div className="h3">已经导入</div>
             <div className="pill">{materials.length} 集</div>
           </div>
+          <p className="tiny" style={{ marginTop: 4 }}>
+            补 srt 和老师原声请点进这一集，在集详情里加。
+          </p>
           {materials.length === 0 ? (
             <p className="muted" style={{ marginTop: 12 }}>
-              还没有素材。导入一集英文动画后，就能直接点「跟我读」或「讲故事」。
+              还没有素材。导入一集英文动画后，就能直接点「跟我读」或「讲故事」；srt 和原声点进这一集补。
             </p>
           ) : (
             <div className="list" style={{ marginTop: 6 }}>
