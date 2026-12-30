@@ -5,7 +5,6 @@ import { ensurePersist } from './lib/persist';
 import { loadSettings } from './lib/settings';
 import { todayStr } from './lib/utils';
 import Archive from './pages/Archive';
-import Episode from './pages/Episode';
 import Home from './pages/Home';
 import Library from './pages/Library';
 import Parent from './pages/Parent';
@@ -64,9 +63,6 @@ export default function App() {
       break;
     case 'parent':
       node = <Parent />;
-      break;
-    case 'episode':
-      node = <Episode />;
       break;
     case 'shadow':
       node = <Shadow />;

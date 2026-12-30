@@ -249,7 +249,7 @@ export default function Words() {
           </p>
           <p className="tiny" style={{ marginTop: 8 }}>
             发音用这台设备自带的语音合成，不联网、不上传；没有发音时可以请家长读一遍。
-            清空浏览器数据会丢记录，记得在「备份与设置」里导出。
+            清空浏览器数据会丢记录，记得定期让家长导出备份。
           </p>
         </div>
 

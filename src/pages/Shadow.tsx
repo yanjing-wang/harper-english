@@ -193,7 +193,6 @@ export default function Shadow() {
   };
 
   const backHome = () => go('home');
-  const backToEpisode = () => go('episode', { id: material?.id });
 
   if (!loaded) {
     return (
@@ -232,9 +231,9 @@ export default function Shadow() {
         <TopBar title="跟我读" />
         <Page>
           <div className="card">
-            <div className="h2">这一集的视频还没补齐</div>
+            <div className="h2">视频还没补齐</div>
             <p className="lead" style={{ marginTop: 8 }}>
-              备份恢复后视频文件不会跟着回来。去素材库点这一集的「补齐」，重新选一次视频就能继续。
+              备份恢复后视频文件不会跟着回来。让家长去素材库点「补齐」，重新选一次视频就能继续。
             </p>
             <button className="btn btn-primary btn-block" style={{ marginTop: 14 }} onClick={() => go('library')}>
               <IconFolder size={20} />
@@ -345,7 +344,7 @@ export default function Shadow() {
             <div className="card" style={{ marginTop: 18, padding: 24 }}>
               <div style={{ fontSize: 32, fontWeight: 800, letterSpacing: '-0.01em' }}>存好了</div>
               <div className="muted" style={{ marginTop: 6 }}>
-                第 {shadowTotal} 条 · 这一集可以回放
+                第 {shadowTotal} 条 · 可以回放
               </div>
 
               <div className="stat-cards">
@@ -434,8 +433,8 @@ export default function Shadow() {
 
         {phase !== 'done' && (
           <div style={{ marginTop: 14, textAlign: 'center' }}>
-            <button className="btn btn-quiet btn-sm" onClick={backToEpisode}>
-              回到这一集
+            <button className="btn btn-quiet btn-sm" onClick={backHome}>
+              回到今天
               <IconChevron size={16} />
             </button>
           </div>

@@ -34,7 +34,7 @@ export default function Home() {
     };
   }, []);
 
-  // 这一集 = 还没通过的最早一集；通过之后下一集才会在首页出现
+  // current = 还没通过的最早一集；通过之后下一集才会在首页出现
   const current =
     [...materials].sort((a, b) => a.createdAt - b.createdAt).find((m) => !m.passedAt) ?? materials[0] ?? null;
   const streak = calcStreak(uniqueDates(sessions), today);
@@ -91,7 +91,7 @@ export default function Home() {
         <>
           {current ? (
             <div style={{ padding: '14px 2px 4px' }}>
-              <div className="muted">{current.episode || '这一集'}</div>
+              <div className="muted">{current.episode || '本集'}</div>
               <div className="home-ep">{episodeName}</div>
             </div>
           ) : (
@@ -106,7 +106,7 @@ export default function Home() {
               <EmojiIcon name="ear" size={34} />
               <div className="block-title">跟我读</div>
             </div>
-            <div className="block-sub">{shadowCount > 0 ? `这一集练过 ${shadowCount} 次` : '整集播放，一起说'}</div>
+            <div className="block-sub">{shadowCount > 0 ? `本集练过 ${shadowCount} 次` : '整集播放，一起说'}</div>
             <button
               className="btn btn-primary btn-block block-btn"
               onClick={() => {

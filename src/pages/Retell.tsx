@@ -1,4 +1,4 @@
-// 讲故事：同一页三张卡——热身关 / 挑战关 / 大魔王，都是这一集的八题或整集讲故事
+// 讲故事：列表页三张卡（热身关 / 挑战关 / 大魔王），点进某一关是独立二级页
 import { useEffect, useRef, useState } from 'react';
 import { Page, TopBar } from '../components/Shell';
 import { StoryboardGrid } from '../components/Storyboard';
@@ -59,7 +59,9 @@ export default function Retell() {
   const [audioPlaying, setAudioPlaying] = useState(false);
   const [refTab, setRefTab] = useState<string>('board');
   const [zoom, setZoom] = useState<string | null>(null);
-  const [level, setLevel] = useState<Level>('practice');
+  const lvParam = query.get('lv') ?? '';
+  const isList = !lvParam;
+  const level: Level = lvParam === 'assess' || lvParam === 'final' ? lvParam : 'practice';
   const [step, setStep] = useState(0);
   const [hintLevel, setHintLevel] = useState(1);
   const [keywordOn, setKeywordOn] = useState(false);
@@ -81,6 +83,22 @@ export default function Retell() {
   const deck = useAudioDeck();
   const playing = deck.currentId === 'cur';
   useWakeLock(true);
+
+  // 切关（列表 ↔ 二级页）时把这一关的状态从头开始
+  useEffect(() => {
+    stopSpeak();
+    setPhase('idle');
+    setDone(null);
+    setStep(0);
+    setAIdx(0);
+    setAnswered([]);
+    setSkipped([]);
+    setDwell([]);
+    setHintTaps(0);
+    setHintLevel(1);
+    setKeywordOn(false);
+    savedRef.current = false;
+  }, [lvParam]);
 
   const base = scriptFor(material);
   // 题库（srt）优先：热身用 Part one，挑战用 Part two，示范层用 Part three
@@ -106,7 +124,7 @@ export default function Retell() {
       }))
     : base.nodes;
   const preset = base.preset;
-  const sourceText = bank ? ' · 这一集的题库' : preset ? '' : ' · 通用问法';
+  const sourceText = bank ? ' · 题库' : preset ? '' : ' · 通用问法';
   const node = practiceNodes[Math.min(step, practiceNodes.length - 1)];
   const qNode = assessNodes[Math.min(aIdx, assessNodes.length - 1)];
   const lastStep = step >= practiceNodes.length - 1;
@@ -132,7 +150,7 @@ export default function Retell() {
     };
   }, [idParam]);
 
-  // 九宫格 + 导图 + 这一集的讲故事记录（用来标三级状态）
+  // 九宫格 + 导图 + 本集的讲故事记录（用来标三级状态）
   useEffect(() => {
     if (!material) return;
     let alive = true;
@@ -168,7 +186,7 @@ export default function Retell() {
 
   // 热身关：每进一个节点，问题念一遍，提示回到第一层
   useEffect(() => {
-    if (phase !== 'idle' || level !== 'practice' || !loaded || !material) return;
+    if (isList || phase !== 'idle' || level !== 'practice' || !loaded || !material) return;
     if (teacherAudio) return;
     speakEn(node.question);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -176,7 +194,7 @@ export default function Retell() {
 
   // 挑战关：每换一题念一遍题，没有任何提示按钮
   useEffect(() => {
-    if (phase !== 'recording' || level !== 'assess') return;
+    if (isList || phase !== 'recording' || level !== 'assess') return;
     if (teacherAudio) return;
     speakEn(assessNodes[Math.min(aIdx, assessNodes.length - 1)].question);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -240,21 +258,6 @@ export default function Retell() {
       return;
     }
     gotoStep(step + 1);
-  };
-
-  const switchLevel = (lv: Level) => {
-    if (phase !== 'idle' || lv === level) return;
-    stopSpeak();
-    clearKeyword();
-    setLevel(lv);
-    setHintTaps(0);
-    setHintLevel(1);
-    setStep(0);
-    setAIdx(0);
-    setAnswered([]);
-    setSkipped([]);
-    setDwell([]);
-    setDone(null);
   };
 
   /** 热身关 / 大魔王：一条整段录音 */
@@ -430,7 +433,7 @@ export default function Retell() {
     }
   };
 
-  const backToEpisode = () => go('episode', { id: material?.id });
+  const backToList = () => go('retell', { m: material?.id });
 
   if (!loaded) {
     return (
@@ -478,10 +481,50 @@ export default function Retell() {
     return { text: '未做', cls: 'pill' };
   };
 
+  if (isList) {
+    return (
+      <div>
+        <TopBar title="讲故事" />
+        <Page>
+          <div className="muted" style={{ padding: '2px 2px 0' }}>
+            {material.episode} · {material.title}
+          </div>
+          <div className="stack" style={{ marginTop: 12, gap: 10 }}>
+            {LEVELS.map((lv) => {
+              const st = statusOf(lv.key);
+              return (
+                <button
+                  key={lv.key}
+                  className="level-card"
+                  onClick={() => go('retell', { m: material.id, lv: lv.key })}
+                >
+                  <div className="row-between">
+                    <span className="row" style={{ gap: 10, alignItems: 'center' }}>
+                      <EmojiIcon name={lv.key === 'final' && material.passedAt ? 'crown' : lv.icon} size={30} />
+                      <span className="level-title">{lv.title}</span>
+                    </span>
+                    <span className={`pill ${st.cls === 'pill' ? '' : st.cls}`}>{st.text}</span>
+                  </div>
+                  <span className="level-desc">{lv.desc}</span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="tiny" style={{ marginTop: 12, textAlign: 'center' }}>
+            想练哪关点哪关，先热身也行，直接挑战也行。
+          </p>
+        </Page>
+      </div>
+    );
+  }
+
   return (
     <div>
-      <TopBar title="讲故事" />
+      <TopBar title={LEVELS.find((x) => x.key === level)?.title ?? '讲故事'} />
       <Page>
+        <button className="btn btn-ghost btn-block" style={{ marginBottom: 10 }} onClick={backToList}>
+          返回讲故事
+        </button>
         <div className="row-between" style={{ padding: '2px 2px 0' }}>
           <div className="muted">
             {material.episode} · {material.title}
@@ -492,30 +535,6 @@ export default function Retell() {
               正在录
             </div>
           )}
-        </div>
-
-        {/* 三张卡：热身关 / 挑战关 / 大魔王 */}
-        <div className="stack" style={{ marginTop: 12, gap: 10 }}>
-          {LEVELS.map((lv) => {
-            const st = statusOf(lv.key);
-            return (
-              <button
-                key={lv.key}
-                className={`level-card${level === lv.key ? ' on' : ''}`}
-                disabled={phase !== 'idle'}
-                onClick={() => switchLevel(lv.key)}
-              >
-                <div className="row-between">
-                  <span className="row" style={{ gap: 10, alignItems: 'center' }}>
-                    <EmojiIcon name={lv.key === 'final' && material.passedAt ? 'crown' : lv.icon} size={30} />
-                    <span className="level-title">{lv.title}</span>
-                  </span>
-                  <span className={`pill ${st.cls === 'pill' ? '' : st.cls}`}>{st.text}</span>
-                </div>
-                <span className="level-desc">{lv.desc}</span>
-              </button>
-            );
-          })}
         </div>
 
         {/* 热身关：参考图 + 逐步提问 */}
@@ -557,7 +576,7 @@ export default function Retell() {
                       {pending
                         ? '后台正在找画面，也可以直接开始讲，讲完它就好了。'
                         : board?.status === 'error'
-                          ? board.error || '这一集没做出九宫格，直接讲也可以。'
+                          ? board.error || '还没生成九宫格，直接讲也可以。'
                           : '导入后会自动生成，也可以在素材库添加家长导图页。'}
                     </div>
                     {pending && (
@@ -846,7 +865,7 @@ export default function Retell() {
             </div>
             {bank && bank.reference.length > 0 && (
               <div className="card" style={{ marginTop: 14, padding: 12, background: '#faf6ee', boxShadow: 'none' }}>
-                <div className="tiny">这一集的参考答案</div>
+                <div className="tiny">参考答案</div>
                 <div style={{ marginTop: 6, maxHeight: 180, overflow: 'auto' }}>
                   {bank.reference.map((line, i) => (
                     <div key={i} className="muted" style={{ fontSize: 14, lineHeight: 1.5 }}>
@@ -870,8 +889,8 @@ export default function Retell() {
             <button className="btn btn-ghost btn-block" style={{ marginTop: 10 }} onClick={() => void restart()}>
               再讲一次
             </button>
-            <button className="btn btn-quiet btn-block" style={{ marginTop: 4 }} onClick={backToEpisode}>
-              回到这一集
+            <button className="btn btn-quiet btn-block" style={{ marginTop: 4 }} onClick={backToList}>
+              返回讲故事
             </button>
           </div>
         )}
@@ -924,8 +943,8 @@ export default function Retell() {
             <button className="btn btn-ghost btn-block" style={{ marginTop: 10 }} onClick={() => void restart()}>
               再挑战一次
             </button>
-            <button className="btn btn-quiet btn-block" style={{ marginTop: 4 }} onClick={backToEpisode}>
-              回到这一集
+            <button className="btn btn-quiet btn-block" style={{ marginTop: 4 }} onClick={backToList}>
+              返回讲故事
             </button>
           </div>
         )}
@@ -954,15 +973,15 @@ export default function Retell() {
             <button className="btn btn-ghost btn-block" style={{ marginTop: 10 }} onClick={() => void restart()}>
               再讲一次
             </button>
-            <button className="btn btn-quiet btn-block" style={{ marginTop: 4 }} onClick={backToEpisode}>
-              回到这一集
+            <button className="btn btn-quiet btn-block" style={{ marginTop: 4 }} onClick={backToList}>
+              返回讲故事
             </button>
           </div>
         )}
 
         <div style={{ marginTop: 14, textAlign: 'center' }}>
-          <button className="btn btn-quiet btn-sm" onClick={backToEpisode}>
-            这一集
+          <button className="btn btn-quiet btn-sm" onClick={backToList}>
+            返回三层列表
             <IconChevron size={16} />
           </button>
         </div>
