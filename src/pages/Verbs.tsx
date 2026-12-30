@@ -107,9 +107,6 @@ export default function Verbs() {
                 这一轮全对，原形和过去式都对上了。
               </div>
             )}
-            <button className="btn btn-primary btn-main" style={{ marginTop: 16 }} onClick={() => go('home')}>
-              回到今天
-            </button>
             <button className="btn btn-quiet btn-block" style={{ marginTop: 6 }} onClick={() => setSummary(null)}>
               再看看今天
             </button>

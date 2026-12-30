@@ -433,7 +433,6 @@ export default function Retell() {
     }
   };
 
-  const backToList = () => go('retell', { m: material?.id });
 
   if (!loaded) {
     return (
@@ -522,9 +521,6 @@ export default function Retell() {
     <div>
       <TopBar title={LEVELS.find((x) => x.key === level)?.title ?? '讲故事'} />
       <Page>
-        <button className="btn btn-ghost btn-block" style={{ marginBottom: 10 }} onClick={backToList}>
-          返回讲故事
-        </button>
         <div className="row-between" style={{ padding: '2px 2px 0' }}>
           <div className="muted">
             {material.episode} · {material.title}
@@ -660,14 +656,22 @@ export default function Retell() {
                   <IconChevron size={18} />
                 </button>
 
-                <div className="grid-2" style={{ marginTop: 10 }}>
-                  <button className="btn btn-white" disabled={hintLevel >= maxLevel} aria-label="提示" onClick={tapHint}>
-                    {hintLevel >= maxLevel ? '提示用完了' : '提示'}
-                  </button>
-                  <button className="btn btn-quiet" onClick={() => void beginPractice()}>
-                    直接开始讲
-                  </button>
-                </div>
+                <button
+                  className="btn btn-white btn-block"
+                  style={{ marginTop: 10, minHeight: 50 }}
+                  disabled={hintLevel >= maxLevel}
+                  aria-label="提示"
+                  onClick={tapHint}
+                >
+                  {hintLevel >= maxLevel ? '提示用完了' : '提示'}
+                </button>
+                <button
+                  className="btn btn-primary btn-block"
+                  style={{ marginTop: 10, minHeight: 66, fontSize: 20 }}
+                  onClick={() => void beginPractice()}
+                >
+                  直接开始讲
+                </button>
 
                 <div className="tiny" style={{ textAlign: 'center', marginTop: 10 }}>
                   问一句讲一句，走完这几步自动开始录音 · 这一遍点了 {hintTaps} 次提示
@@ -889,9 +893,6 @@ export default function Retell() {
             <button className="btn btn-ghost btn-block" style={{ marginTop: 10 }} onClick={() => void restart()}>
               再讲一次
             </button>
-            <button className="btn btn-quiet btn-block" style={{ marginTop: 4 }} onClick={backToList}>
-              返回讲故事
-            </button>
           </div>
         )}
 
@@ -943,9 +944,6 @@ export default function Retell() {
             <button className="btn btn-ghost btn-block" style={{ marginTop: 10 }} onClick={() => void restart()}>
               再挑战一次
             </button>
-            <button className="btn btn-quiet btn-block" style={{ marginTop: 4 }} onClick={backToList}>
-              返回讲故事
-            </button>
           </div>
         )}
 
@@ -973,17 +971,10 @@ export default function Retell() {
             <button className="btn btn-ghost btn-block" style={{ marginTop: 10 }} onClick={() => void restart()}>
               再讲一次
             </button>
-            <button className="btn btn-quiet btn-block" style={{ marginTop: 4 }} onClick={backToList}>
-              返回讲故事
-            </button>
           </div>
         )}
 
         <div style={{ marginTop: 14, textAlign: 'center' }}>
-          <button className="btn btn-quiet btn-sm" onClick={backToList}>
-            返回三层列表
-            <IconChevron size={16} />
-          </button>
         </div>
 
         <p className="tiny" style={{ marginTop: 10, textAlign: 'center' }}>

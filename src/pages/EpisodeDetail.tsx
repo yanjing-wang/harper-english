@@ -17,7 +17,7 @@ import { bytes, fmtClock, fmtDateCN, fmtMsClock, fmtSpeak, uid } from '../lib/ut
 
 const KIND_TEXT: Record<string, string> = { shadow: '跟我读', retell: '讲故事' };
 
-export function EpisodeDetail({ materialId, onBack }: { materialId: string; onBack: () => void }) {
+export function EpisodeDetail({ materialId }: { materialId: string }) {
   const idParam = materialId;
   const [materials, setMaterials] = useState<Material[] | null>(null);
   const [material, setMaterial] = useState<Material | null>(null);
@@ -238,9 +238,9 @@ export function EpisodeDetail({ materialId, onBack }: { materialId: string; onBa
             <p className="lead" style={{ marginTop: 8 }}>
               先导入一集英文动画，九宫格会在后台自己做好，不用手动切句子。
             </p>
-            <button className="btn btn-primary btn-block" style={{ marginTop: 14 }} onClick={onBack}>
-              返回素材库
-            </button>
+            <p className="tiny" style={{ marginTop: 10 }}>
+              用左上角箭头回到素材库，再选另一集。
+            </p>
           </div>
         </Page>
       </div>
@@ -251,9 +251,6 @@ export function EpisodeDetail({ materialId, onBack }: { materialId: string; onBa
     <div>
       <TopBar title="集详情" />
       <Page>
-        <button className="btn btn-ghost btn-block" style={{ marginBottom: 12 }} onClick={onBack}>
-          返回素材库
-        </button>
         <div className="card" style={{ padding: 16 }}>
           <div className="row-between">
             <div className="grow">

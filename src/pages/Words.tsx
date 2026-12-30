@@ -125,9 +125,6 @@ export default function Words() {
                 这一轮很稳，两轮都这样就够换批了。
               </div>
             )}
-            <button className="btn btn-primary btn-main" style={{ marginTop: 16 }} onClick={() => go('home')}>
-              回到今天
-            </button>
             <button className="btn btn-quiet btn-block" style={{ marginTop: 6 }} onClick={() => setSummary(null)}>
               再看看今天
             </button>

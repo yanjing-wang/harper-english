@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Page, TopBar } from '../components/Shell';
 import { useAudioDeck } from '../components/Player';
 import { toast } from '../components/Toast';
-import { IconChevron, IconFolder, IconHeadphones, IconMic, IconPause, IconPlay } from '../components/Icons';
+import { IconFolder, IconHeadphones, IconMic, IconPause, IconPlay } from '../components/Icons';
 import { dbPut, getMaterials, getRecordings } from '../lib/db';
 import { useObjectUrl, useRecorder, useWakeLock } from '../lib/hooks';
 import { clearResume, saveResume } from '../lib/progress';
@@ -192,7 +192,6 @@ export default function Shadow() {
     if (v) void v.play().catch(() => {});
   };
 
-  const backHome = () => go('home');
 
   if (!loaded) {
     return (
@@ -395,9 +394,6 @@ export default function Shadow() {
               >
                 再录一遍
               </button>
-              <button className="btn btn-quiet btn-block" style={{ marginTop: 4 }} onClick={backHome}>
-                回首页
-              </button>
             </div>
 
             {previous && prevUrl && curUrl && (
@@ -433,10 +429,6 @@ export default function Shadow() {
 
         {phase !== 'done' && (
           <div style={{ marginTop: 14, textAlign: 'center' }}>
-            <button className="btn btn-quiet btn-sm" onClick={backHome}>
-              回到今天
-              <IconChevron size={16} />
-            </button>
           </div>
         )}
 

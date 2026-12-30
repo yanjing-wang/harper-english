@@ -189,7 +189,7 @@ export default function Library() {
   const current = [...materials].sort((a, b) => a.createdAt - b.createdAt).find((m) => !m.passedAt);
 
   if (idParam) {
-    return <EpisodeDetail materialId={idParam} onBack={() => go('library')} />;
+    return <EpisodeDetail materialId={idParam} />;
   }
 
   return (
