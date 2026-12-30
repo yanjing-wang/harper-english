@@ -96,6 +96,13 @@ export function stripExt(name: string): string {
   return name.replace(/\.[^.]+$/, '');
 }
 
+/** 文件名看不出是哪一集：IMG_1234 / VID_0012，或者根本没有 S01E02 这类集号 */
+export function looksUnnamedFile(name: string): boolean {
+  const base = stripExt(name);
+  if (/^(IMG|VID|MOV|DSC|PXL|GOPR)[_-]?\d/i.test(base)) return true;
+  return !/S\d{1,2}\s*E\d{1,3}/i.test(base);
+}
+
 /** 录音/视频的统一文件名 */
 export function safeFileName(name: string): string {
   return name.replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 60);

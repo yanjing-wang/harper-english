@@ -64,6 +64,12 @@ export default function Home() {
   const wordFocus = focusSize(book);
   const wordStreak = calcStreak(book.dates, today);
   const episodeName = current ? current.title || current.episode || current.fileName : '';
+  // 集名本身已经带了集号（S01E01 · Muddy Puddles）就别再叠一遍
+  const todayLabel = current
+    ? episodeName.startsWith(`${current.episode} · `)
+      ? episodeName
+      : `${current.episode || '未编号'} · ${episodeName}`
+    : '';
 
   return (
     <div className="page">
@@ -91,9 +97,7 @@ export default function Home() {
         <>
           {current ? (
             <div style={{ padding: '14px 2px 4px' }}>
-              <div className="muted">
-                今天练：{current.episode || '未编号'} · {episodeName}
-              </div>
+              <div className="muted">今天练：{todayLabel}</div>
               <div className="home-ep">{episodeName}</div>
             </div>
           ) : (
