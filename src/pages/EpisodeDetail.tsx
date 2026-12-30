@@ -11,7 +11,7 @@ import { ensureStoryboard, subscribeStoryboard, swapFrame } from '../lib/storybo
 import { CropImage } from '../components/CropImage';
 import { ImageViewer } from '../components/Zoom';
 import { GENERIC_NODES } from '../lib/retell-script';
-import { buildBank, srtMatchesEpisode } from '../lib/srt';
+import { buildBank, isSubtitleFile, srtMatchesEpisode } from '../lib/srt';
 import type { GuidePage, Material, Recording, Session, SrtBank, Storyboard, TeacherAudio } from '../lib/types';
 import { bytes, fmtClock, fmtDateCN, fmtMsClock, fmtSpeak, uid } from '../lib/utils';
 
@@ -92,7 +92,7 @@ export function EpisodeDetail({ materialId }: { materialId: string }) {
   };
 
   /** 读 srt、整理题库；Teacher 必需，Student 可选 */
-  const attachSrt = async (files: File[]) => {
+  const attachSrt = async (files: File[], fromTxt = false) => {
     if (!material) return;
     const teacherFile = files.find((f) => /teacher/i.test(f.name)) ?? files[0];
     const studentFile = files.find((f) => /student/i.test(f.name));
@@ -110,7 +110,9 @@ export function EpisodeDetail({ materialId }: { materialId: string }) {
     }
     await dbPut('banks', next);
     if (!srtMatchesEpisode(teacherFile.name, material)) toast('注意：字幕文件名跟这一集对不上');
-    toast(`题库已整理：热身 ${next.warmup.length} 题、挑战 ${next.challenge.length} 题`);
+    toast(
+      `${fromTxt ? '按 .txt 解析：' : '题库已整理：'}热身 ${next.warmup.length} 题、挑战 ${next.challenge.length} 题`,
+    );
     void loadAssets();
   };
 
@@ -366,6 +368,10 @@ export function EpisodeDetail({ materialId }: { materialId: string }) {
             </button>
           </div>
 
+          <p className="tiny" style={{ marginTop: 8 }}>
+            srt 在 iPhone/iPad 上可能显示为「未知文件」，正常，能选就行。
+          </p>
+
           <div className="io-note">
             <div className="row-between">
               <span>导图照片：{guides.length > 0 ? `已放 ${guides.length} 张` : '没放'}</span>
@@ -419,12 +425,15 @@ export function EpisodeDetail({ materialId }: { materialId: string }) {
             ref={srtInputRef}
             className="file-input"
             type="file"
-            accept=".srt,text/plain"
             multiple
             onChange={async (e) => {
+              // iOS 上 .srt 的 accept 会让文件灰掉选不了，所以不设 accept，选完自己校验
               const files = Array.from(e.target.files ?? []);
               if (srtInputRef.current) srtInputRef.current.value = '';
-              if (files.length) await attachSrt(files);
+              if (files.length === 0) return;
+              const ok = files.filter((f) => isSubtitleFile(f.name));
+              if (ok.length < files.length) toast('这不是字幕文件，请选 .srt');
+              if (ok.length > 0) await attachSrt(ok, ok.some((f) => /\.txt$/i.test(f.name)));
             }}
           />
           <input

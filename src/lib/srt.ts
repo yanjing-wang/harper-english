@@ -10,6 +10,12 @@ interface CueLine {
 
 const PART_RE = /^part\s*(one|two|three|1|2|3)\b/i;
 const NOISE_RE = /^(teacher'?s page|student'?s page|answer keys?|answers?)$/i;
+
+/** 是不是字幕文件：iOS 的 accept 会把 .srt 判成不可选，所以改成选完自己校验 */
+export function isSubtitleFile(name: string): boolean {
+  return /\.(srt|txt)$/i.test(name);
+}
+
 /** 分节标题：不是内容，别当答案或参考句 */
 const SECTION_RE = /^(warm[\s-]?up|retelling|show time|story clues|sentence starters|story detail|part\s*(one|two|three))[.:]?$/i;
 const NUMBER_RE = /^(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)[.)]?$/i;

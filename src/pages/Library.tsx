@@ -4,13 +4,13 @@ import { Page, TopBar } from '../components/Shell';
 import { IconFolder, IconTrash, IconUpload } from '../components/Icons';
 import { toast } from '../components/Toast';
 import { dbGet, dbPut, deleteMaterialDeep, getAllGuides, getMaterials, getRecordings, getStoryboards, getTeacherAudios } from '../lib/db';
-import { probeDuration, stripExt } from '../lib/media';
+import { describeProbe, probeDuration, probeMedia, stripExt } from '../lib/media';
 import { ensureStoryboard } from '../lib/storyboard';
 import { go, useRoute } from '../lib/router';
 import { clearCurrentId, fallbackMaterial, getCurrentId, setCurrentId } from '../lib/current';
 import { EpisodeDetail } from './EpisodeDetail';
 import type { GuidePage, Material, Storyboard, TeacherAudio } from '../lib/types';
-import { buildBank } from '../lib/srt';
+import { buildBank, isSubtitleFile } from '../lib/srt';
 import { bytes, fmtClock, uid } from '../lib/utils';
 
 interface Pending {
@@ -20,7 +20,22 @@ interface Pending {
   title: string;
   srts: File[];
   audio?: File;
+  /** canPlayType 的回答，用来在确认页显示编码提示 */
+  canPlay?: string;
 }
+
+/** 导入失败时给家长看的东西：一句人话 + 一行小字（错误码） */
+interface ImportError {
+  msg: string;
+  detail?: string;
+  /** 能不能给「仍然导入」；文件太大这类就不给 */
+  canForce?: boolean;
+}
+
+/** 超过这个大小先在本地拦一下，iOS 基本读不动 */
+const MAX_BYTES = 1.5 * 1024 * 1024 * 1024;
+/** 这个大小以上的集，压一遍再导更稳（100~150MB 属正常，不用压） */
+const BIG_HINT = 500 * 1024 * 1024;
 
 export default function Library() {
   const { query } = useRoute();
@@ -33,10 +48,12 @@ export default function Library() {
   const [pending, setPending] = useState<Pending | null>(null);
   const [attachId, setAttachId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<ImportError | null>(null);
   const [guideMap, setGuideMap] = useState<Record<string, GuidePage[]>>({});
   const [audios, setAudios] = useState<Record<string, TeacherAudio>>({});
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const srtRef = useRef<HTMLInputElement | null>(null);
+  const lastFileRef = useRef<File | null>(null);
 
   const refresh = async () => {
     const [list, boardsList, recs] = await Promise.all([getMaterials(), getStoryboards(), getRecordings()]);
@@ -78,43 +95,73 @@ export default function Library() {
     if (!file) return;
     setBusy(true);
     setError(null);
+    lastFileRef.current = file;
     try {
       // 备份恢复回来后，用同名视频把这一集补齐
       if (attachId) {
         const m = await dbGet<Material>('materials', attachId);
         if (m) {
-          const duration = await probeDuration(file);
+          const r = await probeMedia(file);
           const next: Material = {
             ...m,
             blob: file,
             size: file.size,
             mimeType: file.type || m.mimeType,
-            duration: duration || m.duration,
+            duration: r.duration || m.duration,
             fileName: file.name,
           };
           await dbPut('materials', next);
-          toast('视频补齐了，九宫格会重新生成');
+          toast(r.duration > 0 ? '视频补齐了，九宫格会重新生成' : '视频补齐了，时长没读出来，播放不受影响');
           setAttachId(null);
           void refresh();
           void ensureStoryboard(next, { force: true });
         }
         return;
       }
-      const duration = await probeDuration(file);
+
+      // 文件先按大小拦一道：iOS 上太大的文件基本读不动
+      if (file.size > MAX_BYTES) {
+        setError({ msg: '文件太大，建议压到 1080p', detail: `现在 ${bytes(file.size)}，上限 1.5 GB`, canForce: false });
+        return;
+      }
+
+      const r = await probeMedia(file);
+      if (r.duration <= 0) {
+        // 读不出时长/报错：不直接判死，留给家长点「仍然导入」
+        const d = describeProbe(r);
+        setError({ msg: d.msg, detail: d.detail });
+        return;
+      }
       const base = stripExt(file.name);
       setPending({
         file,
-        duration,
+        duration: r.duration,
         episode: '',
         title: base.length > 28 ? `${base.slice(0, 28)}…` : base,
         srts: [],
+        canPlay: r.canPlay,
       });
     } catch {
-      setError('这个文件读不出来，换一个 mp4 / mov / m4a 试试。');
+      setError({ msg: '这个文件读不出来，换一个 mp4 / mov / m4a 试试', detail: '读取时出了意外错误' });
     } finally {
       setBusy(false);
       if (inputRef.current) inputRef.current.value = '';
     }
+  };
+
+  /** 元数据没读出来，但家长想先导进来：时长先记 0，存完再验证一次 */
+  const forceImport = () => {
+    const file = lastFileRef.current;
+    if (!file) return;
+    setError(null);
+    const base = stripExt(file.name);
+    setPending({
+      file,
+      duration: 0,
+      episode: '',
+      title: base.length > 28 ? `${base.slice(0, 28)}…` : base,
+      srts: [],
+    });
   };
 
   /** 读 srt、整理题库并落库；Teacher 必需，Student 可选 */
@@ -173,12 +220,27 @@ export default function Library() {
         }
       }
       setPending(null);
-      toast('已存到本机，九宫格在后台做，现在就能开始跟我读');
-      // 不 await：生成放后台，家长不等它
-      void ensureStoryboard(material);
+      toast(
+        material.duration > 0
+          ? '已存到本机，九宫格在后台做，现在就能开始跟我读'
+          : '已存到本机，时长未知，播放不受影响',
+      );
+      // 不 await：先补时长（拿到再落库），再让九宫格按真实时长抽帧
+      void (async () => {
+        let next = material;
+        if (material.duration === 0) {
+          const d = await probeDuration(material.blob);
+          if (d > 0) {
+            next = { ...material, duration: d };
+            await dbPut('materials', next);
+            void refresh();
+          }
+        }
+        await ensureStoryboard(next);
+      })();
       go('library', { id: material.id });
     } catch {
-      setError('保存失败，可能是存储空间不够。删掉旧的一集再试。');
+      setError({ msg: '保存失败，可能是存储空间不够', detail: '删掉旧的一集再试' });
     } finally {
       setBusy(false);
     }
@@ -256,7 +318,17 @@ export default function Library() {
           </p>
           {error && (
             <div className="banner banner-yellow" style={{ marginTop: 10 }}>
-              {error}
+              <div>{error.msg}</div>
+              {error.detail && (
+                <div className="tiny" style={{ marginTop: 4 }}>
+                  {error.detail}
+                </div>
+              )}
+              {lastFileRef.current && error.canForce !== false && (
+                <button className="btn btn-ghost btn-block" style={{ marginTop: 8 }} onClick={forceImport}>
+                  仍然导入
+                </button>
+              )}
             </div>
           )}
         </div>
@@ -265,7 +337,8 @@ export default function Library() {
           <div className="card" style={{ marginTop: 14, borderColor: 'var(--green)' }}>
             <div className="h3">这一集叫什么？</div>
             <div className="muted" style={{ margin: '4px 0 12px' }}>
-              {pending.file.name} · {pending.duration > 0 ? fmtClock(pending.duration) : '时长未知'} · {bytes(pending.file.size)}
+              {pending.file.name} · {pending.duration > 0 ? fmtClock(pending.duration) : '时长未知，播放不受影响'} ·{' '}
+              {bytes(pending.file.size)}
             </div>
             <div className="grid-2" style={{ gap: 10 }}>
               <label className="field">
@@ -282,6 +355,21 @@ export default function Library() {
                 <input className="input" value={pending.title} onChange={(e) => setPending({ ...pending, title: e.target.value })} />
               </label>
             </div>
+            <div className="tiny" style={{ marginTop: 8 }}>
+              编码：
+              {pending.canPlay === 'probably'
+                ? '系统报告可以直接播'
+                : pending.canPlay === 'maybe'
+                  ? '系统说可能可以播，播不了就转成 H.264 的 MP4'
+                  : pending.canPlay === ''
+                    ? '系统说不支持这个容器，建议转成 H.264 的 MP4'
+                    : '时长没读出来（仍然导入），播不了就转成 H.264 的 MP4'}
+            </div>
+            {pending.duration === 0 && pending.file.size > BIG_HINT && (
+              <div className="banner banner-yellow" style={{ marginTop: 8 }}>
+                这集 {bytes(pending.file.size)}，超过 500MB；先压到 1080p 再导会更稳，现在也能先导进来试。
+              </div>
+            )}
             <div className="card" style={{ marginTop: 12, padding: 12, background: '#fff' }}>
               <div className="row-between">
                 <div className="h3" style={{ fontSize: 16 }}>
@@ -299,14 +387,23 @@ export default function Library() {
                 </div>
               )}
               <input
+                ref={srtRef}
                 className="file-input"
                 type="file"
-                accept=".srt,text/plain"
                 multiple
-                onChange={(e) => setPending({ ...pending, srts: Array.from(e.target.files ?? []) })}
+                onChange={(e) => {
+                  // iOS 上 .srt 的 accept 会让文件灰掉选不了，所以不设 accept，选完自己校验
+                  const files = Array.from(e.target.files ?? []);
+                  if (srtRef.current) srtRef.current.value = '';
+                  if (files.length === 0) return;
+                  const ok = files.filter((f) => isSubtitleFile(f.name));
+                  if (ok.length < files.length) toast('这不是字幕文件，请选 .srt');
+                  else if (ok.some((f) => /\.txt$/i.test(f.name))) toast('按 .txt 当字幕解析');
+                  if (ok.length > 0) setPending({ ...pending, srts: ok });
+                }}
               />
               <div className="row" style={{ marginTop: 8, gap: 8 }}>
-                <button className="btn btn-ghost grow" onClick={() => (document.querySelector('input[accept=".srt,text/plain"]') as HTMLInputElement | null)?.click()}>
+                <button className="btn btn-ghost grow" onClick={() => srtRef.current?.click()}>
                   选 Teacher / Student 两个 srt
                 </button>
                 {pending.srts.length > 0 && (
@@ -315,6 +412,9 @@ export default function Library() {
                   </button>
                 )}
               </div>
+              <p className="tiny" style={{ marginTop: 8 }}>
+                srt 在 iPhone/iPad 上可能显示为「未知文件」，正常，能选就行。
+              </p>
             </div>
 
             <div className="card" style={{ marginTop: 12, padding: 12, background: '#fff' }}>

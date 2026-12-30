@@ -72,14 +72,17 @@ function loadVideo(url: string): Promise<HTMLVideoElement> {
     v.playsInline = true;
     v.preload = 'auto';
     const timer = window.setTimeout(() => reject(new Error('视频读不出来，换一个 mp4 试试')), 15000);
+    const fail = () => {
+      window.clearTimeout(timer);
+      // 带上错误码，家长拿去问人时能说清楚是哪一类
+      const code = v.error?.code;
+      reject(new Error(code ? `视频读不出来（错误代码 ${code}），换一个 mp4 试试` : '视频读不出来，换一个 mp4 试试'));
+    };
     v.onloadeddata = () => {
       window.clearTimeout(timer);
       resolve(v);
     };
-    v.onerror = () => {
-      window.clearTimeout(timer);
-      reject(new Error('视频读不出来，换一个 mp4 试试'));
-    };
+    v.onerror = fail;
   });
 }
 

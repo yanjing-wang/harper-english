@@ -15,6 +15,9 @@ interface BackupRecording extends Omit<Recording, 'blob'> {
   audio?: { mimeType: string; ext: string; data: string };
 }
 
+/** 录音文件的常见扩展名（备份导出的就是 .m4a / .webm） */
+const AUDIO_EXT_RE = /\.(m4a|mp4|webm|mp3|wav|aac|ogg|oga|opus|weba)$/i;
+
 interface BackupStoryboard {
   materialId: string;
   status: 'pending' | 'ready' | 'error';
@@ -232,12 +235,24 @@ export default function Settings() {
 
   const importJson = async (file: File | undefined) => {
     if (!file) return;
+    // iOS 上带 accept 的 .json 会灰掉选不了，所以不设 accept，选完自己看扩展名和内容
+    if (!/\.json$/i.test(file.name)) {
+      toast('这不是备份文件，请选导出的 .json');
+      if (jsonRef.current) jsonRef.current.value = '';
+      return;
+    }
     setBusy('正在恢复…');
     try {
       const text = await file.text();
-      const data = JSON.parse(text) as BackupFile;
+      let data: BackupFile;
+      try {
+        data = JSON.parse(text) as BackupFile;
+      } catch {
+        toast('这不是备份文件，内容读不出来');
+        return;
+      }
       if (data.app !== 'family-speak-coach') {
-        toast('这个文件不是本应用的备份');
+        toast('这不是备份文件，不是本应用导出的');
         return;
       }
       for (const m of data.materials ?? []) {
@@ -327,7 +342,7 @@ export default function Settings() {
       toast(`恢复完成：${parts.join(' · ')}${hadAudio ? ' · 音频需重新导入' : ''}`);
       void refresh();
     } catch {
-      toast('备份文件读不出来，确认选的是 .json');
+      toast('恢复失败，可能是存储空间不够；原来本机的数据没动');
     } finally {
       setBusy('');
       if (jsonRef.current) jsonRef.current.value = '';
@@ -338,8 +353,14 @@ export default function Settings() {
     if (!files || files.length === 0) return;
     setBusy('正在补录音…');
     let matched = 0;
+    let notAudio = 0;
     try {
       for (const file of Array.from(files)) {
+        // 同样不靠 accept 过滤：选完再看是不是音频
+        if (!file.type.startsWith('audio/') && !AUDIO_EXT_RE.test(file.name)) {
+          notAudio += 1;
+          continue;
+        }
         const m = file.name.match(/_([0-9a-zA-Z-]{8,})\.[a-z0-9]+$/i);
         if (!m) continue;
         const id = m[1];
@@ -348,7 +369,8 @@ export default function Settings() {
         await dbPut('recordings', { ...rec, blob: file, mimeType: file.type || rec.mimeType });
         matched += 1;
       }
-      toast(matched > 0 ? `补齐了 ${matched} 条录音` : '没有文件能对上（文件名要保留备份时的 id）');
+      if (notAudio > 0 && matched === 0) toast('这不是录音文件，选备份里的 .m4a / .webm');
+      else toast(matched > 0 ? `补齐了 ${matched} 条录音` : '没有文件能对上（文件名要保留备份时的 id）');
       void refresh();
     } finally {
       setBusy('');
@@ -569,10 +591,13 @@ export default function Settings() {
               补录音文件（可选，多选）
             </button>
           </div>
-          <input ref={jsonRef} type="file" accept="application/json,.json" className="file-input" onChange={(e) => void importJson(e.target.files?.[0])} />
-          <input ref={audioRef} type="file" accept="audio/*" multiple className="file-input" onChange={(e) => void importAudio(e.target.files)} />
+          <input ref={jsonRef} type="file" className="file-input" onChange={(e) => void importJson(e.target.files?.[0])} />
+          <input ref={audioRef} type="file" multiple className="file-input" onChange={(e) => void importAudio(e.target.files)} />
           {busy && <div className="banner" style={{ marginTop: 10 }}>{busy}</div>}
           <p className="tiny" style={{ marginTop: 10 }}>
+            备份 .json 和录音文件在 iPhone/iPad 上可能显示为「未知文件」，正常，能选就行。
+          </p>
+          <p className="tiny" style={{ marginTop: 6 }}>
             iPad 上一次会弹多个"下载"提示，建议在电脑上导出。视频素材不在备份里，恢复后要重新导入视频文件。
           </p>
         </div>
